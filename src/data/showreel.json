@@ -3,7 +3,7 @@
     "name": "석사 · 경기대학교",
     "year": "2024",
     "years": "2021–2024",
-    "out": "SCIE 3 · KCI 2 · 국제학회 3 · Best Paper 2",
+    "out": "SCIE 3 · KCI 2 · 국제학회 3 · 논문상 2",
     "line": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법"
   },
   "roots": [
@@ -36,15 +36,15 @@
       "n": 1,
       "years": "2021",
       "line": "PoseNet 헬스 트레이너 웹 서비스",
-      "out": "KIIT Best Paper",
+      "out": "KIIT 우수논문상 동상",
       "href": "/awards/"
     },
     {
       "name": "경진대회",
       "n": 3,
       "years": "2021–2024",
-      "line": "DACON 39개 대회 · HD현대 AI Challenge 4위 · LG Aimers 팀리더",
-      "out": "Top 1% ×7",
+      "line": "DACON 40개 대회 · HD현대 AI Challenge 예선 4위 · LG Aimers 팀리더",
+      "out": "Top 1% ×1",
       "href": "/awards/"
     }
   ],
@@ -286,7 +286,7 @@
         "Unstructured Data",
         "Hyperparameter Tuning"
       ],
-      "used": "경진대회 39개 · 연구 R4"
+      "used": "경진대회 40개 · 연구 R4"
     },
     {
       "pkg": "nlp-dataops",

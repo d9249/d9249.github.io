@@ -1,0 +1,228 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const career = require("../data/career.json");
+const {
+  toPaperItems,
+  toAwardItems,
+  toDaconItems,
+  countTopPercent,
+} = require("./career");
+
+const paper = (extra = {}) => ({
+  id: "p",
+  title: "Title",
+  venue: "Venue",
+  year: 2024,
+  grade: "SCIE",
+  first_author: 1,
+  authors: "Sangmin Lee, Namgi Kim",
+  about: "설명",
+  url: "https://doi.org/10.1/x",
+  pdf: "/evidence/papers/x.pdf",
+  tags: "SCIE(Q2), CMC",
+  ...extra,
+});
+
+const award = (extra = {}) => ({
+  id: "a",
+  title: "상 이름",
+  result: "결과",
+  dated: "2025-12",
+  given_to: "제품",
+  about: "설명",
+  tags: "Plan2Do, AI Safety",
+  links: [{ label: "뉴스", href: "https://example.com" }],
+  ...extra,
+});
+
+const contest = (extra = {}) => ({
+  id: "dacon-1",
+  title: "대회",
+  year: 2023,
+  rank: 4,
+  field: 330,
+  board: "최종",
+  about: "설명",
+  tags: "정형, 회귀",
+  url: "https://dacon.io/competitions/official/1/overview/",
+  ...extra,
+});
+
+test("turns a paper row into the shape the research page reads", () => {
+  assert.deepEqual(toPaperItems([paper()]), [
+    {
+      type: "SCIE Journal",
+      title: "Title",
+      venue: "Venue",
+      year: "2024",
+      description: "설명",
+      authors: ["Sangmin Lee", "Namgi Kim"],
+      facts: ["SCIE(Q2)", "CMC", "1st author"],
+      pdfHref: "/evidence/papers/x.pdf",
+      href: "https://doi.org/10.1/x",
+      linkLabel: "DOI",
+    },
+  ]);
+});
+
+test("maps every paper grade to the page type and rejects an unknown one", () => {
+  const types = ["SCIE", "KCI", "학위", "국제학회", "국내학회"].map(
+    (grade) => toPaperItems([paper({ grade })])[0].type,
+  );
+  assert.deepEqual(types, [
+    "SCIE Journal",
+    "KCI Journal",
+    "Master's Thesis",
+    "International Conference",
+    "Domestic Conference",
+  ]);
+  assert.throws(() => toPaperItems([paper({ grade: "SCI" })]), /SCI/);
+});
+
+test("adds no author mark for a co-author and no link or PDF that is missing", () => {
+  const [item] = toPaperItems([
+    paper({ first_author: 0, url: null, pdf: null }),
+  ]);
+  assert.deepEqual(item.facts, ["SCIE(Q2)", "CMC"]);
+  assert.ok(!("pdfHref" in item));
+  assert.ok(!("href" in item));
+  assert.ok(!("linkLabel" in item));
+});
+
+test("names a dCollection link", () => {
+  const [item] = toPaperItems([
+    paper({ url: "http://www.dcollection.net/handler/kyonggi/000000057783" }),
+  ]);
+  assert.equal(item.linkLabel, "dCollection");
+});
+
+test("only an award given to the person counts as research", () => {
+  assert.deepEqual(
+    ["본인", "제품", "팀"].map(
+      (given_to) => toAwardItems([award({ given_to })])[0].category,
+    ),
+    ["research", "product", "product"],
+  );
+});
+
+test("shows award dates as year.month, or the year alone", () => {
+  assert.deepEqual(
+    ["2025-04-24", "2025-12", "2022"].map(
+      (dated) => toAwardItems([award({ dated })])[0].period,
+    ),
+    ["2025.04", "2025.12", "2022"],
+  );
+});
+
+test("keeps the award text, facts and links", () => {
+  assert.deepEqual(toAwardItems([award()]), [
+    {
+      id: "a",
+      category: "product",
+      title: "상 이름",
+      result: "결과",
+      period: "2025.12",
+      description: "설명",
+      facts: ["Plan2Do", "AI Safety"],
+      links: [{ label: "뉴스", href: "https://example.com" }],
+    },
+  ]);
+});
+
+test("puts only DACON and sign-language contests on the DACON page", () => {
+  const items = toDaconItems(
+    ["dacon-1", "sign-language", "lg-aimers-4", "hd-ai-final"].map((id) =>
+      contest({ id, title: id }),
+    ),
+  );
+  assert.deepEqual(
+    items.map((item) => item.title),
+    ["dacon-1", "sign-language"],
+  );
+});
+
+test("writes a DACON result as rank / entrants", () => {
+  assert.deepEqual(toDaconItems([contest()]), [
+    {
+      title: "대회",
+      result: "4 / 330",
+      period: "2023",
+      description: "설명",
+      facts: ["정형", "회귀"],
+      href: "https://dacon.io/competitions/official/1/overview/",
+    },
+  ]);
+});
+
+test("marks a submission made after the deadline", () => {
+  const [item] = toDaconItems([contest({ board: "마감 뒤" })]);
+  assert.equal(item.note, "마감 뒤 연습 제출");
+});
+
+test("keeps an old record without year or rank as 구형 기록 / 참가", () => {
+  const [item] = toDaconItems([
+    contest({ year: null, rank: null, field: null, board: null, url: null }),
+  ]);
+  assert.equal(item.period, "구형 기록");
+  assert.equal(item.result, "참가");
+  assert.ok(!("href" in item));
+});
+
+test("counts top percentages from final rankings only, boundary included", () => {
+  const list = [
+    contest({ rank: 1, field: 100 }),
+    contest({ rank: 5, field: 100 }),
+    contest({ rank: 6, field: 100 }),
+    contest({ rank: 1, field: 1000, board: "마감 뒤" }),
+    contest({ id: "lg-aimers-4", rank: 1, field: 1000 }),
+    contest({ rank: null, field: null, board: null }),
+  ];
+  assert.deepEqual(
+    [1, 5, 10].map((percent) => countTopPercent(list, percent)),
+    [1, 2, 3],
+  );
+});
+
+test("the exported data has 1 / 7 / 13 contests in the top 1% / 5% / 10%", () => {
+  assert.deepEqual(
+    [1, 5, 10].map((percent) => countTopPercent(career.contests, percent)),
+    [1, 7, 13],
+  );
+});
+
+// The home reel and the award sheet are static markup, so hold them to the data.
+const read = (file) =>
+  fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+
+test("the home reel states the same DACON counts as the data", () => {
+  const total = toDaconItems(career.contests).length;
+  const [top1, top5] = [1, 5].map((percent) =>
+    countTopPercent(career.contests, percent),
+  );
+  const reel = read("components/showreel/markup.js");
+  const data = read("data/showreel.json");
+
+  assert.ok(reel.includes(`DACON ${total}개 대회`));
+  assert.ok(reel.includes(`${total}개 대회 참여 · Top 5% ${top5}회`));
+  assert.ok(reel.includes(`Top 1% ×${top1}<`));
+  assert.ok(data.includes(`DACON ${total}개 대회`));
+  assert.ok(data.includes(`경진대회 ${total}개`));
+  assert.ok(data.includes(`Top 1% ×${top1}"`));
+});
+
+test("the 2021 KIIT award is not called a best paper", () => {
+  for (const file of [
+    "components/showreel/markup.js",
+    "components/AwardSheet.js",
+    "data/showreel.json",
+    "data/profile.js",
+  ]) {
+    assert.doesNotMatch(
+      read(file),
+      /KIIT[^<"·]{0,12}Best Paper|KIIT 2021 · BEST|KIIT 최우수/i,
+      file,
+    );
+  }
+});
