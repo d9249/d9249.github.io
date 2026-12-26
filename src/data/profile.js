@@ -1,6 +1,7 @@
 import career from "./career.json";
 import {
   countTopPercent,
+  daconPeriod,
   toAwardItems,
   toDaconItems,
   toPaperItems,
@@ -127,10 +128,10 @@ export const competitionItems = [
     title: "DACON 경진대회",
     score: { value: String(daconCount), label: "대회 참가" },
     result: `${daconCount}개 대회 참여`,
-    period: "2021 - 2024",
+    period: daconPeriod(career.contests),
     description:
       "컴퓨터 비전, 정형 데이터 분류, 시계열, 추천 시스템 등 다양한 AI 경진대회에 참여하며 데이터 분석과 모델링 경험을 축적했습니다.",
-    facts: [`Top 1% ${top1}`, `Top 5% ${top5}`, `Top 10% ${top10}`],
+    facts: [`Top 5% ${top5}`, `Top 10% ${top10}`],
     href: "/competitions/dacon/",
   },
   {
@@ -188,7 +189,7 @@ export const daconStats = [
 export const daconDomainSummary = [
   {
     title: "컴퓨터 비전",
-    count: "15개 대회",
+    count: "16개 대회",
     description:
       "이미지 분류, 객체 탐지, 이상치 탐지, 손동작 인식까지 다양한 비전 문제를 다뤘습니다.",
   },
@@ -202,7 +203,7 @@ export const daconDomainSummary = [
     title: "정형 데이터 회귀",
     count: "6개 대회",
     description:
-      "전력 사용량, 제주 특산물 가격, 조선해양 작업 중량처럼 수치 예측 과제를 수행했습니다.",
+      "전력 사용량, 제주 특산물 가격, 선박 대기시간처럼 수치 예측 과제를 수행했습니다.",
   },
   {
     title: "자연어 처리",

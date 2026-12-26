@@ -8,6 +8,7 @@ const {
   toAwardItems,
   toDaconItems,
   countTopPercent,
+  daconPeriod,
 } = require("./career");
 
 const paper = (extra = {}) => ({
@@ -198,18 +199,51 @@ const read = (file) =>
 
 test("the home reel states the same DACON counts as the data", () => {
   const total = toDaconItems(career.contests).length;
-  const [top1, top5] = [1, 5].map((percent) =>
-    countTopPercent(career.contests, percent),
-  );
+  const top5 = countTopPercent(career.contests, 5);
+  const period = daconPeriod(career.contests).replace(" - ", "–");
   const reel = read("components/showreel/markup.js");
   const data = read("data/showreel.json");
 
   assert.ok(reel.includes(`DACON ${total}개 대회`));
-  assert.ok(reel.includes(`${total}개 대회 참여 · Top 5% ${top5}회`));
-  assert.ok(reel.includes(`Top 1% ×${top1}<`));
+  assert.ok(reel.includes(`${total}개 대회 참여`));
+  assert.ok(reel.includes(`<b>DACON 상위 5%</b>`));
+  assert.ok(reel.includes(`<span class="val">${top5}회</span>`));
+  assert.ok(reel.includes(`Top 5% ×${top5}<`));
+  assert.ok(reel.includes(`경진대회 · ${period}<`));
   assert.ok(data.includes(`DACON ${total}개 대회`));
   assert.ok(data.includes(`경진대회 ${total}개`));
-  assert.ok(data.includes(`Top 1% ×${top1}"`));
+  assert.ok(data.includes(`Top 5% ×${top5}"`));
+  assert.ok(data.includes(`"years": "${period}",\n      "line": "DACON`));
+});
+
+test("only the DACON page tiles single out the top 1%", () => {
+  for (const file of ["components/showreel/markup.js", "data/showreel.json"]) {
+    assert.doesNotMatch(read(file), /Top 1%|상위 1%/, file);
+  }
+  assert.doesNotMatch(read("data/profile.js"), /`Top 1% /);
+});
+
+test("the field counts add up to the number of DACON contests", () => {
+  const counts = [
+    ...read("data/profile.js").matchAll(/count: "(\d+)개 대회"/g),
+  ];
+  assert.equal(
+    counts.reduce((sum, [, count]) => sum + Number(count), 0),
+    toDaconItems(career.contests).length,
+  );
+});
+
+test("gives the first and last year of the DACON list", () => {
+  assert.equal(
+    daconPeriod([
+      contest({ year: 2023 }),
+      contest({ year: null }),
+      contest({ year: 2020 }),
+      contest({ year: 2025 }),
+      contest({ id: "lg-aimers-4", year: 2030 }),
+    ]),
+    "2020 - 2025",
+  );
 });
 
 test("the 2021 KIIT award is not called a best paper", () => {

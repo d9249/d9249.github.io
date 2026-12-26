@@ -84,9 +84,18 @@ const countTopPercent = (contests, percent) =>
       contest.rank * 100 <= percent * contest.field,
   ).length;
 
+// first and last year of the DACON list, e.g. "2020 - 2025"
+const daconPeriod = (contests) => {
+  const years = contests
+    .filter((contest) => isDaconContest(contest) && contest.year != null)
+    .map((contest) => contest.year);
+  return `${Math.min(...years)} - ${Math.max(...years)}`;
+};
+
 module.exports = {
   toPaperItems,
   toAwardItems,
   toDaconItems,
   countTopPercent,
+  daconPeriod,
 };

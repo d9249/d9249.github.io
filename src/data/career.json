@@ -288,11 +288,11 @@
    "grade": "국내학회",
    "first_author": 1,
    "authors": "Sangmin Lee, Dohun Kim",
-   "about": "PoseNet 기반 헬스 트레이너 웹 서비스 논문으로 KIIT Best Paper Award를 수상했습니다.",
+   "about": "PoseNet 기반 헬스 트레이너 웹 서비스 논문으로 대학생논문경진대회 우수논문상 동상을 받았습니다.",
    "award": null,
    "url": null,
    "pdf": "/evidence/papers/posenet-health-trainer-web-service-kiit-2021.pdf",
-   "tags": "KIIT, Best Paper"
+   "tags": "KIIT, 우수논문상 동상"
   }
  ],
  "awards": [
@@ -322,7 +322,7 @@
    "dated": "2025-12",
    "given_to": "제품",
    "about": "AI 산업안전 플랫폼 Plan2Do가 첨단안전산업 제품 및 기술 대상에서 받았습니다.",
-   "tags": "Plan2Do, AI Safety, Minister Award",
+   "tags": "Plan2Do, AI Safety",
    "links": [
     {
      "label": "아시아나IDT 뉴스",
@@ -777,7 +777,7 @@
    "score": "31.81",
    "metric": "MAE",
    "lower_is_better": 1,
-   "about": "건설기계 센서 데이터를 활용해 작업 중량을 예측하고 예선 4위를 기록했습니다.",
+   "about": "선박이 항만에서 기다리는 시간을 예측하는 회귀 문제를 혼자 풀어 예선 4위로 본선에 올랐습니다.",
    "tags": "조선해양, 회귀, MAE",
    "url": "https://dacon.io/competitions/official/236158/overview/"
   },
@@ -972,7 +972,7 @@
    "score": null,
    "metric": null,
    "lower_is_better": null,
-   "about": "컴퓨터 비전 학습 경진대회에서 1위를 기록한 대표 성과입니다.",
+   "about": "대회가 끝난 뒤 연습으로 이미지 분류 모델을 제출했습니다.",
    "tags": "CV, 분류",
    "url": "https://dacon.io/competitions/official/235626/overview/"
   },
