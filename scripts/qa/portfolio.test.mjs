@@ -27,6 +27,7 @@ test("portfolio contents follow project jumps and stay in view when reopened", (
   withPage(async (page) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await go(page, "/portfolio/");
+    assert.equal(await byName(page, "확대해서 읽기").innerText(), "확대");
     const list = page.locator(".deck-contents");
     assert.equal(await list.getByRole("button").count(), slides.length);
     for (const group of ["ONDOKS", "Harmony", "Fovea-KG", "대회"]) {
@@ -71,6 +72,12 @@ test("narrow portfolio contents and magnification preserve place and restore foc
     await sheet.waitFor({ state: "detached" });
     assert(await toggle.evaluate((el) => el === document.activeElement));
     const zoom = byName(page, "확대해서 읽기");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await zoom.innerText(), "");
+    assert(await zoom.locator("svg").isVisible());
+    const { width, height } = await zoom.boundingBox();
+    assert(width >= 44 && height >= 44);
+    await page.setViewportSize({ width: 320, height: 700 });
     await zoom.tap();
     const dialog = page.getByRole("dialog", { name: "이미지 뷰어" });
     await dialog

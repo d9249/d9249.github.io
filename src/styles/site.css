@@ -1213,6 +1213,13 @@ html[lang="ko"] body {
   .presentation-shell > .deck-contents {
     display: none;
   }
+  .deck-zoom span {
+    display: none;
+  }
+  .deck-controls .deck-zoom {
+    width: var(--control-height);
+    padding-inline: 0;
+  }
   .deck-heading {
     grid-template-columns: auto 1fr auto;
     gap: var(--space-3);
@@ -1295,7 +1302,6 @@ html[lang="ko"] body {
     font-size: 0.8125rem;
   }
   .deck-controls .deck-zoom {
-    padding-inline: var(--space-3);
     margin: 0;
   }
   .deck-progress {
@@ -1314,19 +1320,10 @@ html[lang="ko"] body {
   .deck-stage:is(:fullscreen, .is-fallback-fullscreen) .deck-edge {
     display: none;
   }
-  .deck-controls .deck-zoom {
-    padding-inline: var(--space-2);
-  }
 }
 @media (max-width: 360px) {
   .deck-controls {
     padding-inline: 0;
-  }
-  .deck-zoom span {
-    display: none;
-  }
-  .deck-controls .deck-zoom {
-    width: var(--control-height);
   }
   .deck-jump {
     font-size: 0.8125rem;
