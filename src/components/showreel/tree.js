@@ -386,7 +386,7 @@ export function createTreeKit({
   }
   // a finished tree, drawn once into an offscreen canvas and then only swayed
   function treeCache(store, G, dpr, o, key) {
-    key = [key, G.F.toFixed(1), dpr, tintMe(), ready()].join("|");
+    key = [key, G.F, G.ox, G.oy, dpr, tintMe(), ready()].join("|");
     if (store.key === key && store.c) return store;
     const b = o.next ? TBN : TB,
       x0 = G.ox + b[0] * G.F - 4,
@@ -419,11 +419,11 @@ export function createTreeKit({
     c2d.restore();
   }
 
-  function fitTree(b, x0, y0, x1, y1, ax = 0.5) {
+  function fitTree(b, x0, y0, x1, y1, ax = 0.5, ay = 1) {
     // place the frame so tree bounds b fill the box (x0,y0)-(x1,y1)
     const F = Math.min((y1 - y0) / (b[3] - b[1]), (x1 - x0) / (b[2] - b[0]));
     const ox = x0 + (x1 - x0 - (b[2] - b[0]) * F) * ax - b[0] * F,
-      oy = y1 - b[3] * F;
+      oy = y0 + (y1 - y0 - (b[3] - b[1]) * F) * ay - b[1] * F;
     return { F, ox, oy, yG: oy + G0[1] * F };
   }
 

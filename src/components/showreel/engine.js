@@ -82,23 +82,12 @@ export function mountShowreel(root, DATA, TREE) {
   /* ─────────── 01 HOOK ─────────── */
   const hookSec = $("#hook"),
     hookCanvas = $("#hookCanvas"),
-    hctx = hookCanvas.getContext("2d"),
-    hookPanel = $(".panel--hook");
+    hctx = hookCanvas.getContext("2d");
   const hookStore = {};
-  function hookLayout(W, H) {
-    const mob = W < 760;
-    const top = mob
-      ? hookPanel.getBoundingClientRect().bottom -
-        hookSec.getBoundingClientRect().top +
-        10
-      : 92;
-    return mob
-      ? fitTree(TB, 12, top, W - 12, H - 46 - 16)
-      : fitTree(TB, W * 0.47, top, W - 40, H - 46 - 20);
-  }
   function drawHook(now) {
     const r = hookCanvas.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return false;
+    if (r.bottom < 0 || r.top > window.innerHeight || !r.width || !r.height)
+      return false;
     const dpr = Math.min(devicePixelRatio || 1, 2),
       W = r.width,
       H = r.height;
@@ -111,7 +100,7 @@ export function mountShowreel(root, DATA, TREE) {
     }
     hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     hctx.clearRect(0, 0, W, H);
-    const G = hookLayout(W, H);
+    const G = fitTree(TB, 6, 0, W - 6, H, 0.5, 0.5);
     drawShadow(hctx, G, N, 1);
     const st = treeCache(hookStore, G, dpr, {}, "hook");
     drawSwayed(hctx, st, G.yG, swayK(now, 0.016));
@@ -285,26 +274,34 @@ export function mountShowreel(root, DATA, TREE) {
   );
   pCount.textContent = `— / ${pad2(N)}`;
 
+  const stacked = () =>
+    getComputedStyle(runStage).getPropertyValue("--stack-run").trim() === "1";
   function runLayout() {
     const W = runStage.clientWidth,
       H = runStage.clientHeight,
-      mob = W < 760,
-      gut = clamp(W * 0.04, 16, 56);
-    if (mob) {
-      if (dock.parentNode !== runStage) runStage.append(dock);
-    } else if (dock.parentNode !== runPanel) runPanel.append(dock);
+      mob = stacked(),
+      labels = !!rLabs[0]?.offsetWidth,
+      gut = runPanel.offsetLeft;
     const sr = runStage.getBoundingClientRect(),
       dpr = Math.min(devicePixelRatio || 1, 2);
     let G;
     if (mob) {
       const top = runPanel.getBoundingClientRect().bottom - sr.top + 8,
         bot = dock.getBoundingClientRect().top - sr.top - 10;
-      G = fitTree(TB, gut - 4, top, W - gut + 4, bot);
+      G = fitTree(TB, gut, top, W - gut, bot, 0.5, 0.5);
     } else {
       const left = runPanel.getBoundingClientRect().right - sr.left + 40;
-      G = fitTree(TB, left, 104, W - gut, H - 46 - 18 - 50);
+      G = fitTree(
+        TB,
+        left,
+        runPanel.offsetTop,
+        W - gut,
+        H - hud.offsetHeight - (labels ? 68 : 16),
+        0.5,
+        0.5,
+      );
     }
-    return { W, H, mob, gut, dpr, ...G };
+    return { W, H, mob, labels, gut, dpr, ...G };
   }
   function sizeCanvas() {
     L = runLayout();
@@ -335,10 +332,12 @@ export function mountShowreel(root, DATA, TREE) {
       rb = (rsp[6] + rsp[8]) / RES,
       rx0 = rsp[5] / RES - 0.05,
       rx1 = (rsp[5] + rsp[7]) / RES + 0.05;
+    let nextPin = 0;
     L.rpins = rPins.map((e, i) => {
       const p = TIPS[tipOf[i]],
-        x = L.ox + p[0] * L.F,
+        x = Math.max(nextPin, L.ox + p[0] * L.F),
         y = L.oy + p[1] * L.F;
+      nextPin = x + e.offsetWidth + 2;
       e.style.left = x + "px";
       e.style.top = y + "px";
       return [x, y];
@@ -396,7 +395,7 @@ export function mountShowreel(root, DATA, TREE) {
       }
     }
     // research: leader lines from each root tip down to its label
-    if (!L.mob && t >= 0) {
+    if (L.labels && t >= 0) {
       const fg = cssVar("--fg"),
         qs = focusSel && focusSel.k === "q" ? focusSel.i : -1;
       ctx.save();
@@ -424,7 +423,7 @@ export function mountShowreel(root, DATA, TREE) {
     }
     // overlays follow the timeline
     rRows.forEach((li, i) =>
-      li.style.setProperty("--on", t >= resStart(i) ? 1 : 0),
+      li.style.setProperty("--on", preview || t >= resStart(i) ? 1 : 0),
     );
     rPins.forEach((e, i) => {
       const p = clamp((t - resStart(i) - 0.15) / 0.3);
@@ -435,7 +434,7 @@ export function mountShowreel(root, DATA, TREE) {
       e.style.setProperty("--on", t >= resStart(i) + 0.45 ? 1 : 0),
     );
     rows.forEach((li, j) =>
-      li.style.setProperty("--on", t >= projStart(j) + 0.1 ? 1 : 0),
+      li.style.setProperty("--on", preview || t >= projStart(j) + 0.1 ? 1 : 0),
     );
     pins.forEach((e, j) => {
       const p = clamp((t - projStart(j) - 0.25) / 0.3);
@@ -714,7 +713,8 @@ export function mountShowreel(root, DATA, TREE) {
   endCap.querySelector("em").textContent = `${pad2(N + 1)} · 다음 프로젝트`;
   function drawEnd(now) {
     const r = endCanvas.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return false;
+    if (r.bottom < 0 || r.top > window.innerHeight || !r.width || !r.height)
+      return false;
     const dpr = Math.min(devicePixelRatio || 1, 2),
       W = r.width,
       H = r.height;
@@ -795,6 +795,8 @@ export function mountShowreel(root, DATA, TREE) {
     $("#check"),
   ];
   let vh = window.innerHeight,
+    intro = 0,
+    preview = false,
     rests = [],
     targets = [],
     maxScroll = 1,
@@ -806,7 +808,13 @@ export function mountShowreel(root, DATA, TREE) {
     vh = window.innerHeight;
     root.style.setProperty("--hh", (mast ? mast.offsetHeight : 0) + "px"); // the site header sits above every shot
     flipSec.style.height = (NC * PF + (NC - 1) * QF) * vh + vh + "px";
-    sticky2D.forEach((s) => (s.style.height = 1.55 * vh + "px"));
+    const parent = stacked() ? runStage : runPanel;
+    if (dock.parentNode !== parent) parent.append(dock);
+    // Let short stages reveal the following shot and tall ones scroll to their last line.
+    sticky2D.forEach((s) => {
+      const height = s === runSec ? runStage.offsetHeight : vh;
+      s.style.height = (height === vh ? 1.55 * vh : height) + "px";
+    });
     const top = (el) => el.getBoundingClientRect().top + window.scrollY;
     geo = {
       hook: top(hookSec),
@@ -814,11 +822,13 @@ export function mountShowreel(root, DATA, TREE) {
       flip: top(flipSec),
       end: top(endSec),
     };
+    intro = Math.min(vh, geo.run - geo.hook);
+    preview = geo.run + runPanel.offsetTop < vh - hud.offsetHeight;
     maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     rests = [[geo.hook, geo.hook]];
     sticky2D.forEach((s) => {
       const a = top(s);
-      rests.push([a, a + s.offsetHeight - vh]);
+      rests.push([a, a + Math.max(0, s.offsetHeight - vh)]);
     });
     for (let i = 0; i < NC; i++) {
       const a = geo.flip + i * (PF + QF) * vh;
@@ -867,12 +877,12 @@ export function mountShowreel(root, DATA, TREE) {
     }
     dur = dur ?? clamp(520 + (Math.abs(dist) / vh) * 640, 600, 1900);
     return new Promise((done) => {
-      const a = (anim = { cancel: false, done }),
+      const a = (anim = { cancel: false, done, from: y0, to: y }),
         t0 = performance.now();
       const step = (now) => {
         if (a.cancel || !alive) return;
         const k = clamp((now - t0) / dur);
-        jumpTo(y0 + dist * curve(k));
+        jumpTo(a.from + (a.to - a.from) * curve(k));
         if (k < 1) requestAnimationFrame(step);
         else {
           if (anim === a) anim = null;
@@ -921,7 +931,7 @@ export function mountShowreel(root, DATA, TREE) {
   function settle() {
     if (rm || anim || touching || play.on) return;
     const y = window.scrollY;
-    if (y > reelEnd + 2) return; // past the reel: ordinary page, no settling
+    if (y === play.pausedY || y > reelEnd + 2) return; // past the reel: ordinary page, no settling
     if (rests.some(([a, b]) => y >= a - 2 && y <= b + 2)) return;
     let to = null,
       d = Infinity;
@@ -931,9 +941,10 @@ export function mountShowreel(root, DATA, TREE) {
           d = Math.abs(e - y);
           to = e;
         }
+    const span = y < geo.run ? intro : vh;
     const fl = y - geo.flip,
       inFlip = fl > 0 && fl < flipSec.offsetHeight - vh;
-    if (d <= (inFlip ? QF * vh * 0.5 + 4 : vh * 0.16))
+    if (d <= (inFlip ? QF * vh * 0.5 + 4 : span * 0.16))
       animateTo(
         to + (to > y ? 1 : -1),
         clamp(240 + d * 1.6, 260, 520),
@@ -948,19 +959,19 @@ export function mountShowreel(root, DATA, TREE) {
     on(window, "scrollend", () => scheduleSettle(140));
 
   /* ▶ reel playback: each shot is brought up, allowed to finish, held, then the next one comes in */
-  const play = { on: false, token: 0 },
+  const play = { on: false, token: 0, pausedY: null, shot: 0 },
     playBtn = $("#playBtn");
   const shotNow = () => {
     const y = window.scrollY;
     let c = 0;
     targets.forEach((t, i) => {
-      if (y >= t - vh * 0.45) c = i;
+      if (i && y >= t - Math.min(vh, t - targets[i - 1]) * 0.45) c = i;
     });
     return c;
   };
   let playKey = "";
   function playUI() {
-    const atEnd = !play.on && window.scrollY >= reelEnd - 4,
+    const atEnd = !play.on && window.scrollY >= targets[7] - 4,
       key = play.on + "|" + atEnd;
     if (key === playKey) return;
     playKey = key;
@@ -995,9 +1006,16 @@ export function mountShowreel(root, DATA, TREE) {
       while (live() && !cond() && performance.now() - t0 < max) await wait(60);
     };
     const go = async (y) => live() && (await animateTo(y));
-    let i = window.scrollY >= reelEnd - 4 ? 0 : shotNow();
+    let i =
+      play.pausedY === window.scrollY
+        ? play.shot
+        : window.scrollY >= targets[7] - 4
+          ? 0
+          : shotNow();
+    play.pausedY = null;
     if (i === 0 && window.scrollY > 2) await go(0);
     for (; i < SHOTS.length && live(); i++) {
+      play.shot = i;
       if (i === 6) {
         // cases: one cut after another, long enough to read
         const c0 =
@@ -1028,6 +1046,7 @@ export function mountShowreel(root, DATA, TREE) {
   }
   playBtn.addEventListener("click", () => {
     if (play.on) {
+      play.pausedY = window.scrollY;
       stopAnim(true);
       pausePlay();
     } else runPlay();
@@ -1052,6 +1071,7 @@ export function mountShowreel(root, DATA, TREE) {
 
   let ticking = false;
   function onScroll() {
+    if (play.pausedY !== window.scrollY) play.pausedY = null;
     if (!anim) scheduleSettle();
     queue();
   }
@@ -1077,15 +1097,19 @@ export function mountShowreel(root, DATA, TREE) {
 
     // grow: plays once the shot fills the screen, resets when it has left
     const rr = runSec.getBoundingClientRect();
-    if (grow.t0 == null && rr.top <= vh * 0.35 && rr.bottom >= vh * 0.65)
+    if (
+      grow.t0 == null &&
+      rr.top <= intro * 0.35 &&
+      rr.bottom >= Math.min(vh, rr.height) * 0.65
+    )
       grow.t0 = now;
-    if (grow.t0 != null && (rr.top >= vh || rr.bottom <= 0)) {
+    if (grow.t0 != null && (rr.top >= intro || rr.bottom <= 0)) {
       grow.t0 = null;
       hover = null;
     }
     const runVisible = rr.bottom > 0 && rr.top < vh;
     const runLive = runVisible ? drawRun(now) : false;
-    const hookLive = y < vh * 1.2 ? drawHook(now) : false;
+    const hookLive = y < geo.run ? drawHook(now) : false;
 
     // montage
     const fl = y - geo.flip;
@@ -1098,9 +1122,30 @@ export function mountShowreel(root, DATA, TREE) {
   }
   on(window, "scroll", onScroll, { passive: true });
   on(window, "resize", () => {
+    const previous = targets;
+    const y = window.scrollY;
+    measure();
+    // Keep the same shot and fractional progress when rotating, even mid-playback.
+    const remap = (pos) => {
+      const i = previous.findLastIndex((top) => top <= pos);
+      if (i < 0) return pos;
+      if (i === previous.length - 1) return targets[i] + pos - previous[i];
+      const k = (pos - previous[i]) / (previous[i + 1] - previous[i]);
+      return targets[i] + k * (targets[i + 1] - targets[i]);
+    };
+    if (anim) {
+      anim.from = remap(anim.from);
+      anim.to = remap(anim.to);
+    }
+    if (y > 0 && y <= previous[7]) jumpTo(remap(y));
+    queue();
+  });
+  const dockObserver = new ResizeObserver(() => {
     measure();
     queue();
   });
+  dockObserver.observe(dock);
+  disposers.push(() => dockObserver.disconnect());
   if (document.fonts)
     document.fonts.ready.then(() => {
       if (alive) {

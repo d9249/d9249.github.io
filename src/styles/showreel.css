@@ -53,6 +53,7 @@
   position: relative;
   margin-top: calc(-1 * var(--hh));
   overflow-x: clip;
+  overflow-anchor: none;
   color: var(--fg);
   background: var(--bg);
   font: 400 16px/1.65 var(--f-body);
@@ -270,7 +271,7 @@ html[data-theme="dark"] .reel {
     display: none;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 550px) {
   .reel .tcbox > span,
   .reel .tcbox > i {
     display: none;
@@ -286,6 +287,21 @@ html[data-theme="dark"] .reel {
   }
   .reel .tcbox {
     gap: 8px;
+  }
+}
+@media (max-width: 389px) {
+  .reel .hud {
+    padding-inline: 8px;
+  }
+  .reel .hud-in,
+  .reel .tcbox {
+    gap: 4px;
+  }
+  .reel .rail button {
+    padding-inline: 3px;
+  }
+  .reel .rail button::after {
+    inset-inline: 3px;
   }
 }
 .reel .shot {
@@ -408,26 +424,27 @@ html[data-theme="dark"] .reel {
 }
 .reel .hook {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-rows: 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: min(100svh, clamp(600px, 74vw, 1080px));
+  padding: calc(var(--hh) + env(safe-area-inset-top, 0px) + 64px) var(--gut)
+    calc(var(--hud) + env(safe-area-inset-bottom, 0px) + 20px);
 }
 .reel #hookCanvas {
   position: absolute;
+  grid-area: 1 / 2 / 2 / 3;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
-.reel .hook .panel--hook {
-  position: absolute;
-}
 .reel .run-panel {
-  position: absolute;
+  position: relative;
   z-index: 5;
-  left: var(--gut);
-  top: calc(var(--hh) + env(safe-area-inset-top, 0px) + 64px);
-  width: min(500px, calc(38vw));
+  width: min(500px, 38vw);
 }
 .reel .run-panel .h2 {
   margin-top: 6px;
@@ -598,7 +615,12 @@ html[data-theme="dark"] .reel {
   font-size: 13px;
 }
 .reel .stage--run {
-  padding: 0;
+  height: auto;
+  min-height: min(100svh, 980px);
+  padding-bottom: calc(var(--hud) + env(safe-area-inset-bottom, 0px) + 16px);
+}
+.reel .run-panel > .run-dock {
+  min-height: 136px;
 }
 .reel .stage--run .paper {
   position: absolute;
@@ -767,12 +789,31 @@ html[data-theme="dark"] .reel {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-height: 860px) and (min-width: 761px) {
+@media (max-height: 940px) and (min-width: 761px) {
   .reel .rp-lede {
     display: none;
   }
   .reel .run-panel .h2 {
     font-size: 30px;
+  }
+}
+@media (max-height: 850px) and (min-width: 761px) {
+  .reel .rp-list a {
+    padding-block: clamp(1px, 3vh - 21px, 3px);
+  }
+  .reel .run-panel > .run-dock {
+    min-height: 110px;
+  }
+  .reel .rp-detail {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .reel .rp-sec {
+    margin-top: 8px;
+  }
+  .reel .run-panel .h2 {
+    font-size: 26px;
   }
 }
 .reel .hit {
@@ -807,11 +848,14 @@ html[data-theme="dark"] .reel {
   border: 1px dashed var(--rule-2);
   border-radius: 3px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 719px) {
+  .reel .stage--run {
+    --stack-run: 1;
+    min-height: clamp(568px, 100svh, 1040px);
+    padding-top: calc(var(--hh) + env(safe-area-inset-top, 0px) + 58px);
+  }
   .reel .run-panel {
     width: auto;
-    right: var(--gut);
-    top: calc(var(--hh) + env(safe-area-inset-top, 0px) + 58px);
   }
   .reel .run-panel .h2 {
     font-size: 22px;
@@ -883,8 +927,6 @@ html[data-theme="dark"] .reel {
     height: 18px;
     font-size: 9px;
   }
-}
-@media (max-width: 760px) {
   .reel .stage--run > .run-dock {
     position: absolute;
     z-index: 5;
@@ -898,8 +940,40 @@ html[data-theme="dark"] .reel {
   }
   .reel .run-dock .rp-detail {
     min-height: 86px;
+    line-height: 1.35;
     margin-top: 6px;
     font-size: 13px;
+  }
+}
+@media (min-width: 620px) and (max-height: 719px) {
+  .reel .stage--run {
+    --stack-run: 0;
+    min-height: 100svh;
+    padding-block: calc(var(--hh) + 52px) calc(var(--hud) + 10px);
+  }
+  .reel .run-panel {
+    width: 45%;
+  }
+  .reel .run-panel > .run-dock {
+    margin-top: 8px;
+    min-height: 0;
+  }
+  .reel .run-panel .h2 {
+    font-size: 20px;
+    margin-top: 0;
+  }
+  .reel .run-panel .eyebrow {
+    display: none;
+  }
+  .reel .rp-detail .d-name {
+    font-size: 15px;
+  }
+}
+@media (max-height: 600px) {
+  .reel .pin {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
   }
 }
 .reel .panels {
@@ -921,14 +995,7 @@ html[data-theme="dark"] .reel {
   pointer-events: auto;
 }
 .reel .panel--hook {
-  position: absolute;
-  z-index: 5;
-  left: var(--gut);
-  top: 50%;
-  width: min(620px, 48vw);
-  transform: translateY(calc(-50% + var(--hy, 0px)));
-  opacity: var(--hw, 1);
-  pointer-events: auto;
+  grid-area: 1 / 1;
 }
 .reel .hook-title {
   font: 700 clamp(46px, 6.6vw, 108px)/1.04 var(--f-body);
@@ -1178,12 +1245,21 @@ html[data-theme="dark"] .reel {
 .reel .p-final .lede {
   max-width: 32em;
 }
-@media (max-width: 760px) {
-  .reel .panel--hook {
-    top: calc(var(--hh) + env(safe-area-inset-top, 0px) + 62px);
-    transform: translateY(var(--hy, 0px));
-    width: auto;
-    right: var(--gut);
+@media (max-width: 619px) {
+  .reel .hook {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(140px, 1fr);
+    gap: 12px;
+    padding-block: calc(var(--hh) + env(safe-area-inset-top, 0px) + 58px)
+      calc(var(--hud) + env(safe-area-inset-bottom, 0px) + 16px);
+    min-height: min(100svh, calc(110vw + 460px));
+  }
+  .reel #hookCanvas {
+    grid-area: 2 / 1 / 3 / 2;
+  }
+  .reel .panel--hook .eyebrow {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 0.08em;
   }
   .reel .hook-title {
     font-size: clamp(40px, 11.5vw, 58px);
@@ -1200,6 +1276,8 @@ html[data-theme="dark"] .reel {
     margin-top: 12px;
     font-size: 14px;
   }
+}
+@media (max-width: 760px) {
   .reel .cue {
     display: none;
   }
@@ -1219,6 +1297,45 @@ html[data-theme="dark"] .reel {
   }
   .reel .p-final .lede {
     font-size: 14px;
+  }
+}
+@media (max-width: 619px) and (max-height: 680px) {
+  .reel .hook-title {
+    margin-top: 10px;
+    font-size: clamp(34px, 10vw, 48px);
+  }
+  .reel .hook-sub,
+  .reel .hook-quote {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 620px) and (max-height: 520px) {
+  .reel .hook {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-block: calc(var(--hh) + 52px) calc(var(--hud) + 10px);
+  }
+  .reel .panel--hook .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .reel .hook-title {
+    margin-top: 8px;
+    font-size: 36px;
+  }
+  .reel .hook-sub,
+  .reel .hook-quote {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .reel .cue {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+  .reel .cue i {
+    height: 14px;
   }
 }
 .reel .sk {
@@ -2267,6 +2384,15 @@ html[data-theme="dark"] .reel .stamp {
     font-size: 12px;
   }
 }
+@media (max-height: 680px) {
+  .reel .case-in {
+    overflow-y: auto;
+  }
+  .reel .case-r {
+    justify-content: start;
+    min-height: max-content;
+  }
+}
 .reel .endcard {
   position: relative;
   min-height: 100vh;
@@ -2384,7 +2510,7 @@ html[data-theme="dark"] .reel .stamp {
 }
 @media (max-width: 760px) {
   .reel .endcard {
-    padding-top: calc(var(--hh) + 56px);
+    padding-top: calc(var(--hh) + 76px);
     gap: 12px;
   }
   .reel .end {
@@ -2418,7 +2544,7 @@ html[data-theme="dark"] .reel .stamp {
   .reel .mail {
     margin-top: 14px;
   }
-  }
+}
 @media (prefers-reduced-motion: reduce) {
   .reel .hook-title .w,
   .reel .hook-quote,
