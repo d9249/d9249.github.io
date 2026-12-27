@@ -45,6 +45,13 @@ test("a tall window shows the real research and project rows below the centered 
         i,
       );
       assert.equal(await page.locator("#rail [aria-current]").count(), 1);
+      assert.equal(
+        await page
+          .locator("[data-shot] [data-in]")
+          .nth(i - 1)
+          .textContent(),
+        "TC " + (await page.locator("#tc").textContent()),
+      );
     }
     assert.equal(await page.evaluate(() => scrollY), 0);
   }));

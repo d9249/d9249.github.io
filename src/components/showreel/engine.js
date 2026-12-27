@@ -815,7 +815,8 @@ export function mountShowreel(root, DATA, TREE) {
       const height = s === runSec ? runStage.offsetHeight : vh;
       s.style.height = (height === vh ? 1.55 * vh : height) + "px";
     });
-    const top = (el) => el.getBoundingClientRect().top + window.scrollY;
+    const top = (el) =>
+      Math.round(el.getBoundingClientRect().top + window.scrollY);
     geo = {
       hook: top(hookSec),
       run: top(runSec),
@@ -1023,12 +1024,12 @@ export function mountShowreel(root, DATA, TREE) {
             ? Math.round(uFrom(window.scrollY - geo.flip, PF, QF, NC))
             : 0;
         for (let c = c0; c < NC && live(); c++) {
-          await go(geo.flip + c * (PF + QF) * vh + 2);
+          await go(geo.flip + c * (PF + QF) * vh);
           await wait(c === NC - 1 ? 2600 : 3200);
         }
         continue;
       }
-      await go(i === 7 ? targets[7] : targets[i] + (i ? 2 : 0));
+      await go(targets[i]);
       if (!live()) break;
       if (i === 0) await wait(2400);
       else if (i === 1) {
@@ -1062,7 +1063,7 @@ export function mountShowreel(root, DATA, TREE) {
     b.setAttribute("aria-label", `샷 ${i + 1} ${s}로 이동`);
     b.addEventListener("click", () => {
       pausePlay();
-      animateTo(i === 7 ? targets[7] : targets[i] + (i ? 2 : 0));
+      animateTo(targets[i]);
     });
     li.append(b);
     rail.append(li);
@@ -1103,7 +1104,7 @@ export function mountShowreel(root, DATA, TREE) {
       rr.bottom >= Math.min(vh, rr.height) * 0.65
     )
       grow.t0 = now;
-    if (grow.t0 != null && (rr.top >= intro || rr.bottom <= 0)) {
+    if (grow.t0 != null && (rr.top >= intro - 0.5 || rr.bottom <= 0)) {
       grow.t0 = null;
       hover = null;
     }
