@@ -118,7 +118,6 @@ select {
 
 /* ── Button ─────────────────────────────────────────────────────────────── */
 .ui-button,
-.deck-button,
 .paper-viewer-toggle,
 .pagination-step,
 .pagination-page,
@@ -147,8 +146,7 @@ select {
 }
 
 /* primary — ink fill; one per view */
-.ui-button--primary,
-.deck-button-strong {
+.ui-button--primary {
   border-color: var(--control-primary-fill);
   background: var(--control-primary-fill);
   color: var(--on-accent);
@@ -173,7 +171,6 @@ select {
 /* selected — pagination, pressed toggles */
 .ui-button.is-active,
 .pagination-page.is-active,
-.deck-button[aria-pressed="true"],
 .ui-button[aria-pressed="true"] {
   border-color: var(--fg);
   background: var(--fg);
@@ -333,7 +330,6 @@ select {
 .empty-state,
 .newsroom-canvas-shell,
 .newsroom-panel,
-.deck-stage,
 .related-card,
 .source-card {
   border: 1px solid var(--border);

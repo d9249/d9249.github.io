@@ -16,8 +16,7 @@ export default function usePortfolioDeck(slides) {
   const [isLandscapeMode, setIsLandscapeMode] = React.useState(false);
   const [controlsVisible, setControlsVisible] = React.useState(true);
   const stageRef = React.useRef(null);
-  const slideStripRef = React.useRef(null);
-  const activeThumbRef = React.useRef(null);
+  const presentationOpener = React.useRef(null);
   const hideControlsTimerRef = React.useRef(null);
   const activeSlide = slides[activeIndex];
   const isPresentationMode = isNativeFullscreen || isFallbackFullscreen;
@@ -46,6 +45,7 @@ export default function usePortfolioDeck(slides) {
       return;
     }
 
+    presentationOpener.current = document.activeElement;
     document.activeElement?.blur?.();
     setControlsVisible(true);
     setIsLandscapeMode(landscape);
@@ -144,17 +144,21 @@ export default function usePortfolioDeck(slides) {
     if (!isPresentationMode) {
       window.clearTimeout(hideControlsTimerRef.current);
       setControlsVisible(true);
+      if (!document.querySelector("dialog[open]")) {
+        presentationOpener.current?.focus({ preventScroll: true });
+      }
+      presentationOpener.current = null;
       return undefined;
     }
 
     showFullscreenControls();
     document.addEventListener("mousemove", showFullscreenControls);
-    document.addEventListener("touchstart", showFullscreenControls);
+    document.addEventListener("pointerdown", showFullscreenControls);
 
     return () => {
       window.clearTimeout(hideControlsTimerRef.current);
       document.removeEventListener("mousemove", showFullscreenControls);
-      document.removeEventListener("touchstart", showFullscreenControls);
+      document.removeEventListener("pointerdown", showFullscreenControls);
     };
   }, [isPresentationMode, showFullscreenControls]);
 
@@ -178,7 +182,9 @@ export default function usePortfolioDeck(slides) {
     const handleKeyDown = (event) => {
       if (
         event.defaultPrevented ||
-        document.querySelector("dialog[open], .search-dialog") ||
+        document.querySelector(
+          "dialog[open], .search-dialog, html.nav-is-open",
+        ) ||
         event.metaKey ||
         event.ctrlKey ||
         event.altKey
@@ -186,6 +192,27 @@ export default function usePortfolioDeck(slides) {
         return;
       }
 
+      if (event.key === "Escape" && isPresentationMode) {
+        event.preventDefault();
+        leavePresentationMode();
+        return;
+      }
+      if (isPresentationMode && event.key === "Tab") {
+        const controls = stageRef.current.querySelectorAll(
+          "button:enabled, input",
+        );
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (
+          !stageRef.current.contains(document.activeElement) ||
+          document.activeElement === (event.shiftKey ? first : last)
+        ) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus({ preventScroll: true });
+        }
+      }
+      if (event.target.closest?.("select, input, textarea, [contenteditable]"))
+        return;
       showFullscreenControls();
 
       if (event.key === "ArrowRight" || event.key === "PageDown") {
@@ -217,11 +244,6 @@ export default function usePortfolioDeck(slides) {
         event.preventDefault();
         toggleLandscapeMode();
       }
-
-      if (event.key === "Escape" && isFallbackFullscreen) {
-        event.preventDefault();
-        leavePresentationMode();
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -233,7 +255,7 @@ export default function usePortfolioDeck(slides) {
     goPrevious,
     goToSlide,
     showFullscreenControls,
-    isFallbackFullscreen,
+    isPresentationMode,
     leavePresentationMode,
     slides.length,
     toggleFullscreen,
@@ -244,22 +266,6 @@ export default function usePortfolioDeck(slides) {
     setActiveIndex((current) => clampSlideIndex(current, slides.length));
   }, [slides.length]);
 
-  React.useEffect(() => {
-    const strip = slideStripRef.current;
-    const thumbnail = activeThumbRef.current;
-    if (!strip || !thumbnail) return;
-
-    const targetLeft =
-      thumbnail.offsetLeft - (strip.clientWidth - thumbnail.offsetWidth) / 2;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    strip.scrollTo({
-      behavior: reduceMotion ? "auto" : "smooth",
-      left: Math.max(0, targetLeft),
-    });
-  }, [activeIndex]);
-
   return {
     activeIndex,
     activeSlide,
@@ -268,8 +274,6 @@ export default function usePortfolioDeck(slides) {
     isLandscapeMode,
     isPresentationMode,
     stageRef,
-    slideStripRef,
-    activeThumbRef,
     goFirst,
     goNext,
     goPrevious,
