@@ -5,13 +5,8 @@ import Layout from "../components/Layout";
 import { PageHeader } from "../components/ui";
 import deck from "../data/portfolioSlides.json";
 
-const MAX_PORTFOLIO_SLIDES = 36;
-
 const PortfolioPage = () => {
-  const slides = React.useMemo(
-    () => (deck.slides || []).slice(0, MAX_PORTFOLIO_SLIDES),
-    [],
-  );
+  const slides = deck.slides;
   const galleryImages = React.useMemo(
     () => slides.map((slide) => ({ ...slide, key: slide.src })),
     [slides],
