@@ -11,7 +11,7 @@
 - RAG, Document AI, multi-agent, 추천 시스템 중심 프로젝트 아카이브
 - 논문, 수상, 대회, 기술 스택, 경력 타임라인
 - Markdown 기반 기술 블로그와 프로젝트 사례
-- Keynote에서 export한 발표용 포트폴리오 슬라이드 뷰어
+- 발표용 포트폴리오 슬라이드 뷰어
 - 출처·라이선스를 밝힌 프롬프트 라이브러리와 프롬프트 빌더 (`/prompts/`)
 
 주요 화면은 `src/pages/` 아래에 있으며 홈, 프로젝트, 연구, 수상, 대회,
@@ -36,7 +36,7 @@ content/prompts/*.json                   Prompt library data (see content/prompt
 src/components/                          Shared React components
 src/data/profile.js                      Profile, career, awards, papers, competitions data
 src/data/categories.json                 Blog category navigation and generated category pages
-src/data/portfolioSlides.json            Generated portfolio slide manifest
+src/data/portfolioSlides.json            Portfolio slide manifest (order, titles, alt text)
 src/pages/                               Gatsby page routes
 src/templates/                           Blog and project templates
 src/components/ui/                       Shared UI primitives (Button, Card, Chip, Label)
@@ -49,9 +49,9 @@ src/styles/showreel.css                  Home reel, scoped under .reel
 static/showreel/tree/                    Tree sprite atlases for the reel
 scripts/showreel/                        Tree render (Blender) + atlas build — see its README
 src/utils/tags.js                        Blog tag slug helpers
-static/portfolio/slides/                 Exported portfolio slide images
+static/portfolio/slides/<edition>/       Portfolio slide images, one folder per edition
 static/evidence/                         Public evidence files
-scripts/portfolio/export-keynote.js      Local Keynote-to-web export script
+scripts/portfolio/export-keynote.js      Optional: new edition from a Keynote file
 scripts/prompts/                         Prompt import, issue-form parser, and tests
 .github/workflows/github-pages.yml       GitHub Pages deployment workflow
 ```
@@ -76,7 +76,7 @@ npm run build            # Build static site into public/
 npm run serve            # Serve the built Gatsby site locally
 npm run clean            # Clear Gatsby cache and generated artifacts
 npm run format           # Format JS, JSON, Markdown, CSS, and YAML files
-npm run portfolio:export # Export local Keynote portfolio slides
+npm run portfolio:export # Export a Keynote file as a new slide edition
 ```
 
 ## View Counter
@@ -202,29 +202,29 @@ Set `draft: true` to keep a project out of generated project pages. Lower
 
 ## Portfolio Slides
 
-`src/pages/portfolio.js` reads `src/data/portfolioSlides.json` and renders the
-slide images in `static/portfolio/slides/`.
+`src/pages/portfolio.js` shows every slide listed in
+`src/data/portfolioSlides.json`, in that order. The images live in one folder per
+edition, `static/portfolio/slides/<edition>/slide-001.jpeg` and so on.
 
-To regenerate the portfolio deck on macOS:
+To publish a new deck:
+
+1. Put the images (1920×1080 JPEG) in a new edition folder, e.g. `2027-01`. A new
+   folder gives the images new addresses, so browsers do not show cached old ones.
+2. Update `src/data/portfolioSlides.json`: `src`, `title`, `alt`, `width`,
+   `height` and `text` for each slide, and the edition and slide count in `source`.
+3. Delete the old edition folder and commit everything together.
+
+The current deck was not made in Keynote. If a new one is, this command does steps
+1 and 2 on macOS:
 
 ```bash
-npm run portfolio:export
+PORTFOLIO_EDITION=2027-01 PORTFOLIO_KEYNOTE_PATH=/path/to/Portfolio.key npm run portfolio:export
 ```
 
-The export script opens the local Keynote file, exports slide images as JPEG,
-extracts slide text through a temporary PPTX, and refreshes the manifest.
-
-Supported environment variables:
-
-```bash
-PORTFOLIO_KEYNOTE_PATH=/path/to/Portfolio.key npm run portfolio:export
-PORTFOLIO_IMAGE_QUALITY=0.92 npm run portfolio:export
-PORTFOLIO_SLIDE_LIMIT=36 npm run portfolio:export
-```
-
-Commit both `static/portfolio/slides/` and `src/data/portfolioSlides.json` after
-exporting. GitHub Actions does not run Keynote, so the generated assets must be
-present in the repository before deployment.
+It stops without changing anything when either variable is missing or the edition
+folder already exists. A successful run replaces the manifest but leaves the older
+edition folders alone. Set `PORTFOLIO_IMAGE_QUALITY` to change the JPEG quality
+(default `0.92`).
 
 ## Deployment
 
