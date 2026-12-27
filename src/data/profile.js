@@ -33,7 +33,7 @@ export const timelineItems = [
     description:
       "사내 지식 관리부터 산업안전 RAG, 시장 인텔리전스, 문서 OCR, 영상·멀티모달 관제까지 — 엔터프라이즈 AI 제품을 리서치에서 운영까지 직접 설계하고 구축합니다.",
     bullets: [
-      "AIO·Harmony에서 사내 지식 에이전트 플랫폼을 설계 — Graph + Vector 하이브리드 RAG에 ACL 기반 permission-aware retrieval을 결합해 팀·직급별로 답이 달라지는 접근 제어를 구현하고, persona·session·tool trace와 human review queue로 운영 신뢰성까지 확보했습니다.",
+      "기업용 AI 플랫폼 AIO의 설계와 백엔드를 맡아 그래프 검색과 Agent Builder를 확장했습니다. 사내 해커톤에서는 공용 지식을 승인하고 권한에 따라 검색하는 Harmony를 시연했습니다.",
       "Plan2Do에서 현장 이미지·문서와 산업안전 법령 corpus를 Qdrant 검색·LangGraph workflow로 엮어 위험성평가를 자동 생성하는 산업안전 RAG API를 제품화 — 행정안전부 장관상을 받은 AI 산업안전 플랫폼의 핵심 기능으로 탑재됐습니다.",
       "Jeani에서 RFP를 넣으면 market·competitor·tech 에이전트가 병렬로 조사하고 synthesizer가 리포트를 합성하는 멀티에이전트 시장조사 시스템을 구축 — Bedrock Knowledge Base sync와 S3 산출물 lifecycle로 반복 가능한 운영 루프까지 완성했습니다.",
       "ONDOKS(온독스)에서 표 구조 복원과 PDF 문서 조립을 중심으로 템플릿 추출·검수·대용량 비동기 처리를 통합 — 페이지별 결과 조회·수정, Word·검색 가능한 PDF 내보내기, API·MCP 연동과 온프레미스 보호 납품까지 구축했습니다.",
@@ -108,12 +108,12 @@ export const competitionItems = [
       value: `${hdPreliminary.rank}위`,
       label: `예선 ${hdPreliminary.field}팀`,
     },
-    result: `예선 ${hdPreliminary.rank}위 · 본선 ${hdFinal.rank}위`,
+    result: `예선 ${hdPreliminary.rank}위 · 본선 ${hdFinal.board} ${hdFinal.rank}위`,
     period: "2023",
-    description: `예선에서는 선박 대기시간을 예측해 ${hdPreliminary.field}팀 중 ${hdPreliminary.rank}위(MAE ${hdPreliminary.score})를 기록했습니다. 본선에서는 건설기계 작업 중량을 예측해 ${hdFinal.field}팀 중 ${hdFinal.rank}위(MAE ${hdFinal.score}, 낮을수록 좋음)를 기록했고, 시계열 Transformer와 맞춤형 손실 함수로 성능을 끌어올렸습니다.`,
+    description: `예선에서는 선박 대기시간을 예측해 ${hdPreliminary.field}팀 중 ${hdPreliminary.rank}위(MAE ${hdPreliminary.score})를 기록했습니다. 본선에서는 건설기계 작업 중량을 예측해 ${hdFinal.board} ${hdFinal.field}팀 중 ${hdFinal.rank}위(${hdFinal.metric} ${hdFinal.score}, 낮을수록 좋음)를 기록했고, 시계열 Transformer와 맞춤형 손실 함수로 성능을 끌어올렸습니다.`,
     facts: [
       `예선 ${hdPreliminary.rank} / ${hdPreliminary.field}팀`,
-      `본선 ${hdFinal.rank} / ${hdFinal.field}팀`,
+      `본선 ${hdFinal.board} ${hdFinal.rank} / ${hdFinal.field}팀`,
       "Time Series Transformer",
     ],
     links: [

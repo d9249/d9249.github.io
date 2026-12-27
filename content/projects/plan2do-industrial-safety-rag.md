@@ -21,7 +21,7 @@ stack:
 details:
   - "3개 법령 계열 XML을 법→조→항→호 계층으로 정규화하고 상위 계층을 chunk 제목에 포함 → 검색 결과가 그 자체로 인용 가능한 표기('산업안전보건법 제38조 제1항')가 되는 법령 corpus를 구축했습니다."
   - "위험 설명↔조문의 어휘 간극을 원본·키워드 이중 검색으로 메우고 법령당 2건·조당 1건 cap으로 편중을 차단 → 근거가 특정 법 한 곳에 도배되지 않고 폭넓게 커버되도록 설계했습니다."
-  - "생성 이후 감소대책 단위로 매칭 법령을 LLM이 재판정(validated/removed·removal_rate)하고 제거 내역을 리포트에 공개 → 환각·무관 인용을 걸러 '검증 과정이 보이는' 신뢰를 확보했습니다."
+  - "감소대책별로 매칭된 법령을 LLM이 다시 확인하고 검증 결과를 위험성평가표에 반영했습니다."
 order: 25
 draft: false
 ---
@@ -59,7 +59,7 @@ draft: false
 
 <figure class="project-diagram">
   <img src="/images/projects/plan2do-deepdive-search.svg" alt="Plan2Do dual legal search and law cap diagram">
-  <figcaption>이중 검색 구조. 원본 설명 검색과 키워드 강화 검색을 병렬로 수행하고, 법령·조문 cap으로 근거 편중을 줄입니다.</figcaption>
+  <figcaption>이중 검색 구조. 원문으로 먼저 찾고 키워드가 있으면 한 번 더 검색합니다. 법령과 조문이 겹치지 않는 후보를 우선합니다.</figcaption>
 </figure>
 
 ## 딥다이브 ③ 법령 준수 검증 — 검색이 붙인 근거를 다시 심판한다
@@ -83,15 +83,15 @@ draft: false
   </div>
   <div class="project-fact">
     <strong>removal_rate</strong>
-    <p>전체 매칭 대비 제거 비율(%). 최종 리포트에 "검증에서 몇 건이 걸러졌는지"로 함께 표기됩니다.</p>
+    <p>전체 매칭 대비 제거 비율(%). 검증 결과에 저장하고 전체 제거율은 로그에 남깁니다.</p>
   </div>
 </div>
 
-중요한 설계 결정은 제거 내역을 숨기지 않는 것입니다. 최종 HTML 리포트에는 검증 요약 — 유지·제거 건수와 removal_rate — 이 함께 표기됩니다. 검토자는 "이 표의 근거는 기계가 한 번 걸러낸 것"임을 알고 보게 되고, 제거율이 비정상적으로 높으면 검색 단계의 문제를 역추적하는 신호가 됩니다. 생성형 시스템에서 신뢰는 결과가 아니라 **검증 과정의 가시화**에서 나온다는 것이 이 단계에서 얻은 결론입니다.
+검증 결과에는 유지·제거 건수와 제거율을 남깁니다. 최종 HTML 표에는 검증을 반영한 법령 목록을 보여 줍니다.
 
 <figure class="project-diagram">
   <img src="/images/projects/plan2do-deepdive-validation.svg" alt="Plan2Do legal compliance validation diagram">
-  <figcaption>법령 준수 검증. 감소대책 단위로 매칭 법령을 LLM이 재판정해 validated_laws / removed_laws / overall_relevance로 구조화하고, removal_rate 집계를 최종 HTML 리포트에 그대로 표기합니다.</figcaption>
+  <figcaption>법령 준수 검증. 감소대책 단위로 매칭 법령을 LLM이 재판정해 validated_laws / removed_laws / overall_relevance로 구조화합니다. 제거율을 집계하고 검증 결과를 표에 반영합니다.</figcaption>
 </figure>
 
 ## 실행 구조 — LangGraph 상태 머신과 SSE

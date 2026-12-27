@@ -216,6 +216,24 @@ test("the home reel states the same DACON counts as the data", () => {
   assert.ok(data.includes(`"years": "${period}",\n      "line": "DACON`));
 });
 
+test("the home reel states the same conference papers and HD Hyundai result as the data", () => {
+  const papers = career.papers.filter(
+    (item) => item.grade === "국제학회" && item.first_author === 1,
+  ).length;
+  const final = career.contests.find(({ id }) => id === "hd-ai-final");
+
+  assert.ok(
+    JSON.parse(read("data/showreel.json")).trunk.out.includes(
+      `국제학회 ${papers} `,
+    ),
+  );
+  assert.ok(
+    read("components/showreel/markup.js").includes(
+      `본선 ${final.board} ${final.field}팀 중 ${final.rank}위 · ${final.metric} ${final.score}<`,
+    ),
+  );
+});
+
 test("only the DACON page tiles single out the top 1%", () => {
   for (const file of ["components/showreel/markup.js", "data/showreel.json"]) {
     assert.doesNotMatch(read(file), /Top 1%|상위 1%/, file);
