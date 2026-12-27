@@ -21,7 +21,7 @@ stack:
   - "TypeScript"
 details:
   - "시장 인텔리전스 수집을 supervisor + 5개 전문 에이전트(planner·researcher·competitor·tech·synthesizer)로 설계하고 Bedrock KB 동기화까지 자동화 → RFP만 넣으면 조사 리포트가 KB에 쌓이는 무인 수집 루프를 만들었습니다."
-  - "Next.js 프론트엔드와 14개 BFF 라우트를 구현하고 S3 단일 소스 원칙을 적용 → 여러 산출물 화면 사이의 클라이언트 상태 불일치를 제거했습니다."
+  - "Next.js 프론트엔드와 BFF 라우트 14개 중 13개를 구현하고 S3 단일 소스 원칙을 적용 → 여러 산출물 화면 사이의 클라이언트 상태 불일치를 제거했습니다."
   - "AWS EST Gen AI 실무 과정(2025.09–12, 13주) 팀 프로젝트로, 8+8 RFP 분석·수정 에이전트 위에 본인이 KB Intelligence 오케스트레이터·프론트엔드·IaC를 얹어 완성했습니다."
 order: 40
 draft: false
@@ -29,17 +29,17 @@ draft: false
 
 <section class="market-lead-panel">
   <span class="market-kicker">역할: 프론트엔드 · KB Intelligence 오케스트레이터 · IaC</span>
-  <p><strong>Jeani는 RFP를 읽고 제안서 작업을 돕는 멀티에이전트 시스템입니다. 팀이 RFP 분석·수정 에이전트 파이프라인을 만들었고, 나는 그 위에 세 가지를 얹었습니다 — 시장 정보를 스스로 수집해 Knowledge Base를 최신으로 유지하는 KB Intelligence 오케스트레이터, 사용자가 만나는 프론트엔드와 BFF 전체, 그리고 Terraform 인프라 정의.</strong></p>
+  <p><strong>Jeani는 RFP를 읽고 제안서 작업을 돕는 멀티에이전트 시스템입니다. 팀이 RFP 분석·수정 에이전트 파이프라인을 만들었고, 나는 그 위에 세 가지를 얹었습니다 — 시장 정보를 스스로 수집해 Knowledge Base를 최신으로 유지하는 KB Intelligence 오케스트레이터, 사용자가 만나는 프론트엔드와 BFF 라우트 13개, 그리고 Terraform 인프라 정의.</strong></p>
   <p>이 글은 팀 산출물과 내 기여를 구분해서 씁니다. 딥다이브는 내가 설계한 두 지점입니다 — ① supervisor 패턴의 KB Intelligence 파이프라인, ② S3를 단일 소스로 만드는 과정에서 잡은 3중 원인 트러블슈팅.</p>
 </section>
 
 ## 시스템 전체 — 팀이 만든 것
 
-Jeani의 본체는 RFP 문서를 8개 관점(개요·요구사항·구조·인력·문서·발표·질의·현황)으로 병렬 분석하는 **analyzer 에이전트 8종**과, 같은 8개 관점으로 제안 산출물을 수정하는 **modifier 에이전트 8종**입니다. 각 에이전트는 Lambda로 배포되고 오케스트레이터가 병렬 호출·결과 통합을 담당합니다. 인증(Cognito)과 CI/CD는 팀원이 구축했습니다.
+Jeani의 본체는 RFP 문서를 8개 관점에서 분석하는 **analyzer 에이전트 8종**과, 같은 8개 관점으로 제안 산출물을 수정하는 **modifier 에이전트 8종**입니다. 각 에이전트는 Lambda로 배포됩니다. 오케스트레이터는 RFP 분석 에이전트를 단계별로 호출하고, 상세 분석만 병렬로 실행한 뒤 결과를 통합합니다. 인증(Cognito)과 CI/CD는 팀원이 구축했습니다.
 
 <figure class="market-diagram">
   <img src="/images/projects/market-intelligence-overall.svg" alt="Jeani overall architecture and contribution boundary diagram">
-  <figcaption>전체 구조. 프론트엔드·BFF, KB Intelligence, IaC, RFP 8+8 에이전트를 개발 하였고, 인증 · CI/CD는 팀원이 구축했습니다.</figcaption>
+  <figcaption>전체 구조. 프론트엔드와 BFF 라우트 13개, 시장조사와 배포 설정을 맡았습니다. RFP 분석·수정 에이전트는 팀이 함께 만들었습니다.</figcaption>
 </figure>
 
 이 구조의 약점은 지식의 신선도였습니다. 제안서 작업에는 "지금의" 시장·경쟁사·기술 동향이 필요한데, Knowledge Base는 넣어준 문서만 압니다. 여기가 내가 맡은 지점입니다.
@@ -71,7 +71,7 @@ Jeani의 본체는 RFP 문서를 8개 관점(개요·요구사항·구조·인�
   </div>
 </div>
 
-오케스트레이터는 이 에이전트들을 ThreadPoolExecutor로 **병렬 호출**하고, 결과를 통합해 daily_updates 경로에 저장한 뒤 **KB 동기화를 자동 트리거**합니다. EventBridge 스케줄로 주기 실행되므로, RFP가 들어오면 그 프로젝트 맥락으로, 없으면 기본 컨텍스트로 시장 정보가 계속 갱신됩니다. 계획은 프로젝트별 search_plan.json으로 남겨 "이 보고서가 어떤 질문에서 나왔는지"를 추적할 수 있게 했습니다.
+오케스트레이터는 계획을 세운 뒤 시장·경쟁사·기술 조사만 병렬로 실행하고, 결과를 통합해 daily_updates 경로에 저장한 뒤 **KB 동기화를 자동 트리거**합니다. EventBridge 스케줄로 주기 실행되며, 입력 문서별로 시장 정보를 갱신합니다. 문서가 없으면 실행을 멈춥니다. 계획은 프로젝트별 search_plan.json으로 남겨 "이 보고서가 어떤 질문에서 나왔는지"를 추적할 수 있게 했습니다.
 
 핵심 설계 판단은 **계획과 실행의 분리**입니다. 검색 키워드를 에이전트마다 하드코딩하면 RFP가 바뀔 때마다 코드가 바뀝니다. Planner가 RFP에서 plan schema를 뽑고 나머지가 그 계약을 실행하는 구조로, 새 도메인의 RFP에도 코드 수정 없이 대응합니다.
 

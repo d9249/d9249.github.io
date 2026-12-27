@@ -103,7 +103,7 @@ RRF를 고른 이유는 점수 정규화가 필요 없어서입니다. 필드마
   <div><strong>1. Design</strong><span>Vue Flow canvas에서 node와 edge를 배치합니다.</span></div>
   <div><strong>2. Serialize</strong><span>workflow graph를 backend spec(JSON)으로 변환합니다.</span></div>
   <div><strong>3. Build</strong><span>spec에서 LangGraph StateGraph를 생성합니다.</span></div>
-  <div><strong>4. Retrieve</strong><span>검색 node가 Milvus·Neo4j·Elasticsearch 컨텍스트를 조합합니다.</span></div>
+  <div><strong>4. Retrieve</strong><span>그래프 검색 노드가 Milvus에서 후보를 찾고 Neo4j에서 관계를 따라갑니다.</span></div>
   <div><strong>5. Stream</strong><span>답변과 conversation state를 화면으로 스트리밍합니다.</span></div>
 </div>
 

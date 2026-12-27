@@ -105,9 +105,14 @@ Update this file when changing:
 
 - hero links and profile highlights
 - career timeline
-- papers and research records
-- awards and competitions
+- activities on the competitions page
 - skill groups
+
+Papers, awards and DACON records are not edited by hand. They come from
+`src/data/career.json`, an export of the career database: replace the file with a
+new export and `src/utils/career.js` turns it into the page data. The home reel
+(`showreel.json`, `showreel/markup.js`) repeats a few of those numbers, and
+`npm test` fails when they no longer match.
 
 Project summary cards and detailed project pages are generated from Markdown
 files in `content/projects/`.

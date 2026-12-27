@@ -31,7 +31,7 @@ const DaconCompetitionsPage = () => (
           unit: "competitions",
         }}
         title="DACON 경진대회"
-        lead="컴퓨터 비전, 정형 데이터, 자연어 처리, 시계열, 추천 시스템을 넘나들며 쌓은 39개 대회 참가 이력입니다."
+        lead={`컴퓨터 비전, 정형 데이터, 자연어 처리, 시계열, 추천 시스템을 넘나들며 쌓은 ${daconCompetitionItems.length}개 대회 참가 이력입니다.`}
         actions={
           <a className="paper-link" href="https://dacon.io/myprofile/423689">
             DACON 프로필 보기 →
@@ -78,7 +78,8 @@ const DaconCompetitionsPage = () => (
         </h2>
         <div className="dacon-rows">
           {daconCompetitionItems.map((item, index) => {
-            const pct = percentile(item.result);
+            // a late submission keeps its rank but gets no percentile
+            const pct = item.note ? null : percentile(item.result);
             return (
               <article className="dacon-row" key={`${item.title}-${index}`}>
                 <p className="dacon-row-period">{item.period}</p>
@@ -101,6 +102,7 @@ const DaconCompetitionsPage = () => (
                 <p className="dacon-row-rank">
                   <b>{item.result}</b>
                   {pct != null ? <small>상위 {pct}%</small> : null}
+                  {item.note ? <small>{item.note}</small> : null}
                 </p>
               </article>
             );
@@ -118,7 +120,7 @@ export const Head = () => (
     <title>DACON Competitions</title>
     <meta
       name="description"
-      content="이상민의 DACON 경진대회 39개 참가 이력과 주요 성과입니다."
+      content={`이상민의 DACON 경진대회 ${daconCompetitionItems.length}개 참가 이력과 주요 성과입니다.`}
     />
   </>
 );

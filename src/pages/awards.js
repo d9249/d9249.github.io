@@ -152,7 +152,7 @@ const AwardsPage = () => {
             );
 
             return (
-              <React.Fragment key={item.title}>
+              <React.Fragment key={item.id}>
                 <LedgerRow
                   item={item}
                   activeEvidence={activeEvidence}

@@ -3,7 +3,7 @@
     "name": "석사 · 경기대학교",
     "year": "2024",
     "years": "2021–2024",
-    "out": "SCIE 3 · KCI 2 · 국제학회 3 · Best Paper 2",
+    "out": "SCIE 3 · KCI 2 · 국제학회 6 · 논문상 2",
     "line": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법"
   },
   "roots": [
@@ -36,15 +36,15 @@
       "n": 1,
       "years": "2021",
       "line": "PoseNet 헬스 트레이너 웹 서비스",
-      "out": "KIIT Best Paper",
+      "out": "KIIT 우수논문상 동상",
       "href": "/awards/"
     },
     {
       "name": "경진대회",
       "n": 3,
-      "years": "2021–2024",
-      "line": "DACON 39개 대회 · HD현대 AI Challenge 4위 · LG Aimers 팀리더",
-      "out": "Top 1% ×7",
+      "years": "2020–2025",
+      "line": "DACON 40개 대회 · HD현대 AI Challenge 예선 4위 · LG Aimers 팀리더",
+      "out": "Top 5% ×7",
       "href": "/awards/"
     }
   ],
@@ -103,7 +103,7 @@
       "org": "AsianaIDT",
       "color": "cyan",
       "verb": "SCOUT",
-      "line": "RFP 하나로 시장조사 에이전트 5종이 병렬 조사",
+      "line": "RFP를 읽고 시장·경쟁사·기술을 병렬 조사",
       "kpi": "Supervisor + 5 agents",
       "href": "/projects/market-intelligence-agents/"
     },
@@ -117,7 +117,7 @@
       "verb": "PARSE",
       "line": "문서 복원부터 검수·내보내기·업무 연동까지",
       "kpi": "문서 복원 · API/MCP",
-      "fruit": "특허 출원 · 공급계약",
+      "fruit": "특허 출원 · 납품",
       "href": "/projects/document-ocr-table-reconstruction/"
     },
     {
@@ -286,7 +286,7 @@
         "Unstructured Data",
         "Hyperparameter Tuning"
       ],
-      "used": "경진대회 39개 · 연구 R4"
+      "used": "경진대회 40개 · 연구 R4"
     },
     {
       "pkg": "nlp-dataops",
@@ -363,7 +363,7 @@
         {
           "skills": "Post-processing · LLM",
           "pkg": "foundation-models",
-          "how": "생성 후 LLM 재검증, 제거율까지 보고서에 표기"
+          "how": "생성 후 LLM 재검증, 법령 제거율 집계"
         }
       ],
       "result": "행정안전부 장관상('25) · 한국건설기술연구원 원장상('25)"
@@ -424,7 +424,7 @@
           "how": "API·MCP 연동 · 역할별 서빙 · 암호화·서명 보호 납품"
         }
       ],
-      "result": "문서 복원 · API/MCP · 공급계약 · 특허 출원"
+      "result": "문서 복원 · API/MCP · 납품 · 특허 출원"
     },
     {
       "name": "A-VLAN",
