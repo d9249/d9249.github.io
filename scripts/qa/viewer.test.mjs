@@ -1,8 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { browserFixture, go } from "./browserFixture.mjs";
 import { openGallery } from "./galleryFixture.mjs";
 const withPage = browserFixture();
+const slideCount = JSON.parse(
+  readFileSync(
+    new URL("../../src/data/portfolioSlides.json", import.meta.url),
+    "utf8",
+  ),
+).slides.length;
 
 const article =
   "/blog/foundation-models/large-scale-model-core-techniques-report/";
@@ -207,10 +214,10 @@ test("portfolio reading does not advance the presentation behind its dialog", ()
     await page.keyboard.press("ArrowRight");
     assert.equal(
       await dialog.locator(".image-viewer-count").textContent(),
-      "2 / 36",
+      `2 / ${slideCount}`,
     );
     assert.equal(
       (await page.locator(".deck-counter").textContent()).trim(),
-      "001 / 036",
+      `001 / ${String(slideCount).padStart(3, "0")}`,
     );
   }));

@@ -18,6 +18,7 @@ export default function ViewerControls({
   rotate,
   onRotate,
   overlayVisible,
+  centerCurrent,
   ready = true,
   zoomable = true,
 }) {
@@ -25,9 +26,10 @@ export default function ViewerControls({
   React.useEffect(() => {
     activeThumb.current?.scrollIntoView({
       block: "nearest",
-      inline: "nearest",
+      inline: centerCurrent ? "center" : "nearest",
+      behavior: centerCurrent ? "instant" : "auto",
     });
-  }, [index]);
+  }, [index, centerCurrent]);
   React.useEffect(() => {
     const handleKey = (event) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;

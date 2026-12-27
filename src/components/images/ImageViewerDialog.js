@@ -7,13 +7,19 @@ import ViewerControls from "./ViewerControls";
 export default function ImageViewerDialog({
   images,
   index = 0,
+  isDeck = false,
   onClose,
   opener,
 }) {
   const dialogRef = React.useRef(null);
   const captionId = React.useId();
   useModalDialog(dialogRef, true, opener);
-  const controls = useImageViewer(dialogRef, { images, index, onClose });
+  const controls = useImageViewer(dialogRef, {
+    images,
+    index,
+    isDeck,
+    onClose,
+  });
   const caption = images[controls.index].alt || "이미지";
   return (
     <dialog
@@ -54,7 +60,7 @@ export default function ImageViewerDialog({
           <X />
         </button>
       </header>
-      <ViewerControls {...controls} />
+      <ViewerControls {...controls} centerCurrent={isDeck && controls.ready} />
       {!controls.ready ? (
         <div className="image-viewer-pending" role="status">
           이미지를 불러오는 중…

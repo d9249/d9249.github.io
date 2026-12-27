@@ -6,7 +6,10 @@ const dimensions = (image) => ({
   height: image.height || image.originRef?.current?.naturalHeight,
 });
 
-export default function useImageViewer(dialogRef, { images, index, onClose }) {
+export default function useImageViewer(
+  dialogRef,
+  { images, index, isDeck, onClose },
+) {
   const engine = React.useRef(null);
   const closeRef = React.useRef(onClose);
   closeRef.current = onClose;
@@ -83,7 +86,7 @@ export default function useImageViewer(dialogRef, { images, index, onClose }) {
         secondaryZoomLevel: (level) => level.fit * 2,
         maxZoomLevel: (level) => level.fit * 6,
         showHideAnimationType: "fade",
-        showAnimationDuration: reduce ? 0 : 180,
+        showAnimationDuration: reduce || isDeck ? 0 : 180,
         hideAnimationDuration: reduce ? 0 : 180,
         zoomAnimationDuration: reduce ? 0 : 180,
         imageClickAction: toggleOverlay,
@@ -91,18 +94,27 @@ export default function useImageViewer(dialogRef, { images, index, onClose }) {
         doubleTapAction: "zoom",
         bgClickAction: false,
         errorMsg: "이미지를 불러오지 못했습니다. 원본 보기로 확인해 주세요.",
-        paddingFn: () => ({
-          top:
-            (dialog
-              .querySelector(".image-viewer-header")
-              ?.getBoundingClientRect().height || 84) + 12,
-          bottom:
-            (dialog
-              .querySelector(".image-viewer-bottom")
-              ?.getBoundingClientRect().height || 72) + 12,
-          left: images.length > 1 ? 56 : 16,
-          right: images.length > 1 ? 56 : 16,
-        }),
+        paddingFn: () => {
+          const below =
+            isDeck &&
+            window.matchMedia("(max-width: 760px) and (orientation: portrait)")
+              .matches;
+          const side = below ? 0 : images.length > 1 ? 56 : 16;
+          const header = dialog.querySelector(".image-viewer-header");
+          const footer = dialog.querySelector(".image-viewer-bottom");
+          const arrows = below
+            ? dialog.querySelector(".image-viewer-navigation")
+            : null;
+          return {
+            top: (header?.getBoundingClientRect().height || 84) + 12,
+            bottom:
+              (footer?.getBoundingClientRect().height || 72) +
+              12 +
+              (arrows?.offsetHeight || 0),
+            left: side,
+            right: side,
+          };
+        },
       });
       engine.current = swipe;
       swipe.on("keydown", (event) => {
@@ -171,7 +183,9 @@ export default function useImageViewer(dialogRef, { images, index, onClose }) {
         return element;
       });
       swipe.on("destroy", () => {
-        if (!disposing) closeRef.current();
+        if (disposing) return;
+        if (isDeck) closeRef.current(swipe.currIndex);
+        else closeRef.current();
       });
       swipe.init();
       swipe.element.setAttribute("role", "presentation");
@@ -194,7 +208,7 @@ export default function useImageViewer(dialogRef, { images, index, onClose }) {
       engine.current?.destroy();
       engine.current = null;
     };
-  }, [dialogRef, images, index]);
+  }, [dialogRef, images, index, isDeck]);
 
   const onScale = React.useCallback((scale) => {
     const swipe = engine.current;

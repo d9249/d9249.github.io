@@ -6,20 +6,23 @@ const os = require("os");
 const path = require("path");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const DEFAULT_KEYNOTE_PATH = path.join(
-  os.homedir(),
-  "Library",
-  "Mobile Documents",
-  "com~apple~Keynote",
-  "Documents",
-  "Portfolio-이상민.key",
-);
+const { PORTFOLIO_EDITION: edition, PORTFOLIO_KEYNOTE_PATH } = process.env;
 
-const keynotePath = path.resolve(
-  process.env.PORTFOLIO_KEYNOTE_PATH || DEFAULT_KEYNOTE_PATH,
+if (!edition || !PORTFOLIO_KEYNOTE_PATH) {
+  console.error(
+    "Set PORTFOLIO_EDITION (a new folder name, e.g. 2027-01) and PORTFOLIO_KEYNOTE_PATH.",
+  );
+  process.exit(1);
+}
+
+const keynotePath = path.resolve(PORTFOLIO_KEYNOTE_PATH);
+const slidesDir = path.join(
+  REPO_ROOT,
+  "static",
+  "portfolio",
+  "slides",
+  edition,
 );
-const staticPortfolioDir = path.join(REPO_ROOT, "static", "portfolio");
-const slidesDir = path.join(staticPortfolioDir, "slides");
 const manifestPath = path.join(
   REPO_ROOT,
   "src",
@@ -27,7 +30,6 @@ const manifestPath = path.join(
   "portfolioSlides.json",
 );
 const quality = Number(process.env.PORTFOLIO_IMAGE_QUALITY || "0.92");
-const slideLimit = Number(process.env.PORTFOLIO_SLIDE_LIMIT || "36");
 
 const escapeAppleScriptString = (value) =>
   value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
@@ -46,11 +48,6 @@ const runAppleScript = (script) =>
     encoding: "utf8",
     stdio: ["pipe", "inherit", "inherit"],
   });
-
-const ensureCleanDir = (dir) => {
-  fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(dir, { recursive: true });
-};
 
 const slideNumberFromName = (fileName) => {
   const match = fileName.match(/\.(\d+)\.jpe?g$/i);
@@ -109,6 +106,14 @@ const getImageSize = (imagePath) => {
 const formatSlideName = (index) =>
   `slide-${String(index).padStart(3, "0")}.jpeg`;
 
+// Never write into an edition that already exists: the published deck lives there.
+if (fs.existsSync(slidesDir)) {
+  console.error(
+    `Edition already exists: ${path.relative(REPO_ROOT, slidesDir)}`,
+  );
+  process.exit(1);
+}
+
 if (!fs.existsSync(keynotePath)) {
   console.error(`Keynote file not found: ${keynotePath}`);
   process.exit(1);
@@ -141,8 +146,7 @@ if (result.status !== 0) {
 const exportedImages = fs
   .readdirSync(tmpImagesDir)
   .filter((fileName) => /\.jpe?g$/i.test(fileName))
-  .sort((a, b) => slideNumberFromName(a) - slideNumberFromName(b))
-  .slice(0, slideLimit);
+  .sort((a, b) => slideNumberFromName(a) - slideNumberFromName(b));
 
 if (exportedImages.length === 0) {
   fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -150,7 +154,7 @@ if (exportedImages.length === 0) {
   process.exit(1);
 }
 
-ensureCleanDir(slidesDir);
+fs.mkdirSync(slidesDir, { recursive: true });
 
 const slideTexts = fs.existsSync(tmpPptxPath)
   ? extractSlideTexts(tmpPptxPath)
@@ -167,11 +171,11 @@ const slides = exportedImages.map((fileName, index) => {
 
   return {
     index: slideIndex,
-    src: `/portfolio/slides/${outputName}`,
+    src: `/portfolio/slides/${edition}/${outputName}`,
     title: textInfo.title || `Slide ${slideIndex}`,
     alt: textInfo.title
-      ? `Portfolio slide ${slideIndex}: ${textInfo.title}`
-      : `Portfolio slide ${slideIndex}`,
+      ? `포트폴리오 ${slideIndex}장: ${textInfo.title}`
+      : `포트폴리오 ${slideIndex}장`,
     width,
     height,
     text: textInfo.text || "",
@@ -181,11 +185,11 @@ const slides = exportedImages.map((fileName, index) => {
 const manifest = {
   generatedAt: new Date().toISOString(),
   source: {
-    keynoteFile: path.basename(keynotePath),
+    edition,
     slideCount: slides.length,
-    slideLimit,
     imageFormat: "jpeg",
     imageQuality: quality,
+    slideLimit: slides.length,
   },
   slides,
 };
