@@ -35,7 +35,7 @@ draft: false
 
 ## 시스템 전체 — 팀이 만든 것
 
-Jeani의 본체는 RFP 문서를 8개 관점에서 분석하는 **analyzer 에이전트 8종**과, 같은 8개 관점으로 제안 산출물을 수정하는 **modifier 에이전트 8종**입니다. 각 에이전트는 Lambda로 배포되고 오케스트레이터가 병렬 호출·결과 통합을 담당합니다. 인증(Cognito)과 CI/CD는 팀원이 구축했습니다.
+Jeani의 본체는 RFP 문서를 8개 관점에서 분석하는 **analyzer 에이전트 8종**과, 같은 8개 관점으로 제안 산출물을 수정하는 **modifier 에이전트 8종**입니다. 각 에이전트는 Lambda로 배포됩니다. 오케스트레이터는 RFP 분석 에이전트를 단계별로 호출하고, 상세 분석만 병렬로 실행한 뒤 결과를 통합합니다. 인증(Cognito)과 CI/CD는 팀원이 구축했습니다.
 
 <figure class="market-diagram">
   <img src="/images/projects/market-intelligence-overall.svg" alt="Jeani overall architecture and contribution boundary diagram">
