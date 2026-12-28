@@ -18,7 +18,7 @@ project). 12 slots are rendered, so new projects need no new render.
 
 Usage (bpy as a module):
     python3 tree2.py preview [--n 8] [--pct 50] [--samples 12] [--floor]
-    python3 tree2.py layers  [--n 8] [--samples 16]
+    python3 tree2.py layers  [--n 8] [--samples 16] [--large]  # --large writes render/tree-large
 Outputs: render/tree/*.png (cropped) and render/tree/layers.json next to this file;
 then run build_atlas.py to pack them for the site.
 """
@@ -348,12 +348,16 @@ def crop_png(path):
     return [bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]]
 
 def main():
+    global RES, OUT
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["preview", "layers", "anchors"])
     ap.add_argument("--n", type=int, default=8); ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--pct", type=int, default=100); ap.add_argument("--floor", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--large", action="store_true", help="3200px layers for the large home reel")
     a = ap.parse_args(argv)
+    if a.large:
+        RES, OUT = 3200, OUT + "-large"
     slots, objs, floor = setup(a.n, a.samples)
     sc = bpy.context.scene; os.makedirs(OUT, exist_ok=True)
     every = objs["roots"] + objs["trunk"] + [o for s in objs["slots"] for o in [s["branch"]] + s["leaves"]] + objs["fruits"] + [o for t in objs["fruit_tops"] for o in t]

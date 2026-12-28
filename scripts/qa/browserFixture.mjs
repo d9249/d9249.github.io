@@ -9,10 +9,11 @@ export function browserFixture() {
   after(async () => {
     await browser?.close();
   });
-  return async (run) => {
+  return async (run, options) => {
     const context = await browser.newContext({
       ...devices["iPhone 14"],
       reducedMotion: "reduce",
+      ...options,
     });
     const page = await context.newPage();
     try {

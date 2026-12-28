@@ -31,19 +31,29 @@ async function expectShot(page, number) {
   assert.equal(await page.locator("#rail [aria-current]").count(), 1);
 }
 
-for (const [width, height] of [
-  [1108, 1556],
+for (const [width, height, deviceScaleFactor, colorScheme = "light"] of [
+  [1108, 1556, 2, "dark"],
   [390, 844],
   [844, 390],
   [768, 1024],
   [1280, 720],
   [1440, 900],
-  [1920, 1080],
-  [3440, 1440],
+  [1920, 1080, 2],
+  [2560, 1440, 1.5],
+  [3440, 1440, 1],
+  [3840, 2000, 1],
+  [3840, 2160, 1],
+  [3840, 2160, 1, "dark"],
+  [2160, 3840, 1],
 ]) {
-  test(`only the selected shot fills the viewport at ${width}×${height}`, () =>
+  const desktop = deviceScaleFactor && {
+    deviceScaleFactor,
+    colorScheme,
+    isMobile: false,
+    hasTouch: false,
+  };
+  test(`only the selected shot fills the viewport at ${width}×${height} ${colorScheme}`, () =>
     withPage(async (page) => {
-      if (width === 1108) await page.emulateMedia({ colorScheme: "dark" });
       await openHome(page, width, height);
       await expectShot(page, 1);
       if (width === 1108) {
@@ -52,6 +62,38 @@ for (const [width, height] of [
         assert.ok(panel.y < height * 0.2 && panel.y + panel.height < tree.y);
         assert.ok(tree.height > height * 0.4 && tree.y + tree.height < height);
       }
+      if (width > 1440) {
+        const expected =
+          width < height
+            ? width - (48 * width) / 1120
+            : 1200 * Math.min(width / 1440, height / 900);
+        for (const selector of [".hud-in", ".pkgs", ".mosaic", "#career"]) {
+          const box = await page.locator(selector).boundingBox();
+          assert.ok(Math.abs(box.width - expected) < 1, selector);
+        }
+        assert.ok(
+          await page
+            .locator(".qa li:not(.qa-h)")
+            .evaluateAll((rows) =>
+              rows.every(
+                (row) =>
+                  row.querySelector(".val").getBoundingClientRect().right <
+                  row.querySelector(".src").getBoundingClientRect().left,
+              ),
+            ),
+        );
+        assert.ok(
+          await page
+            .locator(".case-in")
+            .evaluateAll((bodies) =>
+              bodies.every(
+                (body) =>
+                  body.scrollHeight <= body.clientHeight &&
+                  body.scrollWidth <= body.clientWidth,
+              ),
+            ),
+        );
+      }
       assert.equal(await page.locator("#tc").textContent(), "00:00:00:00");
       for (const i of [2, 3, 4, 5, 6, 7, 8, 7, 2, 1]) {
         await page
@@ -59,6 +101,22 @@ for (const [width, height] of [
           .nth(i - 1)
           .press("Enter");
         await expectShot(page, i);
+        if (i === 2 && width > 1440) {
+          const links = await page.locator("#pins .pin").evaluateAll((pins) =>
+            pins.map((pin) => {
+              const { x, y, width, height } = pin.getBoundingClientRect();
+              return document
+                .elementFromPoint(x + width / 2, y + height / 2)
+                ?.closest("a")?.href;
+            }),
+          );
+          assert.deepEqual(
+            links,
+            await page
+              .locator(".rp-list a")
+              .evaluateAll((rows) => rows.map((row) => row.href)),
+          );
+        }
         assert.equal(
           await page
             .locator("[data-shot] [data-in]")
@@ -68,8 +126,31 @@ for (const [width, height] of [
         );
       }
       assert.equal(await page.evaluate(() => scrollY), 0);
-    }));
+    }, desktop));
 }
+
+test("resizing between laptop and 4K keeps the selected shot and time", () =>
+  withPage(
+    async (page) => {
+      await openHome(page, 1440, 900);
+      await page.locator("#rail button").nth(6).click();
+      await expectShot(page, 7);
+      const time = await page.locator("#tc").textContent();
+      for (const [width, height, pixels] of [
+        [3840, 2160, 1280],
+        [1440, 900, 720],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.waitForFunction((px) => {
+          const image = document.querySelector(".case.on .case-img");
+          return image && (image.naturalWidth ?? image.width) === px;
+        }, pixels);
+        await expectShot(page, 7);
+        assert.equal(await page.locator("#tc").textContent(), time);
+      }
+    },
+    { deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+  ));
 
 test("the growth tree survives the mobile boundary and the narrowest rail fits", () =>
   withPage(async (page) => {

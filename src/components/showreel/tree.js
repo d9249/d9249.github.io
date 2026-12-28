@@ -11,6 +11,7 @@ export function createTreeKit({
   TREE,
   tintMe = () => "#2A2C33",
   rm = false,
+  defer = false,
 }) {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -74,25 +75,41 @@ export function createTreeKit({
     shade(leafHex(j), (((i * 37 + j * 11) % 7) - 3) * 0.028); // no two leaves quite the same
 
   /* ─────────── sprites: one atlas of cropped layers, tinted per use ─────────── */
-  const atl = [];
+  let atlas = TREE,
+    atl = [],
+    requested;
+  const scache = new Map();
   let onFrame = () => {};
   const setOnFrame = (fn) => {
     onFrame = fn;
   };
-  TREE.atlases.forEach((n, i) => {
-    const im = new Image();
-    im.decoding = "async";
-    im.onload = () => {
-      atl[i] = im;
+  async function setAtlas(source) {
+    if (requested === source) return;
+    requested = source;
+    try {
+      const images = await Promise.all(
+        source.atlases.map(async (name) => {
+          const im = new Image();
+          im.src = name + ".webp";
+          await im.decode();
+          return im;
+        }),
+      );
+      if (requested !== source) return;
+      atlas = source;
+      atl = images;
+      scache.clear();
       onFrame();
-    };
-    im.src = n + ".webp";
-  });
-  const ready = () => TREE.atlases.every((_, i) => atl[i]);
-  const scache = new Map();
+    } catch {
+      if (source !== TREE && requested === source) setAtlas(TREE);
+    }
+  }
+  if (!defer) setAtlas(TREE);
+  const ready = () => atl.length > 0;
+  const resolution = () => atlas.res;
   let canRead = true;
   function spr(id, hex) {
-    const s = TREE.sprites[id];
+    const s = atlas.sprites[id];
     if (!s || !atl[s[0]]) return null;
     const key = id + "|" + (hex || "-");
     let c = scache.get(key);
@@ -132,10 +149,10 @@ export function createTreeKit({
   // G = { ox, oy, F }: where the 1440 render frame sits on a canvas (CSS px), F = frame size
   function drawSpr(c2d, G, id, hex, alpha = 1, scale = 1, pivot = null) {
     if (alpha <= 0.003) return;
-    const s = TREE.sprites[id],
+    const s = atlas.sprites[id],
       c = s && spr(id, hex);
     if (!c) return;
-    const k = G.F / RES,
+    const k = G.F / atlas.res,
       dx = G.ox + s[5] * k,
       dy = G.oy + s[6] * k,
       dw = s[7] * k,
@@ -386,7 +403,7 @@ export function createTreeKit({
   }
   // a finished tree, drawn once into an offscreen canvas and then only swayed
   function treeCache(store, G, dpr, o, key) {
-    key = [key, G.F, G.ox, G.oy, dpr, tintMe(), ready()].join("|");
+    key = [key, G.F, G.ox, G.oy, dpr, tintMe(), ready(), atlas.res].join("|");
     if (store.key === key && store.c) return store;
     const b = o.next ? TBN : TB,
       x0 = G.ox + b[0] * G.F - 4,
@@ -464,5 +481,7 @@ export function createTreeKit({
     drawSwayed,
     fitTree,
     setOnFrame,
+    setAtlas,
+    resolution,
   };
 }
