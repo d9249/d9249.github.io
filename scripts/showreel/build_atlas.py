@@ -1,6 +1,7 @@
 """Pack the rendered tree layers into the WebP atlases the home showreel draws from.
 
     python3 scripts/showreel/build_atlas.py path/to/render/tree
+    python3 scripts/showreel/build_atlas.py scripts/showreel/render/tree-large  # after tree2.py layers --large
 
 Reads <render/tree>/layers.json and one cropped PNG per layer (written by tree2.py) and writes
     static/showreel/tree/t0.webp, t1.webp …   tree sprites at frame scale
@@ -51,12 +52,15 @@ def main(tree_dir):
     data = json.load(open(os.path.join(REPO, "src", "data", "showreel.json"), encoding="utf-8"))
     nslots = len(meta["slots"])
     assert len(data["stages"]) <= nslots - 1, f"{len(data['stages'])} projects; {nslots} branch slots rendered (one kept free) — add SLOTS in tree2.py"
-    os.makedirs(OUT, exist_ok=True)
-    for f in glob.glob(os.path.join(OUT, "*.webp")): os.remove(f)
+    large = meta["res"] > 1440
+    out = os.path.join(OUT, "large") if large else OUT
+    url = URL + "large/" if large else URL
+    os.makedirs(out, exist_ok=True)
+    for f in glob.glob(os.path.join(out, "*.webp")): os.remove(f)
 
     sprites = {k: v for k, v in layers.items() if not k.startswith("s")}
     shadows = {k: v for k, v in layers.items() if k.startswith("s")}
-    place, sizes = pack([(k, v[2], v[3]) for k, v in sprites.items()])
+    place, sizes = pack([(k, v[2], v[3]) for k, v in sprites.items()], 4096 if large else MAXW)
     atlases = [Image.new("RGBA", s, (0, 0, 0, 0)) for s in sizes]
     S = {}
     for k, (ai, x, y) in place.items():
@@ -65,7 +69,7 @@ def main(tree_dir):
         S[k] = [ai, x, y, w, h, fx, fy, w, h]          # atlas, ax, ay, aw, ah, frame x, y, w, h
     names = []
     for i, a in enumerate(atlases):
-        a.save(os.path.join(OUT, f"t{i}.webp"), "WEBP", quality=88, alpha_quality=92, method=6); names.append(f"{URL}t{i}")
+        a.save(os.path.join(out, f"t{i}.webp"), "WEBP", quality=88, alpha_quality=92, method=6); names.append(f"{url}t{i}")
     col, yy = [], 0
     for k in sorted(shadows):
         fx, fy, w, h = layers[k]
@@ -76,12 +80,15 @@ def main(tree_dir):
     for k, im, y0 in col:
         sa.paste(im, (0, y0)); fx, fy, w, h = layers[k]
         S[k] = [len(names), 0, y0, im.width, im.height, fx, fy, w, h]
-    sa.save(os.path.join(OUT, "shadow.webp"), "WEBP", quality=80, alpha_quality=80, method=6); names.append(f"{URL}shadow")
+    sa.save(os.path.join(out, "shadow.webp"), "WEBP", quality=80, alpha_quality=80, method=6); names.append(f"{url}shadow")
 
+    if large:
+        meta = {"res": meta["res"]}  # The normalized anchors live in the standard atlas.
     meta["sprites"] = S; meta["atlases"] = names
-    with open(os.path.join(REPO, "src", "data", "showreel-tree.json"), "w", encoding="utf-8") as f:
+    filename = "showreel-tree-large.json" if large else "showreel-tree.json"
+    with open(os.path.join(REPO, "src", "data", filename), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
-    total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(OUT, "*.webp")))
+    total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(out, "*.webp")))
     print(f"sprites={len(sprites)} shadows={len(shadows)} atlases={[a.size for a in atlases]} shadow={sa.size} "
           f"projects={len(data['stages'])}/{nslots - 1} webp={total / 1e6:.2f}MB")
 
