@@ -1114,6 +1114,7 @@ html[lang="ko"] body {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
   padding-right: var(--space-3);
+  padding-bottom: var(--space-2);
   scroll-padding: var(--space-1);
 }
 .deck-contents h2 {
