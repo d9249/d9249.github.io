@@ -2841,7 +2841,7 @@ html[data-theme="dark"] .reel .stamp {
 
 /* Keep the scroll track in viewport pixels. Zoom the layout inside each shot. */
 .reel.is-scaled :is(.hook, .stage, .endcard, .hud),
-.reel.is-scaled + .career {
+.reel.is-scaled ~ .section {
   zoom: var(--reel-scale, 1);
 }
 .reel.is-scaled {
