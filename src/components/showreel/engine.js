@@ -80,8 +80,7 @@ export function mountShowreel(root, DATA, TREE) {
   } = kit;
 
   /* ─────────── 01 HOOK ─────────── */
-  const hookSec = $("#hook"),
-    hookCanvas = $("#hookCanvas"),
+  const hookCanvas = $("#hookCanvas"),
     hctx = hookCanvas.getContext("2d");
   const hookStore = {};
   function drawHook(now) {
@@ -287,14 +286,14 @@ export function mountShowreel(root, DATA, TREE) {
     let G;
     if (mob) {
       const top = runPanel.getBoundingClientRect().bottom - sr.top + 8,
-        bot = dock.getBoundingClientRect().top - sr.top - 10;
+        bot = dock.getBoundingClientRect().top - sr.top - (labels ? 64 : 10);
       G = fitTree(TB, gut, top, W - gut, bot, 0.5, 0.5);
     } else {
       const left = runPanel.getBoundingClientRect().right - sr.left + 40;
       G = fitTree(
         TB,
         left,
-        runPanel.offsetTop,
+        parseFloat(getComputedStyle(runStage).paddingTop),
         W - gut,
         H - hud.offsetHeight - (labels ? 68 : 16),
         0.5,
@@ -329,9 +328,7 @@ export function mountShowreel(root, DATA, TREE) {
     });
     // research: a pin on each root tip; on wide screens a label row under the roots, joined by leader lines
     const rsp = TREE.sprites.roots,
-      rb = (rsp[6] + rsp[8]) / RES,
-      rx0 = rsp[5] / RES - 0.05,
-      rx1 = (rsp[5] + rsp[7]) / RES + 0.05;
+      rb = (rsp[6] + rsp[8]) / RES;
     let nextPin = 0;
     L.rpins = rPins.map((e, i) => {
       const p = TIPS[tipOf[i]],
@@ -342,13 +339,12 @@ export function mountShowreel(root, DATA, TREE) {
       e.style.top = y + "px";
       return [x, y];
     });
-    const leftB = L.mob
-      ? 8
+    const lx0 = L.mob
+      ? L.gut
       : runPanel.getBoundingClientRect().right -
         runStage.getBoundingClientRect().left +
         24;
-    const lx0 = L.mob ? Math.max(L.ox + rx0 * L.F, 8) : leftB,
-      lx1 = L.mob ? Math.min(L.ox + rx1 * L.F, L.W - 8) : L.W - L.gut,
+    const lx1 = L.W - L.gut,
       ly = L.oy + rb * L.F + 22;
     L.rlabs = rLabs.map((e, i) => {
       const x =
@@ -423,7 +419,7 @@ export function mountShowreel(root, DATA, TREE) {
     }
     // overlays follow the timeline
     rRows.forEach((li, i) =>
-      li.style.setProperty("--on", preview || t >= resStart(i) ? 1 : 0),
+      li.style.setProperty("--on", t >= resStart(i) ? 1 : 0),
     );
     rPins.forEach((e, i) => {
       const p = clamp((t - resStart(i) - 0.15) / 0.3);
@@ -434,7 +430,7 @@ export function mountShowreel(root, DATA, TREE) {
       e.style.setProperty("--on", t >= resStart(i) + 0.45 ? 1 : 0),
     );
     rows.forEach((li, j) =>
-      li.style.setProperty("--on", preview || t >= projStart(j) + 0.1 ? 1 : 0),
+      li.style.setProperty("--on", t >= projStart(j) + 0.1 ? 1 : 0),
     );
     pins.forEach((e, j) => {
       const p = clamp((t - projStart(j) - 0.25) / 0.3);
@@ -707,7 +703,6 @@ export function mountShowreel(root, DATA, TREE) {
   /* ─────────── 08 END: room for the next branch ─────────── */
   const endCanvas = $("#endCanvas"),
     ectx = endCanvas.getContext("2d"),
-    endSec = $("#end"),
     endCap = $("#endCap"),
     endStore = {};
   endCap.querySelector("em").textContent = `${pad2(N + 1)} · 다음 프로젝트`;
@@ -727,7 +722,7 @@ export function mountShowreel(root, DATA, TREE) {
     }
     ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ectx.clearRect(0, 0, W, H);
-    const G = fitTree(TBN, 4, 6, W - 4, H - 6),
+    const G = fitTree(TBN, 4, 6, W - 4, H - 6, 0.5, 0.5),
       F = G.F,
       yG = G.yG;
     drawShadow(ectx, G, N, 1);
@@ -775,8 +770,7 @@ export function mountShowreel(root, DATA, TREE) {
   });
 
   /* ─────────── scroll engine: section lengths, rests, settle, reel playback ─────────── */
-  const PF = 0.3,
-    QF = 0.3; // cases: rest / transition lengths in viewport heights
+  const caseBodies = cuts.map((cut) => $(".case-in", cut));
   const SHOTS = [
     "HOOK",
     "GROW",
@@ -787,79 +781,56 @@ export function mountShowreel(root, DATA, TREE) {
     "CASES",
     "END CARD",
   ];
-  const sticky2D = [
-    runSec,
-    $("#skills"),
-    $("#stamp"),
-    $("#mosaic"),
-    $("#check"),
-  ];
+  const shots = [...root.querySelectorAll("[data-shot]")];
   let vh = window.innerHeight,
-    intro = 0,
-    preview = false,
     rests = [],
+    cases = [],
     targets = [],
     maxScroll = 1,
-    reelEnd = 1,
-    geo = {};
+    reelEnd = 1;
   const hud = $(".hud"),
     mast = document.querySelector(".masthead");
   function measure() {
     vh = window.innerHeight;
     root.style.setProperty("--hh", (mast ? mast.offsetHeight : 0) + "px"); // the site header sits above every shot
-    flipSec.style.height = (NC * PF + (NC - 1) * QF) * vh + vh + "px";
+    root.style.setProperty("--frame", vh + "px");
     const parent = stacked() ? runStage : runPanel;
     if (dock.parentNode !== parent) parent.append(dock);
-    // Let short stages reveal the following shot and tall ones scroll to their last line.
-    sticky2D.forEach((s) => {
-      const height = s === runSec ? runStage.offsetHeight : vh;
-      s.style.height = (height === vh ? 1.55 * vh : height) + "px";
-    });
+
+    // Let the document carry each case through its last line before the wipe.
     const top = (el) =>
       Math.round(el.getBoundingClientRect().top + window.scrollY);
-    geo = {
-      hook: top(hookSec),
-      run: top(runSec),
-      flip: top(flipSec),
-      end: top(endSec),
-    };
-    intro = Math.min(vh, geo.run - geo.hook);
-    preview = geo.run + runPanel.offsetTop < vh - hud.offsetHeight;
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    rests = [[geo.hook, geo.hook]];
-    sticky2D.forEach((s) => {
-      const a = top(s);
-      rests.push([a, a + Math.max(0, s.offsetHeight - vh)]);
+    let next = top(flipSec);
+    cases = caseBodies.map((body) => {
+      const start = next;
+      const end = start + body.scrollHeight - body.clientHeight;
+      next = end + Math.round(0.6 * vh);
+      return [start, end];
     });
-    for (let i = 0; i < NC; i++) {
-      const a = geo.flip + i * (PF + QF) * vh;
-      rests.push([a, a + PF * vh]);
-    }
-    reelEnd = Math.min(
-      maxScroll,
-      Math.max(geo.end, geo.end + endSec.offsetHeight - vh),
-    ); // the reel ends with the end card; career, posts and footer follow
-    rests.push([Math.min(geo.end, maxScroll), reelEnd]);
-    rests.sort((a, b) => a[0] - b[0]);
-    targets = [
-      geo.hook,
-      ...sticky2D.map(top),
-      geo.flip,
-      Math.min(geo.end, maxScroll),
-    ];
-    root.querySelectorAll("[data-in]").forEach((el) => {
-      const s = top(el.closest("[data-shot]"));
-      el.textContent =
-        "TC " + tcStr((Math.min(s, reelEnd) / reelEnd) * REEL_SEC);
+    flipSec.style.height = cases.at(-1)[1] - cases[0][0] + vh + "px";
+    targets = shots.map(top);
+    rests = shots.flatMap((shot, i) =>
+      shot === flipSec
+        ? cases
+        : [[targets[i], targets[i] + shot.offsetHeight - vh]],
+    );
+    reelEnd = rests.at(-1)[1];
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    shots.forEach((shot, i) => {
+      $("[data-in]", shot).textContent =
+        "TC " + tcStr((targets[i] / reelEnd) * REEL_SEC);
     });
     sizeCanvas();
   }
-  function uFrom(local, P_, Q_, count) {
-    const unit = (P_ + Q_) * vh,
-      i = Math.floor(local / unit),
-      r = local - i * unit;
-    if (i >= count - 1) return count - 1;
-    return r <= P_ * vh ? i : i + (r - P_ * vh) / (Q_ * vh);
+
+  function caseAt(y) {
+    const i = Math.max(
+      0,
+      cases.findLastIndex(([start]) => y >= start),
+    );
+    const end = cases[i][1];
+    if (i === NC - 1 || y <= end) return i;
+    return i + (y - end) / (cases[i + 1][0] - end);
   }
 
   /* moves: one smooth scroll at a time; any input from the reader cancels it */
@@ -873,7 +844,8 @@ export function mountShowreel(root, DATA, TREE) {
     const y0 = window.scrollY,
       dist = y - y0;
     if (Math.abs(dist) < 2 || rm) {
-      if (rm) jumpTo(y);
+      origin = y;
+      jumpTo(y);
       return Promise.resolve(true);
     }
     dur = dur ?? clamp(520 + (Math.abs(dist) / vh) * 640, 600, 1900);
@@ -887,6 +859,7 @@ export function mountShowreel(root, DATA, TREE) {
         if (k < 1) requestAnimationFrame(step);
         else {
           if (anim === a) anim = null;
+          origin = window.scrollY;
           done(true);
         }
       };
@@ -899,7 +872,10 @@ export function mountShowreel(root, DATA, TREE) {
       anim.done(false);
       anim = null;
     }
-    if (!quiet) pausePlay();
+    if (!quiet) {
+      pausePlay();
+      scheduleSettle();
+    }
   }
   const fromReader = (e) =>
     !(e.target && e.target.closest && e.target.closest(".hud"));
@@ -917,40 +893,38 @@ export function mountShowreel(root, DATA, TREE) {
     if (fromReader(e) && /^(Arrow|Page|Home|End| )/.test(e.key)) stopAnim();
   });
   on(window, "touchstart", () => (touching = true), { passive: true });
-  on(
-    window,
-    "touchend",
-    () => {
-      touching = false;
-      scheduleSettle();
-    },
-    { passive: true },
-  );
+  for (const event of ["touchend", "touchcancel"])
+    on(
+      window,
+      event,
+      () => {
+        touching = false;
+        scheduleSettle();
+      },
+      { passive: true },
+    );
 
-  /* settle: the page is only eased into a composed state when it comes to rest close to one;
-   anywhere else it stays exactly where the reader left it — no jumps */
+  // Keep free scrolling inside long shots and after the reel. A short wheel
+  // or arrow step from a boundary must be able to leave it in either direction.
+  let origin = window.scrollY;
   function settle() {
-    if (rm || anim || touching || play.on) return;
+    if (anim || touching || play.on) return;
     const y = window.scrollY;
-    if (y === play.pausedY || y > reelEnd + 2) return; // past the reel: ordinary page, no settling
-    if (rests.some(([a, b]) => y >= a - 2 && y <= b + 2)) return;
-    let to = null,
-      d = Infinity;
-    for (const [a, b] of rests)
-      for (const e of [a, b])
-        if (Math.abs(e - y) < d) {
-          d = Math.abs(e - y);
-          to = e;
-        }
-    const span = y < geo.run ? intro : vh;
-    const fl = y - geo.flip,
-      inFlip = fl > 0 && fl < flipSec.offsetHeight - vh;
-    if (d <= (inFlip ? QF * vh * 0.5 + 4 : span * 0.16))
-      animateTo(
-        to + (to > y ? 1 : -1),
-        clamp(240 + d * 1.6, 260, 520),
-        easeOut,
-      );
+    const from = origin;
+    origin = y;
+    if (y === play.pausedY || y > reelEnd || y < targets[0]) return;
+    const i = rests.findLastIndex(([start]) => start <= y);
+    const end = rests[i][1];
+    if (y <= end) return;
+    const next = rests[i + 1][0];
+    const forward =
+      from === end
+        ? y - end >= 12
+        : from === next
+          ? next - y < 12
+          : y - end >= next - y;
+    const to = forward ? next : end;
+    animateTo(to, clamp(Math.abs(to - y) * 0.5, 220, 520), easeOut);
   }
   function scheduleSettle(ms = 260) {
     clearTimeout(endT);
@@ -1019,19 +993,20 @@ export function mountShowreel(root, DATA, TREE) {
       play.shot = i;
       if (i === 6) {
         // cases: one cut after another, long enough to read
-        const c0 =
-          window.scrollY > geo.flip
-            ? Math.round(uFrom(window.scrollY - geo.flip, PF, QF, NC))
-            : 0;
+        const c0 = Math.round(caseAt(window.scrollY));
         for (let c = c0; c < NC && live(); c++) {
-          await go(geo.flip + c * (PF + QF) * vh);
+          await go(cases[c][0]);
           await wait(c === NC - 1 ? 2600 : 3200);
+          if (cases[c][1] > cases[c][0]) {
+            await go(cases[c][1]);
+            await wait(1600);
+          }
         }
         continue;
       }
       await go(targets[i]);
       if (!live()) break;
-      if (i === 0) await wait(2400);
+      if (i === 0 || rm) await wait(2400);
       else if (i === 1) {
         await until(() => growT(performance.now()) >= T_END + 1.2, 16000);
       } else if (i <= 5) {
@@ -1039,6 +1014,11 @@ export function mountShowreel(root, DATA, TREE) {
         await until(() => p.k >= 1, 6000);
         await wait(1300);
       } else await wait(600);
+      const end = i === 7 ? reelEnd : rests[i][1];
+      if (end > targets[i]) {
+        await go(end);
+        await wait(1600);
+      }
     }
     if (live()) {
       play.on = false;
@@ -1073,7 +1053,8 @@ export function mountShowreel(root, DATA, TREE) {
   let ticking = false;
   function onScroll() {
     if (play.pausedY !== window.scrollY) play.pausedY = null;
-    if (!anim) scheduleSettle();
+    if (anim || play.on) origin = window.scrollY;
+    else scheduleSettle();
     queue();
   }
   function queue() {
@@ -1100,22 +1081,26 @@ export function mountShowreel(root, DATA, TREE) {
     const rr = runSec.getBoundingClientRect();
     if (
       grow.t0 == null &&
-      rr.top <= intro * 0.35 &&
+      rr.top <= vh * 0.35 &&
       rr.bottom >= Math.min(vh, rr.height) * 0.65
     )
       grow.t0 = now;
-    if (grow.t0 != null && (rr.top >= intro - 0.5 || rr.bottom <= 0)) {
+    if (grow.t0 != null && (rr.top >= vh - 0.5 || rr.bottom <= 0)) {
       grow.t0 = null;
       hover = null;
     }
     const runVisible = rr.bottom > 0 && rr.top < vh;
     const runLive = runVisible ? drawRun(now) : false;
-    const hookLive = y < geo.run ? drawHook(now) : false;
+    const hookLive = y < targets[1] ? drawHook(now) : false;
 
     // montage
-    const fl = y - geo.flip;
-    if (fl > -vh && fl < flipSec.offsetHeight)
-      drawFlip(uFrom(Math.max(0, fl), PF, QF, NC));
+    if (y > targets[6] - vh && y < targets[7]) {
+      const x = caseAt(y);
+      drawFlip(rm ? Math.round(x) : x);
+      caseBodies.forEach((body, i) => {
+        body.scrollTop = Math.max(0, y - cases[i][0]);
+      });
+    }
 
     const busy = tickPlayers(now);
     const endLive = drawEnd(now);
@@ -1123,22 +1108,30 @@ export function mountShowreel(root, DATA, TREE) {
   }
   on(window, "scroll", onScroll, { passive: true });
   on(window, "resize", () => {
-    const previous = targets;
+    const previous = rests;
     const y = window.scrollY;
     measure();
     // Keep the same shot and fractional progress when rotating, even mid-playback.
     const remap = (pos) => {
-      const i = previous.findLastIndex((top) => top <= pos);
+      const i = previous.findLastIndex(([start]) => start <= pos);
       if (i < 0) return pos;
-      if (i === previous.length - 1) return targets[i] + pos - previous[i];
-      const k = (pos - previous[i]) / (previous[i + 1] - previous[i]);
-      return targets[i] + k * (targets[i + 1] - targets[i]);
+      const [start, end] = previous[i];
+      const [a, b] = rests[i];
+      if (pos === start) return a;
+      if (pos <= end) return a + ((pos - start) / (end - start)) * (b - a);
+      if (i === previous.length - 1) return b + pos - end;
+      const k = (pos - end) / (previous[i + 1][0] - end);
+      return b + k * (rests[i + 1][0] - b);
     };
     if (anim) {
       anim.from = remap(anim.from);
       anim.to = remap(anim.to);
     }
-    if (y > 0 && y <= previous[7]) jumpTo(remap(y));
+    if (y > 0 && y <= previous.at(-1)[1]) {
+      jumpTo(remap(y));
+      if (play.pausedY === y) play.pausedY = window.scrollY;
+      origin = window.scrollY;
+    }
     queue();
   });
   const dockObserver = new ResizeObserver(() => {
