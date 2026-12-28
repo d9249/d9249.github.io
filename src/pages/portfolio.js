@@ -10,7 +10,6 @@ import {
   Minimize,
   PanelLeftClose,
   RotateCw,
-  TextAlignStart,
   ZoomIn,
 } from "lucide-react";
 import ImageViewer from "../components/ImageViewer";
@@ -102,6 +101,7 @@ const PortfolioPage = () => {
     );
   }
 
+  const textId = activeSlide.text ? "portfolio-slide-text" : undefined;
   const openReader = async (event) => {
     const opener = event.currentTarget;
     if (isPresentationMode) await leavePresentationMode();
@@ -198,6 +198,7 @@ const PortfolioPage = () => {
               ref={frame}
               className="deck-frame"
               aria-label={activeSlide.alt + " 확대해서 읽기"}
+              aria-describedby={textId}
               onPointerDown={() => {
                 revealingControls.current =
                   isPresentationMode && !controlsVisible;
@@ -219,11 +220,17 @@ const PortfolioPage = () => {
                 className="deck-image"
                 src={activeSlide.src}
                 alt={activeSlide.alt}
+                aria-describedby={textId}
                 width={activeSlide.width}
                 height={activeSlide.height}
                 fetchpriority="high"
                 draggable="false"
               />
+              {textId && (
+                <span id={textId} className="visually-hidden">
+                  {activeSlide.text}
+                </span>
+              )}
             </button>
             <div
               className="deck-controls"
@@ -304,16 +311,6 @@ const PortfolioPage = () => {
             </div>
           </div>
         </div>
-        {activeSlide.text && (
-          <details className="deck-transcript">
-            <summary>
-              <TextAlignStart aria-hidden="true" />
-              텍스트로 읽기
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <div>{activeSlide.text}</div>
-          </details>
-        )}
         {readerOpener && (
           <ImageViewer
             isDeck

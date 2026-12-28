@@ -1269,41 +1269,6 @@ html[lang="ko"] body {
     gap: var(--space-3);
   }
 }
-.deck-transcript {
-  margin-left: var(--rail);
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-}
-.deck-transcript summary {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  min-height: var(--control-height);
-  width: fit-content;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.deck-transcript summary::-webkit-details-marker {
-  display: none;
-}
-.deck-transcript svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-.deck-transcript[open] summary svg:last-child {
-  transform: rotate(180deg);
-}
-.deck-transcript div {
-  max-width: 45rem;
-  padding: var(--space-2) 0 var(--space-6);
-  white-space: pre-line;
-  line-height: 1.9;
-  color: var(--fg);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 760px) {
   .portfolio-shell {
     display: grid;
@@ -1354,10 +1319,6 @@ html[lang="ko"] body {
   .deck-stage:is(:fullscreen, .is-fallback-fullscreen) .deck-controls {
     inset-inline: 0;
     padding-inline: 0;
-  }
-  .deck-transcript {
-    grid-column: 1/-1;
-    margin-inline: var(--space-4);
   }
 }
 @media (max-width: 420px) {

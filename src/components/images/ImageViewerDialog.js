@@ -21,17 +21,24 @@ export default function ImageViewerDialog({
     onClose,
   });
   const caption = images[controls.index].alt || "이미지";
+  const slideText = isDeck && images[controls.index].text;
+  const textId = captionId + "-text";
   return (
     <dialog
       ref={dialogRef}
       className="image-viewer-dialog"
       aria-label="이미지 뷰어"
-      aria-describedby={captionId}
+      aria-describedby={slideText ? captionId + " " + textId : captionId}
       onCancel={(event) => {
         event.preventDefault();
         controls.onClose();
       }}
     >
+      {slideText && (
+        <span id={textId} className="visually-hidden">
+          {slideText}
+        </span>
+      )}
       <header className="image-viewer-header">
         <div>
           <span className="image-viewer-count" aria-live="polite">

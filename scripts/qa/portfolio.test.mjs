@@ -18,8 +18,22 @@ async function checkSlide(page, slide) {
   assert.equal(await image.getAttribute("src"), slide.src);
   assert.equal(await page.locator(".deck-heading h1").innerText(), slide.title);
   assert.equal(
-    await page.locator(".deck-transcript div").textContent(),
-    slide.text,
+    await page.getByText("텍스트로 읽기", { exact: true }).count(),
+    0,
+  );
+  const textId = await image.getAttribute("aria-describedby");
+  assert.ok(textId);
+  assert.equal(
+    await page.locator(".deck-frame").getAttribute("aria-describedby"),
+    textId,
+  );
+  const text = page.locator("#" + textId);
+  assert.equal(await text.textContent(), slide.text);
+  assert(
+    await text.evaluate(
+      (node) =>
+        node.classList.contains("visually-hidden") && node.tabIndex === -1,
+    ),
   );
 }
 
@@ -89,6 +103,12 @@ test("narrow portfolio contents and magnification preserve place and restore foc
         .evaluate((el) => el.getBoundingClientRect().right <= innerWidth),
     );
     await byName(page, "이전 이미지").tap();
+    assert.equal(
+      await dialog.evaluate(
+        (node) => node.ariaDescribedByElements.at(-1).textContent,
+      ),
+      slides.at(-2).text,
+    );
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
     await checkSlide(page, slides.at(-2));
