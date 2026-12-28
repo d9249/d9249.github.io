@@ -21,7 +21,7 @@ html {
   background: var(--bg);
   font: 100%/1.68 var(--font-body);
   scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
+  scroll-padding-top: calc(7rem + var(--mast-extra));
 }
 
 body {

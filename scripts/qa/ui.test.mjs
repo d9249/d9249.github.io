@@ -3,6 +3,44 @@ import assert from "node:assert/strict";
 import { browserFixture, go } from "./browserFixture.mjs";
 const withPage = browserFixture();
 
+test("the large-screen masthead stays aligned across pages", () =>
+  withPage(
+    async (page) => {
+      const paths = ["/", "/projects/", "/portfolio/", "/blog/", "/404/"];
+      for (const [width, height, scale] of [
+        [3840, 2160, 2.4],
+        [2160, 3840, 1.5],
+      ]) {
+        await page.setViewportSize({ width, height });
+        let home;
+        for (const path of paths) {
+          await go(page, path);
+          const bar = await page.evaluate(async () => {
+            await document.fonts.ready;
+            const box = (s) =>
+              document.querySelector(s).getBoundingClientRect();
+            const links = [...document.querySelectorAll(".nav a")];
+            return {
+              height: box(".masthead").height,
+              left: box(".wordmark-name").left,
+              right: box(".theme-toggle").right,
+              oneRow: links.every((a) => a.offsetTop === links[0].offsetTop),
+              fits:
+                box(".wordmark-name").right < box(".nav").left &&
+                box(".nav").right < box(".header-actions").left,
+            };
+          });
+          home ??= bar;
+          assert.deepEqual(bar, home, path);
+          assert.ok(Math.abs(bar.height - (44 * scale + 1)) < 1);
+          assert.ok(Math.abs(bar.left + bar.right - width) < 1);
+          assert.ok(bar.oneRow && bar.fits);
+        }
+      }
+    },
+    { deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+  ));
+
 test("site search finds projects", () =>
   withPage(async (page) => {
     await go(page, "/projects/");

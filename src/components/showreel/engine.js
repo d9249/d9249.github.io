@@ -815,8 +815,7 @@ export function mountShowreel(root, DATA, TREE) {
     targets = [],
     maxScroll = 1,
     reelEnd = 1;
-  const hud = $(".hud"),
-    mast = document.querySelector(".masthead");
+  const hud = $(".hud");
   const main = root.parentElement;
   disposers.push(() => main.style.removeProperty("--reel-scale"));
   function measure() {
@@ -833,7 +832,6 @@ export function mountShowreel(root, DATA, TREE) {
     selectAtlas(scale > 1 && scale * devicePixelRatio >= 1.5);
     main.style.setProperty("--reel-scale", scale);
     root.classList.toggle("is-scaled", scale > 1);
-    root.style.setProperty("--hh", (mast ? mast.offsetHeight : 0) + "px"); // the site header sits above every shot
     root.style.setProperty("--frame", vh / scale + "px");
     const parent = portrait ? runStage : runPanel;
     if (dock.parentNode !== parent) parent.append(dock);

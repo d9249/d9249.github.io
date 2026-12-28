@@ -41,11 +41,14 @@ textarea:focus-visible,
 
 /* ── Masthead — the reel's top bar ─────────────────────────────────────────────
    A veil and a hairline, the name set wide in the brand face with the role in mono, and the
-   pages in mono capitals. Below 1180px the pages move into a full-height sheet (the menu).
-   The reel measures this bar for --hh, so its height stays 45px (49px on a phone) with the
-   hairline. */
+   pages in mono capitals. At 1180px and below the pages move into a full-height sheet. */
 :root {
+  --mast-scale: 1;
   --mast-h: 44px;
+  --mast-extra: calc(var(--mast-h) * (var(--mast-scale) - 1));
+  --mast-height: calc(
+    var(--mast-h) + var(--mast-extra) + env(safe-area-inset-top, 0px) + 1px
+  );
 }
 
 .masthead {
@@ -72,6 +75,7 @@ textarea:focus-visible,
   position: relative;
   display: flex;
   height: var(--mast-h);
+  zoom: var(--mast-scale);
   align-items: center;
   gap: var(--space-4);
 }
@@ -139,6 +143,26 @@ textarea:focus-visible,
   transition:
     color var(--motion-fast) var(--ease-fluid),
     background-color var(--motion-fast) var(--ease-fluid);
+}
+
+@media (width > 1440px) and (height > 900px) {
+  /* Center on the same axis whether the page needs a scrollbar or not. */
+  .masthead {
+    width: 100vw;
+  }
+
+  /* Keep 1440 layout pixels even in portrait. tan(atan2()) gives a unitless
+     ratio in browsers without CSS length division. */
+  @supports (zoom: tan(atan2(1px, 1px))) {
+    :root {
+      --mast-scale: tan(atan2(min(100vw / 1440, 100vh / 900), 1px));
+    }
+  }
+
+  /* Match JetBrains Mono's advance while the web font loads. */
+  .nav a {
+    font-size-adjust: ch-width 0.6;
+  }
 }
 
 @media (hover: hover) {
@@ -264,7 +288,7 @@ html[data-theme="dark"] .theme-icon-sun,
   .nav {
     position: fixed;
     z-index: 1;
-    top: calc(var(--mast-h) + env(safe-area-inset-top, 0px) + 1px);
+    top: var(--mast-height);
     right: 0;
     bottom: 0;
     left: 0;
@@ -451,7 +475,7 @@ body.search-is-open .page > .site-footer {
 
 .search-dialog {
   width: min(46rem, calc(100vw - 3rem));
-  max-height: calc(100dvh - 9rem);
+  max-height: calc(100dvh / var(--mast-scale) - 9rem);
   border: 1px solid var(--rim-light);
   border-radius: var(--radius-large);
   background: var(--material-card-strong);
@@ -918,14 +942,18 @@ html[lang="ko"] body {
 /* Portfolio reader */
 .portfolio-shell {
   --rail: 0px;
-  --frame-limit: clamp(44rem, calc((100svh - 12rem) * 16 / 9), 120rem);
+  --frame-limit: clamp(
+    44rem,
+    (100svh - var(--mast-extra) - 12rem) * 16 / 9,
+    120rem
+  );
   --gutter: clamp(1rem, 2vw, 2.5rem);
   width: min(
     calc(100% - 2 * var(--gutter)),
     calc(var(--frame-limit) + var(--rail))
   );
   margin: 0 auto;
-  min-height: calc(100svh - var(--mast-h) - 1px);
+  min-height: calc(100svh - var(--mast-height));
 }
 .deck-heading,
 .presentation-shell {
@@ -1195,7 +1223,11 @@ html[lang="ko"] body {
 
 @media (min-width: 981px) {
   .portfolio-shell:not(:has(.deck-contents)) {
-    --frame-limit: clamp(44rem, calc((100svh - 10.5rem) * 16 / 9), 120rem);
+    --frame-limit: clamp(
+      44rem,
+      (100svh - var(--mast-extra) - 10.5rem) * 16 / 9,
+      120rem
+    );
   }
   .portfolio-shell:not(:has(.deck-contents)) .deck-heading,
   .portfolio-shell:not(:has(.deck-contents)) .deck-controls {
@@ -4674,7 +4706,7 @@ html[data-theme="dark"] .award-sheet .stamp {
 
 .studio-output {
   position: sticky;
-  top: 4.5rem;
+  top: calc(4.5rem + var(--mast-extra));
   display: grid;
   gap: var(--space-4);
 }
