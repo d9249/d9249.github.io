@@ -3,10 +3,18 @@ import assert from "node:assert/strict";
 import { browserFixture, go } from "./browserFixture.mjs";
 const withPage = browserFixture();
 
-test("the large-screen masthead stays aligned across pages", () =>
+test("the large-screen masthead and footer stay aligned across pages", () =>
   withPage(
     async (page) => {
-      const paths = ["/", "/projects/", "/portfolio/", "/blog/", "/404/"];
+      const paths = [
+        "/",
+        "/projects/",
+        "/portfolio/",
+        "/blog/",
+        "/contact/",
+        "/competitions/",
+        "/404/",
+      ];
       for (const [width, height, scale] of [
         [3840, 2160, 2.4],
         [2160, 3840, 1.5],
@@ -20,7 +28,15 @@ test("the large-screen masthead stays aligned across pages", () =>
             const box = (s) =>
               document.querySelector(s).getBoundingClientRect();
             const links = [...document.querySelectorAll(".nav a")];
+            const footer = getComputedStyle(document.querySelector(".footer"));
+            const rule = getComputedStyle(
+              document.querySelector(".footer-meta"),
+            );
             return {
+              footerZoom: Number(footer.zoom),
+              ruleWidth: parseFloat(rule.borderTopWidth) * Number(footer.zoom),
+              footerLeft: box(".footer").left,
+              footerRight: box(".footer").right,
               height: box(".masthead").height,
               left: box(".wordmark-name").left,
               right: box(".theme-toggle").right,
@@ -34,6 +50,10 @@ test("the large-screen masthead stays aligned across pages", () =>
           assert.deepEqual(bar, home, path);
           assert.ok(Math.abs(bar.height - (44 * scale + 1)) < 1);
           assert.ok(Math.abs(bar.left + bar.right - width) < 1);
+          assert.equal(bar.footerZoom, scale);
+          assert.ok(Math.abs(bar.ruleWidth - 1) < 0.01);
+          assert.ok(Math.abs(bar.footerLeft - bar.left) < 1);
+          assert.ok(Math.abs(bar.footerRight - bar.right) < 1);
           assert.ok(bar.oneRow && bar.fits);
         }
       }

@@ -67,10 +67,20 @@ for (const [width, height, deviceScaleFactor, colorScheme = "light"] of [
           width < height
             ? width - (48 * width) / 1120
             : 1200 * Math.min(width / 1440, height / 900);
-        for (const selector of [".hud-in", ".pkgs", ".mosaic", "#career"]) {
+        for (const selector of [".hud-in", ".pkgs", ".mosaic"]) {
           const box = await page.locator(selector).boundingBox();
           assert.ok(Math.abs(box.width - expected) < 1, selector);
         }
+        const menu = await page.locator(".masthead-inner").boundingBox();
+        for (const selector of ["#career", "#latest", ".footer"]) {
+          const box = await page.locator(selector).boundingBox();
+          assert.ok(Math.abs(box.x - menu.x) < 1, selector);
+          assert.ok(Math.abs(box.width - menu.width) < 1, selector);
+        }
+        assert.equal(await page.locator("#latest .post-row").count(), 6);
+        const zoom = (selector) =>
+          page.locator(selector).evaluate((el) => getComputedStyle(el).zoom);
+        assert.equal(await zoom("#latest"), await zoom("#career"));
         assert.ok(
           await page
             .locator(".qa li:not(.qa-h)")
