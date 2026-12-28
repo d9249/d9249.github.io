@@ -725,6 +725,9 @@ html[data-theme="dark"] .reel {
 }
 .reel .pin {
   position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  text-decoration: none;
   transform: translate(-50%, -50%) scale(var(--s, 0));
   width: 22px;
   height: 22px;
@@ -749,8 +752,6 @@ html[data-theme="dark"] .reel {
   width: 24px;
   height: 18px;
   font-size: 9.5px;
-  pointer-events: auto;
-  text-decoration: none;
   background: var(--c, var(--fg));
   border-color: var(--c, var(--fg));
   color: #f7f3ea;
@@ -2581,7 +2582,8 @@ html[data-theme="dark"] .reel .stamp {
 }
 
 /* On tall screens give the tables and artwork more of the frame. */
-@media (min-width: 761px) and (min-height: 1000px) {
+@media (min-width: 761px) and (min-height: 1000px) and (max-width: 1440px),
+  (min-width: 761px) and (min-height: 1000px) and (max-aspect-ratio: 4/5) {
   .reel .h2 {
     font-size: clamp(30px, min(4.2vw, 4.5vh), 64px);
   }
@@ -2837,5 +2839,87 @@ html[data-theme="dark"] .reel .stamp {
   }
   .reel .tile {
     padding-block: 10px;
+  }
+}
+
+/* Keep the scroll track in viewport pixels. Zoom the layout inside each shot. */
+.reel.is-scaled :is(.hook, .stage, .endcard, .hud),
+.reel.is-scaled + .career {
+  zoom: var(--reel-scale, 1);
+}
+.reel.is-scaled {
+  --gut: max(24px, (100% - 1200px) / 2);
+  --extra-y: max(0px, (var(--frame) - 1000px) / 2);
+  --top: calc(var(--hh) + 63px + var(--extra-y));
+  --bottom: calc(var(--hud) + 27px + var(--extra-y));
+}
+.reel.is-scaled .root-lab,
+.reel.is-scaled .root-lab b {
+  white-space: normal;
+  text-wrap: balance;
+}
+@media (aspect-ratio > 4/5) {
+  .reel.is-scaled .rp-lede {
+    display: block;
+    max-width: none;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .reel.is-scaled .rp-list a {
+    padding-block: 3px;
+  }
+  .reel.is-scaled .run-panel > .run-dock {
+    min-height: 124px;
+  }
+  .reel.is-scaled .run-panel .h2 {
+    font-size: 30px;
+  }
+  .reel.is-scaled .hook-title {
+    font-size: 95px;
+  }
+  .reel.is-scaled .end-name {
+    font-size: 115px;
+  }
+  .reel.is-scaled .case-name {
+    font-size: 72px;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .reel.is-scaled {
+    --extra-y: max(0px, (var(--frame) - 1750px) / 2);
+  }
+  .reel.is-scaled .qa {
+    container-type: inline-size;
+  }
+  .reel.is-scaled .qa .val {
+    font-size: min(8cqi, 80px);
+  }
+  .reel.is-scaled .score {
+    font-size: 156px;
+  }
+  .reel.is-scaled .sk-count {
+    font-size: 76px;
+  }
+  .reel.is-scaled .tile.big .t-title {
+    font-size: 38px;
+  }
+  .reel.is-scaled .sheet {
+    width: min(100%, 840px);
+    min-height: 600px;
+  }
+  .reel.is-scaled .case-in {
+    grid-template-rows: auto minmax(280px, 1fr) auto;
+  }
+  .reel.is-scaled .case-img {
+    max-width: 760px;
+    max-height: 760px;
+  }
+  .reel.is-scaled .case-grew li,
+  .reel.is-scaled .qa li:not(.qa-h) {
+    padding-block: 20px;
+  }
+  .reel.is-scaled :is(.hook, .end, .st, .ck, .mosaic, .case-in) {
+    row-gap: 28px;
   }
 }

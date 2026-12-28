@@ -14,7 +14,8 @@
 import { createTreeKit } from "./tree";
 
 export function mountShowreel(root, DATA, TREE) {
-  let alive = true,
+  let scale = 1,
+    alive = true,
     rafId = 0;
   const disposers = [];
   const on = (target, type, fn, opts) => {
@@ -50,7 +51,18 @@ export function mountShowreel(root, DATA, TREE) {
   const cssVar = (n) => getComputedStyle(root).getPropertyValue(n).trim();
   const tintMe = () => cssVar("--tint-me") || "#2A2C33";
 
-  const kit = createTreeKit({ DATA, TREE, tintMe, rm });
+  const kit = createTreeKit({ DATA, TREE, tintMe, rm, defer: true });
+  let largeAtlas;
+  function selectAtlas(large) {
+    if (large === largeAtlas) return;
+    largeAtlas = large;
+    if (!large) return kit.setAtlas(TREE);
+    import("../../data/showreel-tree-large.json")
+      .then(({ default: atlas }) => {
+        if (alive && largeAtlas) kit.setAtlas(atlas);
+      })
+      .catch(() => kit.setAtlas(TREE));
+  }
   const {
     P,
     N,
@@ -87,9 +99,9 @@ export function mountShowreel(root, DATA, TREE) {
     const r = hookCanvas.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight || !r.width || !r.height)
       return false;
-    const dpr = Math.min(devicePixelRatio || 1, 2),
-      W = r.width,
-      H = r.height;
+    const dpr = Math.min(devicePixelRatio || 1, 2) * scale,
+      W = r.width / scale,
+      H = r.height / scale;
     if (
       hookCanvas.width !== Math.round(W * dpr) ||
       hookCanvas.height !== Math.round(H * dpr)
@@ -176,9 +188,12 @@ export function mountShowreel(root, DATA, TREE) {
     return li;
   });
   const pins = P.map((s, j) => {
-    const e = document.createElement("span");
+    const e = document.createElement("a");
     e.className = "pin";
+    e.href = SITE + s.href;
+    e.tabIndex = -1;
     e.textContent = pad2(j + 1);
+    bindSel(e, { k: "p", j });
     $("#pins").append(e);
     return e;
   });
@@ -282,14 +297,18 @@ export function mountShowreel(root, DATA, TREE) {
       labels = !!rLabs[0]?.offsetWidth,
       gut = runPanel.offsetLeft;
     const sr = runStage.getBoundingClientRect(),
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 2) * scale;
     let G;
     if (mob) {
-      const top = runPanel.getBoundingClientRect().bottom - sr.top + 8,
-        bot = dock.getBoundingClientRect().top - sr.top - (labels ? 64 : 10);
+      const top =
+          (runPanel.getBoundingClientRect().bottom - sr.top) / scale + 8,
+        bot =
+          (dock.getBoundingClientRect().top - sr.top) / scale -
+          (labels ? 64 : 10);
       G = fitTree(TB, gut, top, W - gut, bot, 0.5, 0.5);
     } else {
-      const left = runPanel.getBoundingClientRect().right - sr.left + 40;
+      const left =
+        (runPanel.getBoundingClientRect().right - sr.left) / scale + 40;
       G = fitTree(
         TB,
         left,
@@ -341,8 +360,9 @@ export function mountShowreel(root, DATA, TREE) {
     });
     const lx0 = L.mob
       ? L.gut
-      : runPanel.getBoundingClientRect().right -
-        runStage.getBoundingClientRect().left +
+      : (runPanel.getBoundingClientRect().right -
+          runStage.getBoundingClientRect().left) /
+          scale +
         24;
     const lx1 = L.W - L.gut,
       ly = L.oy + rb * L.F + 22;
@@ -614,7 +634,7 @@ export function mountShowreel(root, DATA, TREE) {
         <div class="case-foot"><span class="case-res">● ${cs.result}</span><a href="${SITE + p.href}" tabindex="-1">상세 보기 →</a></div>
       </div>
     </div>
-    <div class="case-vis"><img class="case-img" alt="" width="720" height="720"></div>
+    <div class="case-vis" aria-hidden="true"></div>
     <div class="case-r">
       <p class="case-h">키운 역량 <span>${cs.grew.length}</span></p>
       <ol class="case-grew">${cs.grew.map((g, k) => `<li style="--c:${pkgHex(g.pkg)};--d:${k}"><code>${g.pkg}</code><b>${g.skills}</b><span>${g.how}</span></li>`).join("")}</ol>
@@ -624,27 +644,33 @@ export function mountShowreel(root, DATA, TREE) {
     cutsEl.append(f);
     return f;
   });
-  let flipPainted = false;
-  function paintFlip() {
-    if (flipPainted || !ready()) return;
-    cuts.forEach((c, n) => {
-      const bgc = c.style.getPropertyValue("--bgc").trim(),
-        dark = c.dataset.bg === "ink";
-      const pal = dark
-        ? {
-            wood: mix(bgc, "#F2EDE3", 0.55),
-            mute: mix(bgc, "#F2EDE3", 0.16),
-            fruit: mix(bgc, "#F2EDE3", 0.3),
-          }
-        : {
-            wood: "#2A2C33",
-            mute: mix(bgc, "#16171B", 0.14),
-            fruit: mix(bgc, "#16171B", 0.22),
-          };
-      const t = branchCut(CASES[n].j, 720, pal, 0.4);
-      if (t) c.querySelector(".case-img").src = t.toDataURL("image/webp", 0.9);
-    });
-    flipPainted = true;
+  const painted = [];
+  function paintFlip(c, n) {
+    const pixels = Math.max(720, Math.round(kit.resolution() * 0.4));
+    if (painted[n] === pixels || !ready()) return;
+    const bgc = c.style.getPropertyValue("--bgc").trim(),
+      dark = c.dataset.bg === "ink";
+    const pal = dark
+      ? {
+          wood: mix(bgc, "#F2EDE3", 0.55),
+          mute: mix(bgc, "#F2EDE3", 0.16),
+          fruit: mix(bgc, "#F2EDE3", 0.3),
+        }
+      : {
+          wood: "#2A2C33",
+          mute: mix(bgc, "#16171B", 0.14),
+          fruit: mix(bgc, "#16171B", 0.22),
+        };
+    const t = branchCut(CASES[n].j, pixels, pal, 0.4);
+    // Keep large cuts on canvas: synchronous WebP encoding stalls the wipe.
+    const image = pixels > 720 ? t : new Image(720, 720);
+    if (image !== t) {
+      image.alt = "";
+      image.src = t.toDataURL("image/webp", 0.9);
+    }
+    image.className = "case-img";
+    c.querySelector(".case-vis").replaceChildren(image);
+    painted[n] = pixels;
   }
   // the whole tree in muted tones, cropped around one clump that keeps its colour (and its fruit)
   function branchCut(j, px, pal, side = 0.5) {
@@ -682,7 +708,6 @@ export function mountShowreel(root, DATA, TREE) {
   }
   function drawFlip(x) {
     // x: continuous cut index
-    paintFlip();
     const i = Math.floor(x),
       t = x - i,
       cur = Math.round(x);
@@ -693,7 +718,9 @@ export function mountShowreel(root, DATA, TREE) {
         "--par",
         (j === i ? t : j === i + 1 ? t - 1 : 0).toFixed(3),
       );
-      c.style.visibility = wipe >= 100 || j < i - 1 ? "hidden" : "visible";
+      const visible = wipe < 100 && j >= i - 1;
+      if (visible) paintFlip(c, j);
+      c.style.visibility = visible ? "visible" : "hidden";
       c.classList.toggle("on", j === cur || (j === i + 1 && t > 0.35));
       c.querySelectorAll("a").forEach((a) => (a.tabIndex = j === cur ? 0 : -1));
     });
@@ -710,9 +737,9 @@ export function mountShowreel(root, DATA, TREE) {
     const r = endCanvas.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight || !r.width || !r.height)
       return false;
-    const dpr = Math.min(devicePixelRatio || 1, 2),
-      W = r.width,
-      H = r.height;
+    const dpr = Math.min(devicePixelRatio || 1, 2) * scale,
+      W = r.width / scale,
+      H = r.height / scale;
     if (
       endCanvas.width !== Math.round(W * dpr) ||
       endCanvas.height !== Math.round(H * dpr)
@@ -790,11 +817,25 @@ export function mountShowreel(root, DATA, TREE) {
     reelEnd = 1;
   const hud = $(".hud"),
     mast = document.querySelector(".masthead");
+  const main = root.parentElement;
+  disposers.push(() => main.style.removeProperty("--reel-scale"));
   function measure() {
     vh = window.innerHeight;
+    // CSS zoom lays out the art and type together. Only DOM rects and document scroll use screen pixels.
+    const portrait = stacked();
+    scale = Math.max(
+      1,
+      Math.min(
+        window.innerWidth / (portrait ? 1120 : 1440),
+        vh / (portrait ? 1556 : 900),
+      ),
+    );
+    selectAtlas(scale > 1 && scale * devicePixelRatio >= 1.5);
+    main.style.setProperty("--reel-scale", scale);
+    root.classList.toggle("is-scaled", scale > 1);
     root.style.setProperty("--hh", (mast ? mast.offsetHeight : 0) + "px"); // the site header sits above every shot
-    root.style.setProperty("--frame", vh + "px");
-    const parent = stacked() ? runStage : runPanel;
+    root.style.setProperty("--frame", vh / scale + "px");
+    const parent = portrait ? runStage : runPanel;
     if (dock.parentNode !== parent) parent.append(dock);
 
     // Let the document carry each case through its last line before the wipe.
@@ -803,7 +844,8 @@ export function mountShowreel(root, DATA, TREE) {
     let next = top(flipSec);
     cases = caseBodies.map((body) => {
       const start = next;
-      const end = start + body.scrollHeight - body.clientHeight;
+      const end =
+        start + Math.round((body.scrollHeight - body.clientHeight) * scale);
       next = end + Math.round(0.6 * vh);
       return [start, end];
     });
@@ -812,7 +854,12 @@ export function mountShowreel(root, DATA, TREE) {
     rests = shots.flatMap((shot, i) =>
       shot === flipSec
         ? cases
-        : [[targets[i], targets[i] + shot.offsetHeight - vh]],
+        : [
+            [
+              targets[i],
+              targets[i] + Math.round(shot.getBoundingClientRect().height) - vh,
+            ],
+          ],
     );
     reelEnd = rests.at(-1)[1];
     maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -1098,7 +1145,7 @@ export function mountShowreel(root, DATA, TREE) {
       const x = caseAt(y);
       drawFlip(rm ? Math.round(x) : x);
       caseBodies.forEach((body, i) => {
-        body.scrollTop = Math.max(0, y - cases[i][0]);
+        body.scrollTop = Math.max(0, y - cases[i][0]) / scale;
       });
     }
 
