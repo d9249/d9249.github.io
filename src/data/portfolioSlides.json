@@ -29,20 +29,20 @@
     {
       "index": 3,
       "src": "/portfolio/slides/2026-12/slide-003.jpeg",
-      "title": "제품 × 기술 ① AI - LLM · VLM, Agent, 검색, Document AI · Vision, 모델 학습",
-      "alt": "포트폴리오 3장: 제품 × 기술 ① AI - LLM · VLM, Agent, 검색, Document AI · Vision, 모델 학습",
+      "title": "제품 × 기술 ① AI - LLM · VLM, 추론 엔진, Agent, 검색, Document AI · Vision",
+      "alt": "포트폴리오 3장: 제품 × 기술 ① AI - LLM · VLM, 추론 엔진, Agent, 검색, Document AI · Vision",
       "width": 1920,
       "height": 1080,
-      "text": "제품 × 기술\n① AI - LLM · VLM, Agent, 검색, Document AI · Vision, 모델 학습\n시작 3\nLLM · VLM\n모델 라우터 A-VLAN\nVLM · 소형 LLM ONDOKS\nLLM (A-VLAN)\nOpenAI API\nHarmony, AIO, Plan2Do (booxTory)\n회의 받아쓰기 · 사진 분석\nAmazon Bedrock\nHarmony, Jeani\n채팅 · RFP 분석\nGoogle GenAI\nPlan2Do, booxTory\n사진 분류 · 효과음 고르기\nLiteLLM\nAIO\n여러 회사 모델 연결\nllama.cpp\nONDOKS\nVLM · LLM 서빙\nOllama\nBEV\n기종 식별\nAmazon Polly\nHarmony\n답변을 음성으로\nAgent\n목표 루프 A-VLAN\nYAML 스킬 A-VLAN\n사용자 스킬 A-VLAN\nOrchestrator Jeani\nLangGraph\nAIO, Plan2Do (booxTory)\nJSON 흐름 · 위험 분석 단계\nBedrock 도구 호출\nHarmony\n배포판 에이전트\nLambda 에이전트\nJeani\n분석 · 수정 · 조사\nSelf-Improving Agent\nA-VLAN, Harmony\n스킬 축적 · 재사용\nMCP\nHarmony\n외부 도구 연결\n검색\n권한 필터 · 웹 검색 Harmony\nRRF AIO\nPageIndex Harmony\nBM25 booxTory\nQdrant\nPlan2Do, booxTory\n법령 · 책 내용 검색\nMilvus\nAIO\n네 필드 벡터 검색\nNeo4j\nAIO\n개체 관계 그래프\nBedrock KB\nJeani\n사내 자료 검색\nBrave Search\nJeani\n시장 · 경쟁사 조사\nOpenAI 임베딩\nPlan2Do\n법령 벡터 만들기\nLangChain\nbooxTory\n챗봇 검색기 결합\nChroma\n(A-VLAN)\n작업 매뉴얼 검색\nDocument AI · Vision\n접현 판정 규칙 A-VLAN\n호모그래피 BEV\nXML 파싱 Plan2Do\n객체 추적 A-VLAN\n객체 탐지 booxTory\nPaddleOCR\nONDOKS\n글자 · 영역 · 표 인식\nUltralytics\nA-VLAN, BEV\n작업자 · 장비 탐지와 추적\nOpenVINO\nONDOKS\nGPU 없는 서버의 OCR\nONNX Runtime\nONDOKS\nGPU 서버의 추론\nOpenCV\nBEV, booxTory\n조감도 · 글자 영역\nSciPy\nBEV\n3D 상자 맞추기\nPyMuPDF\nPlan2Do\nPDF 글 추출\nGoogle Vision\nbooxTory\n책 글자 인식\n모델 학습\nClearML\n사내 학습 기록 · 평가 자동화\nUltralytics\n지상조업 객체 14종 탐지 학습\nPyTorch\n비전 언어 모델 · 추천 모델 학습\nSELFRec\n석사 논문 실험\nRecBole-GNN\nWF-GCN 실험\nMLJAR AutoML\nHD현대 대회 예선\n로고 아래는 쓴 제품과 한 일이고 괄호 안은 팀과 함께 만든 것이다. 왼쪽 굵은 글자는 직접 만든 것, 보통 글자는 로고가 없는 기술이다."
+      "text": "제품 × 기술\n① AI - LLM · VLM, 추론 엔진, Agent, 검색, Document AI · Vision\n시작 3\nLLM · VLM\n모델 라우터 A-VLAN\nVLM · 소형 LLM ONDOKS\nOpenAI API\nHarmony 외 2\n받아쓰기 · 임베딩\nAmazon Bedrock\nHarmony, Jeani\n도구 호출 · 검색\nGoogle GenAI\nPlan2Do, booxTory\n사진 분류\nLiteLLM\nAIO\n여러 회사 모델 연결\nAmazon Polly\nHarmony\n답변을 음성으로\n추론 엔진\nllama.cpp 서빙 ONDOKS\nOpenVINO\nONDOKS\nCPU에서 INT8 OCR\nONNX Runtime\nONDOKS\nGPU 서버의 OCR\nOllama\nBEV\n기종 식별 VLM 실행\nAgent\n목표 루프 A-VLAN\nOrchestrator Jeani\nSelf-Improving Agent\nA-VLAN, Harmony\nLangGraph\nAIO, Plan2Do\n위험 분석 단계\nLambda 에이전트\nJeani\n분석 · 수정 · 조사\nMCP\nHarmony\n외부 도구 연결\n검색\n권한 필터 Harmony\nRRF AIO\nPageIndex Harmony\nQdrant\nPlan2Do, booxTory\n법령 · 책 검색\nMilvus\nAIO\n벡터 검색\nNeo4j\nAIO\n관계 그래프\nBrave Search\nJeani\n경쟁사 조사\nLangChain\nbooxTory\n챗봇 검색\nChroma\n(A-VLAN)\n매뉴얼 검색\nDocument AI · Vision\nOCR 모델 튜닝 ONDOKS\n접현 판정 규칙 A-VLAN\n호모그래피 BEV\nXML 파싱 Plan2Do\nUltralytics\nA-VLAN, BEV\n탐지 학습 · 추적\nOpenCV\nBEV, booxTory\n조감도 · 글자 영역\nGoogle Vision\nbooxTory\n책 글자 인식\n로고 아래는 쓴 제품과 한 일이다. 괄호와 흐린 글자는 팀과 함께, 왼쪽 굵은 글자는 직접 만든 것이다."
     },
     {
       "index": 4,
       "src": "/portfolio/slides/2026-12/slide-004.jpeg",
-      "title": "제품 × 기술 ② 서비스 - Backend, 데이터, 화면, 배포 · 운영",
-      "alt": "포트폴리오 4장: 제품 × 기술 ② 서비스 - Backend, 데이터, 화면, 배포 · 운영",
+      "title": "제품 × 기술 ② 학습과 서비스 - 모델 학습, Backend, 데이터, 화면, 배포 · 운영",
+      "alt": "포트폴리오 4장: 제품 × 기술 ② 학습과 서비스 - 모델 학습, Backend, 데이터, 화면, 배포 · 운영",
       "width": 1920,
       "height": 1080,
-      "text": "제품 × 기술\n② 서비스 - Backend, 데이터, 화면, 배포 · 운영\n시작 4\nBackend\nDB 작업 큐 ONDOKS\nMCP 서버 ONDOKS\nFastAPI\nONDOKS, Harmony, AIO, Plan2Do, booxTory (A-VLAN)\nAWS Lambda\nHarmony, Jeani\nStep Functions\nHarmony\nCelery\nAIO\nAPI Gateway\nJeani\nKafka\nbooxTory\nSSE Harmony, AIO, Plan2Do\nasyncio Plan2Do, booxTory\nBackgroundTasks A-VLAN\nThreadPoolExecutor A-VLAN\nRoute Handlers Jeani\n데이터\nJSONL 실행 기록 A-VLAN\nS3 호환 저장소 (booxTory)\nPostgreSQL\nONDOKS, AIO, Plan2Do\nRedis\nONDOKS, AIO\nS3\nHarmony, Jeani\nSeaweedFS(S3)\nONDOKS\nSQLite\nA-VLAN\nAurora PostgreSQL\nHarmony\nEFS\nHarmony\nDynamoDB\nJeani\n화면\nNext.js\nONDOKS, Harmony, Jeani\nReact\nONDOKS, A-VLAN, Harmony\nonnxruntime-web\nONDOKS\nWebRTC\nHarmony\nZustand\nHarmony\ndocx\nJeani\nPptxGenJS\nJeani\nTypeScript\n(A-VLAN)\n배포 · 운영\nFlower AIO\nGitHub Actions\nHarmony, Jeani, booxTory\nDocker Compose\nAIO, Plan2Do (A-VLAN)\nDocker\nONDOKS, booxTory\nTerraform\nHarmony, Jeani\nKubernetes\nONDOKS\nArgo CD\nONDOKS\nPrometheus\nONDOKS\nGrafana\nONDOKS\nECS Fargate\nHarmony\nNginx\nAIO\nEventBridge\nJeani\nK3s\nbooxTory\nAIO와 booxTory의 화면은 팀이 맡았다. BEV는 영상 분석 도구라 서버와 화면이 없다.\n로고 아래는 쓴 제품이고 괄호 안은 팀과 함께 만든 것이다. 왼쪽 굵은 글자는 직접 만든 것, 보통 글자는 로고가 없는 기술이다."
+      "text": "제품 × 기술\n② 학습과 서비스 - 모델 학습, Backend, 데이터, 화면, 배포 · 운영\n시작 4\n모델 학습\nSELFRec 석사 논문\nClearML\n비전 언어 모델 연구\n학습 서버 구축\nPyTorch\nVLM · 추천 모델\nRecBole-GNN\nWF-GCN 실험\nMLJAR AutoML\nHD현대 대회 예선\nBackend\nDB 작업 큐 ONDOKS\nMCP 서버 ONDOKS\nFastAPI\nONDOKS 외 4\nAWS Lambda\nHarmony, Jeani\nStep Functions\nHarmony\nCelery\nAIO\nAPI Gateway\nJeani\nKafka\nbooxTory\n데이터\nJSONL 실행 기록 A-VLAN\nPostgreSQL\nONDOKS 외 3\nRedis\nONDOKS, AIO\nS3\nHarmony, Jeani\nSeaweedFS(S3)\nONDOKS\nSQLite\nA-VLAN\nEFS\nHarmony\nDynamoDB\nJeani\n화면\nNext.js\nONDOKS 외 2\nReact\nONDOKS 외 2\nWebRTC\nHarmony\nTypeScript\n(A-VLAN)\n배포 · 운영\nGitHub Actions\nHarmony 외 2\nDocker\nONDOKS 외 3\nKubernetes\nONDOKS 외 1\nArgo CD\nONDOKS\nTerraform\nHarmony, Jeani\nECS Fargate\nHarmony\nPrometheus\nONDOKS\nGrafana\nONDOKS\n로고 아래는 쓴 제품과 한 일이다. 괄호와 흐린 글자는 팀과 함께, 왼쪽 굵은 글자는 직접 만든 것이다."
     },
     {
       "index": 5,
@@ -78,7 +78,7 @@
       "alt": "포트폴리오 8장: ONDOKS · Deep Dive ② 서식 인식 - 스캔마다 밀리는 필드 자리 맞추기",
       "width": 1920,
       "height": 1080,
-      "text": "ONDOKS\nDeep Dive ② 서식 인식 - 스캔마다 밀리는 필드 자리 맞추기\n아시아나IDT 8\n한 장의 전표에 인쇄, 손글씨, 선택 표시가 섞여 있다. 잘 읽는 것보다 어디를 읽을지 맞추는 일이 먼저였다.\n같은 서식인데 옆 필드의 값을 읽었다\n처음 수량 대신 작업일을 읽음 예시\n작업일 12.03 완료일 12.05\n수량 단위 EA\n구분 신규 확인\n비고\n바꾼 뒤 수량을 읽음\n작업일 12.03 완료일 12.05\n수량 단위 EA\n구분 신규 확인\n비고\n문제 스캔할 때마다 종이가 밀리고 기울어 등록해 둔 자리를 읽으면 옆 필드가 잡혔다. 라벨 옆의 값을 고르게 해도 비슷한 옆 값을 골랐다.\n원인 글자를 기준으로 맞췄다. 손글씨나 도장이 더 있으면 글자가 놓인 범위가 달라져 기준이 흔들렸다.\n조치 라벨이 없는 서식은 글자보다 먼저 어느 장에나 똑같이 찍히는 인쇄 자국으로 맞춘다.\n필드마다 둘레의 인쇄 자국 12개 가운데 3개도 찾지 못하면 맞춤을 버린다.\n서식이 아예 다르면 채우지 않고 멈춘다. 틀린 값보다 빈칸이 낫다.\n결과 업무 서식 26장에서 맞은 필드가 1,247개 가운데 1,085개에서 1,142개로 늘었다. 위치 보정과 인식 개선을 함께 넣은 결과다.\n다른 문서 250장에 884번 대 봐서 잘못 맞춘 것은 0번\n손글씨의 첫 글자가 잘렸다\n처음 바꾼 뒤\n원인 글자 상자가 손글씨를 다 감싸지 못했다.\n조치 상자와 필드 전체를 모두 읽고 날짜와 자릿수 규칙에 맞는 쪽을 쓴다.\n다음 작업 AI Hub의 한글 손글씨 데이터로 PaddleOCR 인식 모델을 파인튜닝할 예정이다\n빈칸인데 값이 채워졌다\n처음 예시 12.03\n바꾼 뒤\n원인 빈칸을 AI에 보내면 요청에 적어 둔 예시 값을 그대로 적어 냈다.\n조치 잉크를 먼저 재고 빈칸이면 보내지 않는다."
+      "text": "ONDOKS\nDeep Dive ② 서식 인식 - 스캔마다 밀리는 필드 자리 맞추기\n아시아나IDT 8\n한 장의 전표에 인쇄, 손글씨, 선택 표시가 섞여 있다. 잘 읽는 것보다 어디를 읽을지 맞추는 일이 먼저였다.\n같은 서식인데 옆 필드의 값을 읽었다\n처음 수량 대신 작업일을 읽음 예시\n작업일 12.03 완료일 12.05\n수량 단위 EA\n구분 신규 확인\n비고\n바꾼 뒤 수량을 읽음\n작업일 12.03 완료일 12.05\n수량 단위 EA\n구분 신규 확인\n비고\n문제 스캔할 때마다 종이가 밀리고 기울어 등록해 둔 자리를 읽으면 옆 필드가 잡혔다. 라벨 옆의 값을 고르게 해도 비슷한 옆 값을 골랐다.\n원인 글자를 기준으로 맞췄다. 손글씨나 도장이 더 있으면 글자가 놓인 범위가 달라져 기준이 흔들렸다.\n조치 라벨이 없는 서식은 글자보다 먼저 어느 장에나 똑같이 찍히는 인쇄 자국으로 맞춘다.\n필드마다 둘레의 인쇄 자국 12개 가운데 3개도 찾지 못하면 맞춤을 버린다.\n서식이 아예 다르면 채우지 않고 멈춘다. 틀린 값보다 빈칸이 낫다.\n결과 업무 서식 26장에서 맞은 필드가 1,247개 가운데 1,085개에서 1,142개로 늘었다. 위치 보정과 인식 개선을 함께 넣은 결과다.\n다른 문서 250장에 884번 대 봐서 잘못 맞춘 것은 0번\n손글씨의 첫 글자가 잘렸다\n처음 바꾼 뒤\n원인 글자 상자가 손글씨를 다 감싸지 못했다.\n조치 상자와 필드 전체를 모두 읽고 날짜와 자릿수 규칙에 맞는 쪽을 쓴다.\n다음 작업 AI Hub의 한글 손글씨 데이터로 글자 인식 모델을 파인튜닝할 예정이다\n빈칸인데 값이 채워졌다\n처음 예시 12.03\n바꾼 뒤\n원인 빈칸을 AI에 보내면 요청에 적어 둔 예시 값을 그대로 적어 냈다.\n조치 잉크를 먼저 재고 빈칸이면 보내지 않는다."
     },
     {
       "index": 9,
@@ -200,11 +200,11 @@
     {
       "index": 22,
       "src": "/portfolio/slides/2026-12/slide-022.jpeg",
-      "title": "ClearML - 사내 GPU에서 모델을 학습하고 평가와 결과 게시를 자동화했다",
-      "alt": "포트폴리오 22장: ClearML - 사내 GPU에서 모델을 학습하고 평가와 결과 게시를 자동화했다",
+      "title": "ClearML - ClearML 서버와 GPU 실행기를 구축해 비전 언어 모델 연구의 학습과 평가를 자동화했다",
+      "alt": "포트폴리오 22장: ClearML - ClearML 서버와 GPU 실행기를 구축해 비전 언어 모델 연구의 학습과 평가를 자동화했다",
       "width": 1920,
       "height": 1080,
-      "text": "ClearML\n사내 GPU에서 모델을 학습하고 평가와 결과 게시를 자동화했다\n아시아나IDT 22\n사내 비전 언어 모델 학습\n데이터 학습 작업 큐 사내 GPU 평가 결과 게시\n지상조업 객체 탐지 · A-VLAN에 넣은 모델\n모델 평가 기준 확인 통과 모델 등록\n설정 파일을 바꿨는데 이전 데이터로 학습했다\n문제 학습 60건의 기록을 설정 파일과 대조하니 7건에서 데이터 설정이 달랐다.\n원인 복제한 작업에 남아 있던 설정이 기록을 시작할 때 새 설정을 덮어썼다.\n조치 ClearML에는 설정 사본만 넘겨 이전 값이 학습 설정을 덮지 못하게 한다.\n기록 시작 전후로 설정이 달라지면 학습을 중단한다.\n결과 다시 돌린 작업의 시작 로그에서 지정한 데이터를 읽은 것을 확인했다.\n결과 파일이 없어도 게시 작업이 시작될 수 있었다\n문제 학습 결과를 한 파일로 묶었지만 파일 서버에 올라가지 않았다.\n원인 업로드 요청이 웹 서버로 잘못 갔다. ClearML은 실패를 로그에만 남겼다.\n조치 파일 서버로 바로 보내도록 고쳤다.\n전송 전후의 파일 크기를 대조해 파일이 없거나 크기가 다르면 게시 작업을 시작하지 않는다.\n결과 시험 실행으로 학습, 평가, 결과 게시까지 이어지는 것을 확인했다.\n학습 중 가장 좋은 모델도 운영 기준을 못 넘을 수 있다\n문제 학습 코드가 모델을 저장하는 시점은 별도 시험을 거치기 전이다.\n조치 작업자, 안전콘, 급유차 등 14종을 찾는 모델을 학습했다.\n학습한 모델을 시험 데이터로 평가해 운영용 등록 여부를 정한다.\n평가값이 기준에 못 미치면 운영용 모델 등록을 건너뛴다.\n결과 학습한 모델이 A-VLAN의 탐지에 들어갔다."
+      "text": "ClearML\nClearML 서버와 GPU 실행기를 구축해 비전 언어 모델 연구의 학습과 평가를 자동화했다\n아시아나IDT 22\n비전 언어 모델 연구의 학습 파이프라인\n사내 Kubernetes에 Argo CD로 배포\nGitLab 학습 실행\nClearML 서버 작업 큐\nGPU 실행기 학습 · 평가 · 보고\nGitLab 결과 게시\nGoogle Chat 알림\n지상조업 객체 탐지 · A-VLAN에 넣은 모델\n모델 평가 기준 확인 통과 모델 등록\n설정 파일을 바꿨는데 이전 데이터로 학습했다\n문제 학습 60건의 기록을 설정 파일과 대조하니 7건에서 데이터 설정이 달랐다.\n원인 복제한 작업에 남아 있던 설정이 기록을 시작할 때 새 설정을 덮어썼다.\n조치 ClearML에는 설정 사본만 넘겨 이전 값이 학습 설정을 덮지 못하게 한다.\n기록 시작 전후로 설정이 달라지면 학습을 중단한다.\n결과 다시 돌린 작업의 시작 로그에서 지정한 데이터를 읽은 것을 확인했다.\n결과 파일이 없어도 게시 작업이 시작될 수 있었다\n문제 학습 결과를 한 파일로 묶었지만 파일 서버에 올라가지 않았다.\n원인 업로드 요청이 웹 서버로 잘못 갔다. ClearML은 실패를 로그에만 남겼다.\n조치 파일 서버로 바로 보내도록 고쳤다.\n전송 전후의 파일 크기를 대조해 파일이 없거나 크기가 다르면 게시 작업을 시작하지 않는다.\n결과 시험 실행으로 학습, 평가, 결과 게시까지 이어지는 것을 확인했다.\n학습 중 가장 좋은 모델도 운영 기준을 못 넘을 수 있다\n문제 학습 코드가 모델을 저장하는 시점은 별도 시험을 거치기 전이다.\n조치 작업자, 안전콘, 급유차 등 14종을 찾는 모델을 학습했다.\n학습한 모델을 시험 데이터로 평가해 운영용 등록 여부를 정한다.\n평가값이 기준에 못 미치면 운영용 모델 등록을 건너뛴다.\n결과 학습한 모델이 A-VLAN의 탐지에 들어갔다."
     },
     {
       "index": 23,
