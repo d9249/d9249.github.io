@@ -33,6 +33,7 @@ test("the large-screen masthead stays aligned across pages", () =>
           home ??= bar;
           assert.deepEqual(bar, home, path);
           assert.ok(Math.abs(bar.height - (44 * scale + 1)) < 1);
+          assert.ok(Math.abs(bar.left + bar.right - width) < 1);
           assert.ok(bar.oneRow && bar.fits);
         }
       }

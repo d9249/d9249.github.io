@@ -146,6 +146,11 @@ textarea:focus-visible,
 }
 
 @media (width > 1440px) and (height > 900px) {
+  /* Center on the same axis whether the page needs a scrollbar or not. */
+  .masthead {
+    width: 100vw;
+  }
+
   /* Keep 1440 layout pixels even in portrait. tan(atan2()) gives a unitless
      ratio in browsers without CSS length division. */
   @supports (zoom: tan(atan2(1px, 1px))) {
