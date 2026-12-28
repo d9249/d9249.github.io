@@ -404,7 +404,7 @@ h3 {
 
 .project-detail-sidebar {
   position: sticky;
-  top: 92px;
+  top: calc(92px + var(--mast-extra));
   display: grid;
   gap: 16px;
   grid-template-columns: minmax(0, 1fr);
@@ -1762,7 +1762,7 @@ html[data-theme="dark"] .blog-markdown-body .blog-readable-dark-frame {
 
 .aside {
   position: sticky;
-  top: 92px;
+  top: calc(92px + var(--mast-extra));
   align-self: start;
   display: grid;
   gap: 14px;
