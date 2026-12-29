@@ -60,7 +60,7 @@ export const timelineItems = [
     bullets: [
       "석사 논문: 추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법.",
       "석사 GPA 4.25/4.5, 학부 GPA 3.62/4.5, ABEEK 공학인증.",
-      "APIC-IST 2022 Best Paper Award를 수상했습니다.",
+      "APIC-IST 2022 우수 논문으로 선정되었습니다.",
     ],
   },
 ];

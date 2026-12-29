@@ -6,6 +6,7 @@ const career = require("../data/career.json");
 const {
   toPaperItems,
   toAwardItems,
+  isSelection,
   toDaconItems,
   countTopPercent,
   daconPeriod,
@@ -276,5 +277,23 @@ test("the 2021 KIIT award is not called a best paper", () => {
       /KIIT[^<"·]{0,12}Best Paper|KIIT 2021 · BEST|KIIT 최우수/i,
       file,
     );
+  }
+});
+
+test("the APIC-IST 2022 paper is a selection, not an award", () => {
+  assert.deepEqual(
+    career.awards.filter(isSelection).map(({ id }) => id),
+    ["apicist-2022"],
+  );
+  for (const file of [
+    "components/showreel/markup.js",
+    "components/AwardSheet.js",
+    "data/career.json",
+    "data/portfolioSlides.json",
+    "data/profile.js",
+    "data/showreel.json",
+    "pages/awards.js",
+  ]) {
+    assert.doesNotMatch(read(file), /Best Paper|최우수/i, file);
   }
 });
