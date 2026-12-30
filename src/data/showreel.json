@@ -28,7 +28,7 @@
       "n": 2,
       "years": "2022–2023",
       "line": "딥러닝 모델 앙상블 · Xception 분류",
-      "out": "SCIE 1 · Best Paper",
+      "out": "SCIE 1 · 우수 논문 선정",
       "href": "/research/"
     },
     {
@@ -188,7 +188,7 @@
       "title": "Deep Learning Model Ensemble for Degenerative Arthritis",
       "venue": "SCIE Q2 · CMC 75(1)",
       "year": "2023",
-      "note": "Acc 77.05% · F1 0.78 · 같은 주제로 APIC-IST 2022 Best Paper(Xception 분류)",
+      "note": "Acc 77.05% · F1 0.78 · 같은 주제로 APIC-IST 2022 우수 논문 선정(Xception 분류)",
       "href": "https://doi.org/10.32604/cmc.2023.035245",
       "color": "#A3473F"
     },

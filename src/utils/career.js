@@ -60,6 +60,9 @@ const toAwardItems = (awards) =>
     links: award.links,
   }));
 
+// a paper picked by the conference, listed with the awards but not counted as one
+const isSelection = ({ result }) => result.endsWith("선정");
+
 const isDaconContest = ({ id }) =>
   id.startsWith("dacon-") || id === "sign-language";
 
@@ -95,6 +98,7 @@ const daconPeriod = (contests) => {
 module.exports = {
   toPaperItems,
   toAwardItems,
+  isSelection,
   toDaconItems,
   countTopPercent,
   daconPeriod,

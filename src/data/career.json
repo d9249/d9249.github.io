@@ -260,11 +260,11 @@
    "grade": "국제학회",
    "first_author": 1,
    "authors": "Sangmin Lee, Namgi Kim",
-   "about": "Xception 기반 방사선 이미지 퇴행성 관절염 분류 연구로 APIC-IST Best Paper에 선정되었습니다.",
-   "award": "Best Paper",
+   "about": "Xception 기반 방사선 이미지 퇴행성 관절염 분류 연구로 APIC-IST 2022 우수 논문에 선정되었습니다.",
+   "award": "우수 논문 선정",
    "url": null,
    "pdf": "/evidence/papers/xception-degenerative-arthritis-apicist-2022.pdf",
-   "tags": "APIC-IST, Best Paper"
+   "tags": "APIC-IST, 우수 논문 선정"
   },
   {
    "id": "overlapped-character-cnn-kiit-2021",
@@ -397,10 +397,10 @@
   {
    "id": "apicist-2022",
    "title": "APIC-IST 2022",
-   "result": "Best Paper",
+   "result": "우수 논문 선정",
    "dated": "2022",
    "given_to": "본인",
-   "about": "Xception 기반 퇴행성 관절염 분류 연구가 APIC-IST Best Paper에 선정되었습니다.",
+   "about": "Xception 기반 퇴행성 관절염 분류 연구가 APIC-IST 2022 우수 논문으로 선정되었습니다.",
    "tags": "Medical Imaging, Xception, 1st author",
    "links": []
   },
