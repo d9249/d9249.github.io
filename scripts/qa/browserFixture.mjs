@@ -15,6 +15,8 @@ export function browserFixture() {
       reducedMotion: "reduce",
       ...options,
     });
+    // a test visit is not a reader: keep it out of the view counter
+    await context.route("https://bsz.saop.cc/**", (route) => route.abort());
     const page = await context.newPage();
     try {
       await run(page, context);

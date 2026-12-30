@@ -603,6 +603,7 @@ html[data-theme="dark"] .reel {
   border-radius: 3px;
   background: var(--mandarin);
   color: #16171b;
+  text-align: center;
 }
 .reel .rp-detail .d-link {
   font: 500 12px/1 var(--f-mono);
@@ -2227,6 +2228,7 @@ html[data-theme="dark"] .reel .stamp {
   border-radius: 4px;
   background: var(--mandarin);
   color: #16171b;
+  text-align: center;
 }
 .reel .case-vis {
   position: relative;

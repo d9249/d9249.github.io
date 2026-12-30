@@ -88,6 +88,48 @@ test("site search exposes more than its first result batch", () =>
     assert.equal(await dialog.locator(".search-result").count(), 24);
   }));
 
+test("the search index is fetched when search opens, and can be retried", () =>
+  withPage(async (page) => {
+    const requests = [];
+    let release;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/search-index.json", async (route) => {
+      requests.push(route.request().url());
+      if (requests.length === 1) return route.abort();
+      await gate;
+      return route.continue();
+    });
+    await go(page, "/projects/");
+    await page.waitForLoadState("networkidle");
+    assert.equal(requests.length, 0);
+    await page.getByRole("button", { name: "검색 열기", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("searchbox").fill("A-VLAN");
+    await dialog.getByRole("button", { name: "다시 시도" }).click();
+    await dialog.getByText("글 목록을 불러오는 중").waitFor();
+    assert.equal(await dialog.getByText("검색 결과가 없습니다").count(), 0);
+    release();
+    await dialog.locator(".search-result").first().waitFor();
+    assert.equal(requests.length, 2);
+  }));
+
+test("the owner's name in Korean finds the owner's pages first", () =>
+  withPage(async (page) => {
+    await go(page, "/blog/");
+    await page.getByRole("button", { name: "검색 열기", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByText("최근 글과 팁").waitFor();
+    await dialog.getByRole("searchbox").fill("이상민");
+    const links = await dialog
+      .locator(".search-result")
+      .evaluateAll((items) =>
+        items.slice(0, 3).map((item) => item.getAttribute("href")),
+      );
+    assert.deepEqual(links, ["/#career", "/portfolio/", "/contact/"]);
+  }));
+
 test("a mobile evidence dialog keeps reverse tab focus inside", () =>
   withPage(async (page) => {
     await go(page, "/competitions/");

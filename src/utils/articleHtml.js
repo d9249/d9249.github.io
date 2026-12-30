@@ -319,8 +319,18 @@ const wrapFigureMedia = (html) =>
     return `<figure${attributes}><div class="blog-figure-media">${mediaHtml}</div>${captionHtml}</figure>`;
   });
 
+// Wide tables scroll inside their own box. The blog template and some project posts already bring
+// the box, so a table that has one is left alone.
+const TABLE_PATTERN =
+  /(<div class="article-table-wrap"[^>]*>\s*)?(<table(?:\s[^>]*)?>[\s\S]*?<\/table>)/g;
+
+const wrapTables = (html) =>
+  html.replace(TABLE_PATTERN, (match, wrapper, table) =>
+    wrapper ? match : `<div class="article-table-wrap">${table}</div>`,
+  );
+
 const formatReadableArticleHtml = (html = "") =>
-  wrapFigureMedia(String(html)).replace(
+  wrapTables(wrapFigureMedia(String(html))).replace(
     PARAGRAPH_PATTERN,
     (match, attributes = "", innerHtml) => {
       if (shouldSkipParagraph(innerHtml)) {

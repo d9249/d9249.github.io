@@ -237,6 +237,7 @@ select {
   white-space: nowrap;
 }
 .project-stack span {
+  text-align: center;
   white-space: normal;
 }
 
