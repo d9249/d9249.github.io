@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
   <title id="title">ArtygenSpace booxTory and arti project map</title>
-  <desc id="desc">Product map showing two ArtygenSpace projects: booxTory and arti. arti includes CATS, MERGE, CLEAR, and NEXIS.</desc>
+  <desc id="desc">ArtygenSpace 프로젝트 두 가지: 독서 AI 제품 booxTory와 그 AI 엔진 arti. arti 아래에는 AI바우처에 제안한 문서 인식, 이미지 탐지, 다국어 음성, 문서 검색 구성이 있습니다.</desc>
   <defs>
     <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
       <path d="M2 2 L10 6 L2 10 Z" fill="#334155"/>
@@ -45,7 +45,7 @@
     </text>
     <text class="sub" x="160" y="94" text-anchor="middle">
       <tspan x="160" dy="0">책 페이지 이해</tspan>
-      <tspan x="160" dy="21">개인화 RAG / TTS / Quiz</tspan>
+      <tspan x="160" dy="21">소리 · 퀴즈 · 독서 챗봇</tspan>
     </text>
   </g>
 
@@ -53,11 +53,11 @@
     <rect width="320" height="124"/>
     <text class="label" x="160" y="38" text-anchor="middle">
       <tspan x="160" dy="0">arti</tspan>
-      <tspan x="160" dy="28">핵심 AI 솔루션</tspan>
+      <tspan x="160" dy="28">booxTory의 AI 엔진</tspan>
     </text>
     <text class="sub" x="160" y="94" text-anchor="middle">
-      <tspan x="160" dy="0">CATS / MERGE</tspan>
-      <tspan x="160" dy="21">CLEAR / NEXIS</tspan>
+      <tspan x="160" dy="0">AI바우처에 제안한</tspan>
+      <tspan x="160" dy="21">네 가지 구성</tspan>
     </text>
   </g>
 
@@ -69,34 +69,34 @@
 
   <g class="node solution" transform="translate(480 520)">
     <rect width="150" height="94"/>
-    <text class="label" x="75" y="34" text-anchor="middle">CATS</text>
+    <text class="label" x="75" y="34" text-anchor="middle">문서 인식</text>
     <text class="sub" x="75" y="62" text-anchor="middle">
-      <tspan x="75" dy="0">다중 에이전트</tspan>
-      <tspan x="75" dy="19">콘텐츠 생성</tspan>
+      <tspan x="75" dy="0">다국어 문서</tspan>
+      <tspan x="75" dy="19">인식과 교정</tspan>
     </text>
   </g>
   <g class="node solution" transform="translate(660 520)">
     <rect width="150" height="94"/>
-    <text class="label" x="75" y="34" text-anchor="middle">MERGE</text>
+    <text class="label" x="75" y="34" text-anchor="middle">이미지 탐지</text>
     <text class="sub" x="75" y="62" text-anchor="middle">
-      <tspan x="75" dy="0">프롬프트 기반</tspan>
-      <tspan x="75" dy="19">객체 탐지</tspan>
+      <tspan x="75" dy="0">말로 지정한</tspan>
+      <tspan x="75" dy="19">객체 찾기</tspan>
     </text>
   </g>
   <g class="node solution" transform="translate(840 520)">
     <rect width="150" height="94"/>
-    <text class="label" x="75" y="34" text-anchor="middle">CLEAR</text>
+    <text class="label" x="75" y="34" text-anchor="middle">다국어 음성</text>
     <text class="sub" x="75" y="62" text-anchor="middle">
-      <tspan x="75" dy="0">다국어 문서</tspan>
-      <tspan x="75" dy="19">인식 및 교정</tspan>
+      <tspan x="75" dy="0">여러 언어로</tspan>
+      <tspan x="75" dy="19">읽어 주기</tspan>
     </text>
   </g>
   <g class="node solution" transform="translate(1020 520)">
     <rect width="150" height="94"/>
-    <text class="label" x="75" y="34" text-anchor="middle">NEXIS</text>
+    <text class="label" x="75" y="34" text-anchor="middle">문서 검색</text>
     <text class="sub" x="75" y="62" text-anchor="middle">
-      <tspan x="75" dy="0">문서 대화</tspan>
-      <tspan x="75" dy="19">및 매칭</tspan>
+      <tspan x="75" dy="0">문서에서 찾아</tspan>
+      <tspan x="75" dy="19">답하기</tspan>
     </text>
   </g>
 </svg>

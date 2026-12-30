@@ -7,7 +7,7 @@ periodOrder: 20230100
 description: "CMC 2023 논문 「Deep Learning Model Ensemble for the Accuracy of Classification Degenerative Arthritis」를 바탕으로, 무릎 X-ray 영상의 Kellgren–Lawrence grade 분류에서 여러 CNN·Transformer 계열 모델을 비교하고 class별 specialist ensemble로 성능을 개선한 프로젝트입니다."
 metrics:
   - "SCIE(Q2) · CMC 1저자"
-  - "Accuracy 77.05% / F1 0.78"
+  - "Accuracy 77.05% / F1 0.78 (논문 표 4 보고값)"
   - "KneeXray 5-class · 8,260장"
 stack:
   - "Medical Image Classification"
@@ -19,7 +19,7 @@ stack:
 details:
   - "인접 grade 차이가 작고 class 불균형이 심한 KneeXray 8,260장 K-L grade 0~4 5-class 분류를, 전체 accuracy만으로는 유용성을 설명하기 어려운 문제로 정의했습니다."
   - "VGG·DenseNet·ResNet·EfficientNet·MobileNet·Xception·ViT 계열을 동일 조건에서 비교해 grade별 강점 모델을 식별 → 단일 모델의 한계를 데이터로 드러냈습니다."
-  - "grade마다 가장 강한 모델을 결합하는 class별 specialist ensemble을 구성 → accuracy 77.05%·F1 0.78로 단일 모델을 넘어서고 SCIE(Q2·CMC) 1저자 논문으로 게재했습니다."
+  - "grade마다 가장 강한 모델을 결합하는 class별 specialist ensemble을 구성 → accuracy 77.05%·F1 0.78(논문 표 4 보고값)로 비교한 앙상블보다 높았고, SCIE(Q2·CMC) 1저자 논문으로 게재했습니다."
 order: 69
 draft: false
 ---
@@ -56,7 +56,7 @@ draft: false
 3. 각 class에서 가장 높은 정확도를 보인 모델을 선택합니다.
 4. 선택된 모델들을 average ensemble, weighted ensemble, specialist ensemble 방식으로 결합해 성능을 비교합니다.
 
-핵심은 모든 grade를 하나의 모델이 균일하게 잘 맞히리라고 가정하지 않았다는 점입니다. 논문은 class별 confusion matrix와 validation accuracy를 확인해, 각 grade에서 가장 강한 모델을 따로 찾았습니다.
+핵심은 모든 grade를 하나의 모델이 균일하게 잘 맞히리라고 가정하지 않았다는 점입니다. 논문은 class별 confusion matrix와 validation accuracy를 확인해, 각 grade에서 가장 강한 모델을 따로 찾았습니다. 아래 표는 등급별 정답 수를 비교합니다.
 
 | Class | 선택된 specialist model | Correct / Support | Class accuracy |
 | --- | --- | ---: | ---: |
@@ -76,7 +76,7 @@ Weighted ensemble은 모델별 가중치를 다르게 주어 더 강한 모델�
 
 ## 실험 결과
 
-최종적으로 proposed specialist ensemble은 accuracy 0.7705, precision 0.79, recall 0.77, F1 score 0.78을 기록했습니다. 논문은 기존 연구 및 weighted ensemble과의 비교를 통해, class별 전문 모델 조합이 단순 가중 평균보다 더 큰 개선을 만들 수 있음을 보였습니다.
+최종적으로 proposed specialist ensemble은 accuracy 0.7705, precision 0.79, recall 0.77, F1 score 0.78을 기록했습니다(논문 표 4 보고값). 논문은 기존 연구 및 weighted ensemble과의 비교를 통해, class별 전문 모델 조합이 단순 가중 평균보다 더 큰 개선을 만들 수 있음을 보였습니다.
 
 | Model | Accuracy | Precision | Recall | F1 score | Support |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ Weighted ensemble은 모델별 가중치를 다르게 주어 더 강한 모델�
 | Proposed weighted ensemble | 0.7276 | 0.73 | 0.71 | 0.71 | 1,656 |
 | **Proposed specialist ensemble** | **0.7705** | **0.79** | **0.77** | **0.78** | **1,656** |
 
-Class별 결과에서도 specialist ensemble은 grade 0에서 recall 0.91, grade 3에서 F1 0.85, grade 4에서 F1 0.90을 기록했습니다. 데이터가 적은 severe grade에서도 성능을 따로 확인했다는 점이 중요합니다. 전체 평균만 보는 대신 grade별 precision, recall, F1 score를 함께 제시해야 실제 진단 보조 관점에서 어떤 class가 취약한지 판단할 수 있습니다.
+Class별 결과에서도 specialist ensemble은 grade 0에서 recall 0.91, grade 3에서 F1 0.85, grade 4에서 F1 0.90을 기록했습니다. 데이터가 적은 severe grade에서도 성능을 따로 확인했다는 점이 중요합니다. 전체 평균만 보는 대신 grade별 precision, recall, F1 score를 함께 제시해야 어떤 class가 취약한지 판단할 수 있습니다. 이 값은 공개 데이터셋의 test set에서 얻은 것으로, 새 환자의 영상에서도 같은 정확도가 나온다는 뜻은 아닙니다.
 
 ## 프로젝트에서의 기여
 
@@ -94,7 +94,7 @@ Class별 결과에서도 specialist ensemble은 grade 0에서 recall 0.91, grade
 
 1. **의료영상 분류 문제 정의**: 퇴행성 관절염 진단 자동화를 Kellgren–Lawrence grade 0~4의 불균형 5-class classification 문제로 정의했습니다.
 2. **동일 조건 모델 비교**: VGGNet, DenseNet, ResNet, TinyNet, EfficientNet, MobileNet, Xception, ViT 계열 모델을 동일 데이터와 학습 조건에서 비교했습니다.
-3. **Class-specialist ensemble 설계**: 각 grade에서 강한 모델을 따로 선택해 결합함으로써, 단순 average/weighted ensemble보다 높은 accuracy와 F1 score를 확인했습니다.
+3. **Class-specialist ensemble 설계**: 각 grade에서 강한 모델을 따로 선택해 결합함으로써, 단순 average/weighted ensemble보다 높은 accuracy와 F1 score를 확인했습니다(논문 표 4 보고값).
 
 이 연구는 의료영상 분류에서 앙상블을 사용할 때 “여러 모델의 평균”만으로는 충분하지 않을 수 있음을 보여줍니다. 특히 질병 grade처럼 class 간 경계가 흐리고 데이터 불균형이 큰 문제에서는, 모델별 전반 성능뿐 아니라 **어느 class에서 강한지**를 기준으로 결합 전략을 설계하는 것이 실무적으로 더 설득력 있는 접근이 될 수 있습니다.
 
