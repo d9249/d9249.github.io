@@ -786,7 +786,7 @@ html[data-theme="dark"] .reel {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-height: 940px) and (min-width: 761px) {
+@media (max-height: 1020px) and (min-width: 761px) {
   .reel .rp-lede {
     display: none;
   }
@@ -794,7 +794,7 @@ html[data-theme="dark"] .reel {
     font-size: 30px;
   }
 }
-@media (max-height: 850px) and (min-width: 761px) {
+@media (max-height: 900px) and (min-width: 761px) {
   .reel .rp-list a {
     padding-block: clamp(1px, 3vh - 21px, 3px);
   }
@@ -811,6 +811,17 @@ html[data-theme="dark"] .reel {
   }
   .reel .run-panel .h2 {
     font-size: 26px;
+  }
+}
+@media (max-height: 840px) and (min-width: 761px) {
+  .reel .run-panel .eyebrow {
+    display: none;
+  }
+  .reel .run-panel .h2 {
+    font-size: 22px;
+  }
+  .reel .rp-detail .d-name {
+    font-size: 15px;
   }
 }
 .reel .hit {
