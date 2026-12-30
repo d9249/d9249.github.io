@@ -4,11 +4,11 @@ projectName: "ONDOKS"
 tagline: "문자 인식에서 문서 복원·검수·업무 연동까지 이어지는 Document AI"
 period: "AsianaIDT / 2026.01 - 진행 중"
 periodOrder: 20260625
-description: "이미지·PDF의 글자와 표·문서 구조를 복원하고, 템플릿 추출·검수·대용량 비동기 처리·Word 및 검색 가능한 PDF 내보내기를 연결한 Document AI 플랫폼입니다. API·MCP 연동과 온프레미스 보호 납품 체계를 함께 설계했습니다."
+description: "이미지·PDF의 글자와 표·문서 구조를 복원하고, 템플릿 추출·검수·대용량 비동기 처리·Word 및 검색 가능한 PDF 내보내기를 연결한 Document AI 플랫폼입니다. API·MCP 연동과 온프레미스 납품까지 단독 개발했습니다."
 metrics:
   - "문서 복원 · API/MCP 연동"
-  - "K사 PoC"
-  - "관련 기술 특허 출원"
+  - "A사 납품 · K사 PoC"
+  - "특허 출원 2건"
 stack:
   - "FastAPI"
   - "Next.js"
@@ -18,18 +18,17 @@ stack:
   - "Redis"
   - "S3 Compatible Storage"
   - "MCP"
-  - "Cython"
   - "Docker / Kubernetes"
 details:
   - "선분·bbox·헤더 신호를 비교하는 표 복원 엔진과 PDF 텍스트 레이어 우선 추출, 읽기 순서 정렬, 여러 페이지의 표·문서 조립을 통합했습니다."
   - "대용량 PDF의 페이지 범위 분산 처리, 작업 취소·재개, 결과 요약·범위 조회와 페이지별 검수 저장을 연결해 처리와 열람 양쪽의 부담을 줄였습니다."
-  - "Word·검색 가능한 PDF·구조형 Markdown/XML 내보내기, API·MCP 연동과 암호화·서명·Cython 기반 보호 납품을 구축했습니다."
+  - "Word·검색 가능한 PDF·구조형 Markdown/XML 내보내기, API·MCP 연동을 개발했고, 납품 환경에 맞춰 모델과 핵심 코드를 보호했습니다."
 order: 30
 draft: false
 ---
 
 <section class="ppocr-lead-panel">
-  <span class="ppocr-kicker">단독 개발 · 2026.01 – 진행 중 · v3.0.0 · 2026.10.28 소스 기준</span>
+  <span class="ppocr-kicker">단독 개발 · 2026.01 – 진행 중 · A사 납품 · K사 PoC · 특허 출원 2건</span>
   <p><strong>ONDOKS(온독스)는 문서를 읽고, 구조를 복원하고, 사람이 검수한 결과를 업무 시스템에 전달하는 Document AI 플랫폼입니다.</strong> 글자 인식에서 시작해 표의 행·열과 병합 셀, 여러 페이지에 걸친 문서, 반복 양식의 필드까지 다루는 제품으로 확장했습니다.</p>
   <p>개발의 중심에는 세 가지 문제가 있습니다. 문서마다 다른 입력 품질을 어떻게 처리할 것인가, 구조화 결과를 어떻게 검수하고 다시 사용할 것인가, 큰 문서와 여러 사용자가 함께 들어와도 어떻게 작업을 이어갈 것인가입니다.</p>
 </section>
@@ -138,48 +137,46 @@ REST API는 OCR·문서 복원·템플릿·작업·이력으로 역할을 정리
 
 MCP는 같은 API와 권한 검사를 재사용합니다. 에이전트는 등록된 템플릿을 확인하고 OCR을 요청한 뒤, 비동기 작업의 상태와 필요한 페이지를 도구로 가져옵니다. 페이지가 있는 완료 결과는 우선 요약으로 전달해 에이전트가 문서 전체를 컨텍스트에 한꺼번에 넣지 않도록 했습니다. 운영·개발 보조 도구는 별도 설정으로 구분하며, MCP 사용 가능 여부도 납품 구성에 따릅니다.
 
-## 운영·납품 — 실행 역할과 보호 범위를 명확히 하기
+## 운영·납품 — 실행 역할을 나누고 설치 환경에 맞추기
 
 FastAPI API와 Next.js 웹을 통합 이미지로 제공하면서, 작업 소비와 모델 추론은 별도 역할로 분리할 수 있게 했습니다. 고가용성 구성에는 PostgreSQL, Redis 기반 작업 큐, S3 호환 파일 저장소를 연결합니다. 10월에는 배포 매니페스트와 납품 번들의 저장소를 SeaweedFS로 전환하고, 기존 MinIO 데이터의 이전 경로도 추가했습니다. 실제 설치별 자원과 기능은 납품 설정으로 결정합니다.
 
 운영자에게는 사용자 승인·권한·API 키 관리, 가입 허용 도메인과 메일 인증 정책, LLM·프롬프트 설정, 공지·문의 게시판을 제공합니다. 사용 현황은 활성 사용자와 처리 요청·파일·페이지 수를 기능별·사용자별·웹/API 키/MCP 경로별로 구분합니다. 요청 ID와 사용자 식별을 잇는 로그, 큐 정체·서빙 상태·처리 지연 지표로 장애를 추적합니다.
 
-보호 납품은 암호화된 모델 자산과 서명·봉인된 payload, Cython으로 컴파일한 핵심 코드를 조합합니다. 비루트 실행, 읽기 전용 파일 시스템, 임시 메모리 파일 시스템에서의 모델 복호화로 평문 자산과 소스의 노출을 줄입니다. 고객별 기능·모델·계정·서빙 구성을 빌드와 기동 단계에 연결했습니다.
+납품 환경에 맞춰 모델과 핵심 코드를 보호했습니다.
 
-이 보호의 목적은 저장된 파일의 단순 추출과 일반적인 런타임 접근의 비용을 높이는 데 있습니다. 호스트의 관리자 권한을 가진 상대에게 절대적인 모델 비밀을 보장하는 것으로 설명하지 않습니다.
-
-## 화면·API·소스의 연결
+## 화면과 API의 연결
 
 API 경로는 애플리케이션 기준입니다. 게이트웨이에서는 배포 설정에 따라 `/api` 접두사가 붙습니다. 표의 기능은 선택된 납품 기능과 권한에 따라 노출됩니다.
 
-<div class="article-table-wrap" role="region" aria-label="기능과 API·소스 대응표" tabindex="0">
+<div class="article-table-wrap" role="region" aria-label="기능과 API 대응표" tabindex="0">
   <table>
-    <thead><tr><th>사용자 기능</th><th>화면·API</th><th>핵심 구현</th></tr></thead>
+    <thead><tr><th>사용자 기능</th><th>화면·API</th></tr></thead>
     <tbody>
-      <tr><td>문자·레이아웃·영역 추출</td><td>작업 공간 · <code>/ocr/text</code>, <code>/ocr/layout</code>, <code>/ocr/regions</code></td><td><code>app/invision/ocr/</code>, <code>layout/</code>, <code>table/</code></td></tr>
-      <tr><td>문서 복원·차트 변환</td><td>문서 복원 · <code>/ocr/document</code>, <code>/ocr/chart2table</code></td><td><code>app/invision/parser/</code>, <code>chart/</code></td></tr>
-      <tr><td>처리 현황</td><td>처리 현황 보드 · <code>/jobs</code>, <code>/jobs/{id}/events</code>, <code>/jobs/{id}/pages</code></td><td><code>app/invision/tasks/</code>, <code>workflows/</code>, <code>app/worker_entrypoints.py</code></td></tr>
-      <tr><td>검수·이력·내보내기</td><td>이력 상세·템플릿 리포트 · <code>/histories</code>, <code>/ocr/results/render</code></td><td><code>app/history/</code>, <code>app/invision/shared/result_export/</code></td></tr>
-      <tr><td>템플릿 재사용</td><td>템플릿 편집·라이브러리 · <code>/templates</code></td><td><code>app/templates/</code>, <code>web/src/components/template/</code></td></tr>
-      <tr><td>외부·에이전트 연동</td><td>연동 가이드·플레이그라운드 · <code>/mcp</code></td><td><code>app/mcp/</code>, <code>web/src/app/(protected)/guide/</code>, <code>playground/</code></td></tr>
-      <tr><td>사용 현황·접근 관리</td><td>관리자 사용 현황·가입 정책·API 키 관리</td><td><code>app/usage/</code>, <code>app/admin/</code>, <code>app/auth/</code></td></tr>
-      <tr><td>설치·운영</td><td>단일 런타임·역할 분리 배포·보호 납품</td><td><code>delivery/</code>, <code>docker/</code>, <code>deploy/</code></td></tr>
+      <tr><td>문자·레이아웃·영역 추출</td><td>작업 공간 · <code>/ocr/text</code>, <code>/ocr/layout</code>, <code>/ocr/regions</code></td></tr>
+      <tr><td>문서 복원·차트 변환</td><td>문서 복원 · <code>/ocr/document</code>, <code>/ocr/chart2table</code></td></tr>
+      <tr><td>처리 현황</td><td>처리 현황 보드 · <code>/jobs</code>, <code>/jobs/{id}/events</code>, <code>/jobs/{id}/pages</code></td></tr>
+      <tr><td>검수·이력·내보내기</td><td>이력 상세·템플릿 리포트 · <code>/histories</code>, <code>/ocr/results/render</code></td></tr>
+      <tr><td>템플릿 재사용</td><td>템플릿 편집·라이브러리 · <code>/templates</code></td></tr>
+      <tr><td>외부·에이전트 연동</td><td>연동 가이드·플레이그라운드 · <code>/mcp</code></td></tr>
+      <tr><td>사용 현황·접근 관리</td><td>관리자 사용 현황·가입 정책·API 키 관리</td></tr>
+      <tr><td>설치·운영</td><td>단일 런타임·역할 분리 배포·온프레미스 납품</td></tr>
     </tbody>
   </table>
 </div>
 
 ## 개발 과정의 평가 체계와 현재 확인 범위
 
-초기 표 복원 개발에서는 HTML table 정답을 기준으로 TEDS·TEDS-S, 셀 매칭 F1, 셀 내부 CER, 행·열 일치를 함께 평가하는 벤치마크 콘솔을 구축했습니다. 구조와 글자 오류를 분리해 보고, 비교 방법과 실패 사례·회귀 세트로 개선을 점검한 경험입니다.
+초기 표 복원 개발에서는 HTML table 정답을 기준으로 TEDS·TEDS-S, 셀 매칭 F1, 셀 내부 CER, 행·열 일치를 함께 평가하는 벤치마크 콘솔을 구축했습니다. 구조와 글자 오류를 분리해 보고, 비교 방법과 실패 사례·회귀 세트로 개선을 점검한 경험입니다. 글자 좌표만 쓸 때 0.8277이던 TEDS는 여러 표 후보를 비교해 고르면서 0.9188이 됐습니다(금융 · 법률 표 480장, 2026.04 내부 평가).
 
-**이 연구용 벤치마크·실험 화면과 관련 실행 도구는 2026년 9월 29일 정리했습니다.** 문서 복원은 정식 기능으로 남겼습니다. 현재 제품 기능과 과거 연구 도구를 구분하며, 과거 데이터셋의 점수를 현행 버전의 정확도나 다른 데이터셋 대비 개선율로 제시하지 않습니다.
+**이 연구용 벤치마크·실험 화면과 관련 실행 도구는 2026년 9월 29일 정리했습니다.** 문서 복원은 정식 기능으로 남겼습니다. 현재 제품 기능과 과거 연구 도구를 구분하며, 위 점수는 2026년 4월의 내부 평가 값이며, 현행 버전의 정확도나 다른 데이터셋의 결과로 읽지 않아야 합니다.
 
 현재 저장소에는 PDF 텍스트 레이어·혼합 글꼴 읽기 순서, 문서 복원, 페이지 분산 처리, 페이지 색인·수정, 내보내기, MCP 인증·결과 조회, 가입 정책·사용량 집계에 대한 테스트가 있습니다. 실서버 API·화면 QA 스위트도 마련되어 있습니다. 자동 QA 실행 여부는 CI 설정에 따르며, 이번 글 갱신 시점의 저장소 기본 스위치는 꺼져 있습니다.
 
-이 글의 기능 설명은 2026년 10월 28일 소스와 테스트 정의를 대조한 범위입니다. 실제 설치별 활성 기능·가용성·처리 속도·최신 모델 정확도는 해당 환경의 실행 결과로 확인해야 합니다. 코드에 있는 기능과 이번 검수에서 재실행한 시험 결과를 혼용하지 않습니다.
+이 글의 기능 설명은 2026년 10월 28일 소스와 테스트 정의를 대조한 범위이고, 납품과 특허 출원은 2026년 12월 기준입니다. 실제 설치별 활성 기능·가용성·처리 속도·최신 모델 정확도는 해당 환경의 실행 결과로 확인해야 합니다. 코드에 있는 기능과 이번 검수에서 재실행한 시험 결과를 혼용하지 않습니다.
 
 ## 기여와 성과
 
-백엔드·프론트엔드·표 복원 엔진·벤치마크·보호 빌드의 초기 설계와 구현부터, 문서 복원·비동기 작업·검수·업무 연동으로의 확장을 단독 수행했습니다. 특허를 출원하고 K사에서 PoC를 진행했습니다.
+백엔드·프론트엔드·표 복원 엔진·벤치마크의 초기 설계와 구현부터, 문서 복원·비동기 작업·검수·업무 연동으로의 확장을 단독 수행했습니다. A사에 납품했고, K사에서 PoC를 했습니다. 특허는 2건 출원했습니다.
 
 표의 셀을 복원하는 기술에서 출발해 입력 품질, 문서 조립, 사용자 검수, 데이터 전달, 설치 후 운영까지 연결하는 시스템을 만들고 있습니다. 각 단계의 결과와 실패 상태를 다음 단계가 사용할 수 있는 계약으로 정리하는 것이 이 프로젝트에서 지속해서 해결하는 과제입니다.
