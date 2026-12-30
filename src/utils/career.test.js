@@ -235,6 +235,38 @@ test("the home reel states the same conference papers and HD Hyundai result as t
   );
 });
 
+// Wording that misstated an award, a role or a result once already.
+test("the home, lists and slides keep the corrected career wording", () => {
+  const banned =
+    /논문상 2|Best Paper|최우수 논문|전신|이전 버전|리드 아키텍트|기술 리드|운영한 AI|운영 루프|그래프 컨볼루션 네트워크 최적화 방법|0\.9506|0\.9702|160여 개|DB 5종|암호화|CATS|정확도\(R2\)|전처리 결과다/;
+  for (const file of [
+    "components/showreel/markup.js",
+    "components/AwardSheet.js",
+    "data/showreel.json",
+    "data/career.json",
+    "data/profile.js",
+    "data/portfolioSlides.json",
+    "pages/projects.js",
+    "pages/awards.js",
+    "pages/research.js",
+  ]) {
+    assert.equal(read(file).match(banned)?.[0], undefined, file);
+  }
+});
+
+test("the best-of-innovation stamp names booxTory alone", () => {
+  for (const file of [
+    "components/showreel/markup.js",
+    "components/AwardSheet.js",
+  ]) {
+    assert.match(
+      read(file),
+      />INNOVATION<\/text>(?:\\n|\s)*<text[^>]*>booxTory<\/text>/,
+      file,
+    );
+  }
+});
+
 test("only the DACON page tiles single out the top 1%", () => {
   for (const file of ["components/showreel/markup.js", "data/showreel.json"]) {
     assert.doesNotMatch(read(file), /Top 1%|상위 1%/, file);

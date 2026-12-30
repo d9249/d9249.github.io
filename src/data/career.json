@@ -30,7 +30,7 @@
   },
   {
    "id": "ms-thesis-gcn-recommendation-optimization",
-   "title": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법",
+   "title": "추천 시스템에서 그래프 콘볼루션 네트워크 최적화 방법",
    "venue": "Kyonggi University dCollection",
    "year": 2024,
    "grade": "학위",
@@ -340,7 +340,7 @@
    "result": "대한상공회의소 회장상",
    "dated": "2025-12",
    "given_to": "제품",
-   "about": "A-VLAN의 이전 버전인 AI 항공조업 안전기술이 기업혁신대상에서 받았습니다.",
+   "about": "AI 항공조업 안전기술이 기업혁신대상에서 받았습니다.",
    "tags": "AI Safety, A-VLAN",
    "links": [
     {
