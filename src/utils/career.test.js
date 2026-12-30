@@ -329,3 +329,20 @@ test("the APIC-IST 2022 paper is a selection, not an award", () => {
     assert.doesNotMatch(read(file), /Best Paper|최우수/i, file);
   }
 });
+
+test("every project on the tree has a post, and the reel's first paint counts them", () => {
+  const { stages } = JSON.parse(read("data/showreel.json"));
+  const reel = read("components/showreel/markup.js");
+  const two = (n) => String(n).padStart(2, "0");
+
+  for (const { name, href } of stages) {
+    const post = path.join(
+      __dirname,
+      "../../content",
+      href.replace(/\/$/, ".md"),
+    );
+    assert.ok(fs.existsSync(post), `${name}: ${href}`);
+  }
+  assert.ok(reel.includes(`— / ${two(stages.length)}<`));
+  assert.ok(reel.includes(`${two(stages.length + 1)} · 다음 프로젝트`));
+});

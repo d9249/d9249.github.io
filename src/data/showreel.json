@@ -142,6 +142,18 @@
       "kpi": "대한상의 회장상",
       "fruit": "대한상의 회장상",
       "href": "/projects/avlan-aviation-ground-safety/"
+    },
+    {
+      "name": "BEV",
+      "leaf": "#3FA9C9",
+      "year": "2026",
+      "org": "AsianaIDT",
+      "color": "cyan",
+      "verb": "MEASURE",
+      "line": "카메라 한 대로 주기장의 거리를 재는 조감도",
+      "kpi": "미터 단위 조감도",
+      "fruit": "특허 출원",
+      "href": "/projects/bev-metric-birds-eye-view/"
     }
   ],
   "fruits_extra": [

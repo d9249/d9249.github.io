@@ -261,3 +261,44 @@ test("reduced motion still holds the growth shot during playback", () =>
     await page.clock.runFor(1000);
     assert.ok(Math.abs((await page.locator("#run").boundingBox()).y) < 1);
   }));
+
+test("every project and paper detail stays above the playback bar", () =>
+  withPage(
+    async (page) => {
+      await openHome(page, 1440, 900);
+      await page.locator("#rail button").nth(1).press("Enter");
+      await expectShot(page, 2);
+      for (const [width, height] of [
+        [1440, 720],
+        [1440, 900],
+        [1440, 992],
+        [1024, 720],
+        [1024, 882],
+        [800, 740],
+        [800, 842],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.waitForFunction(() => {
+          const { top, bottom } = document
+            .querySelector("#run")
+            .getBoundingClientRect();
+          return Math.abs(top) < 1 && Math.abs(bottom - innerHeight) < 1;
+        });
+        const overlaps = await page.evaluate(() => {
+          const bar = document
+            .querySelector(".hud")
+            .getBoundingClientRect().top;
+          return [...document.querySelectorAll("#rList a, #pList a")]
+            .filter((link) => {
+              link.dispatchEvent(new Event("focus"));
+              return [...document.querySelectorAll("#pDetail *")].some(
+                (el) => el.getBoundingClientRect().bottom > bar,
+              );
+            })
+            .map((link) => link.textContent.trim());
+        });
+        assert.deepEqual(overlaps, [], `${width}x${height}`);
+      }
+    },
+    { deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+  ));
