@@ -8,9 +8,7 @@ on:
     types: [labeled]
 
 permissions:
-  contents: write
-  issues: write
-  actions: write
+  contents: read
 
 concurrency:
   group: prompt-submission
@@ -20,9 +18,14 @@ jobs:
   publish:
     if: github.event.label.name == 'prompt:approved'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+      prompt: ${{ steps.add.outputs.id }}
+      errors: ${{ steps.add.outputs.errors }}
     env:
       ISSUE_NUMBER: ${{ github.event.issue.number }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -39,39 +42,54 @@ jobs:
         run: node scripts/prompts/issue-to-prompt.cjs
 
       - name: Commit to main
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/prompts/community.json
-          if git diff --cached --quiet; then
-            echo "No change to commit."
+          if ! git diff --cached --quiet; then
+            git commit -m "prompts: add community prompt from #${ISSUE_NUMBER}"
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/github-pages.yml
+    with:
+      revision: ${{ needs.publish.outputs.revision }}
+
+  notify:
+    needs: [publish, deploy]
+    if: always() && github.event.label.name == 'prompt:approved'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ERRORS: ${{ needs.publish.outputs.errors }}
+      PROMPT_ID: ${{ needs.publish.outputs.prompt }}
+      PUBLISH_RESULT: ${{ needs.publish.result }}
+      DEPLOY_RESULT: ${{ needs.deploy.result }}
+    steps:
+      - name: Report publication result
+        run: |
+          if [[ "$PUBLISH_RESULT" == success && "$DEPLOY_RESULT" == success ]]; then
+            gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "배포가 완료되었습니다. https://d9249.github.io/prompts/#${PROMPT_ID} 에서 볼 수 있습니다. 공유해 주셔서 고맙습니다."
             exit 0
           fi
-          git commit -m "prompts: add community prompt from #${ISSUE_NUMBER}"
-          git push origin HEAD:main
-
-      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
-      # Pages deploy is dispatched explicitly.
-      - name: Deploy site
-        run: gh workflow run github-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
-
-      - name: Close issue
-        run: |
-          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "라이브러리에 추가했습니다. 배포가 끝나면 https://d9249.github.io/prompts/#${{ steps.add.outputs.id }} 에서 볼 수 있습니다. 공유해 주셔서 고맙습니다."
-
-      - name: Report problems
-        if: failure()
-        env:
-          ERRORS: ${{ steps.add.outputs.errors }}
-        run: |
-          {
-            echo "자동 반영에 실패했습니다. 아래 내용을 고친 뒤 이슈 본문을 수정하고, 라벨을 다시 붙여 주세요."
-            echo
-            if [ -n "$ERRORS" ]; then
-              printf '%s\n' "$ERRORS"
-            else
-              echo "- 워크플로 로그를 확인해 주세요: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-            fi
-          } > comment.md
-          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          if [[ -n "$ERRORS" ]]; then
+            message="자동 반영에 실패했습니다. 아래 내용을 고친 뒤 승인 라벨을 다시 붙여 주세요."
+          elif [[ "$PUBLISH_RESULT" == success ]]; then
+            message="등록한 프롬프트의 배포가 완료되지 않았습니다. 관리자가 배포 기록을 확인해 주세요."
+          else
+            message="프롬프트를 등록하지 못했습니다. 관리자가 실행 기록을 확인해 주세요."
+          fi
+          printf '%s\n%s\n%s\n' "$message" "$ERRORS" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" |
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file -
           gh issue edit "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label "prompt:approved"

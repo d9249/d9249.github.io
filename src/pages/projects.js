@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import Layout from "../components/Layout";
 import ProjectRows, { projectId } from "../components/ProjectRows";
@@ -126,11 +127,12 @@ const ProjectsPage = ({ data }) => {
 
 export default ProjectsPage;
 
-export const Head = () => (
-  <>
-    <title>Projects</title>
-    <meta name="description" content="이상민의 연구 프로젝트 목록입니다." />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Projects"
+    description="이상민의 연구 프로젝트 목록입니다."
+  />
 );
 
 export const query = graphql`

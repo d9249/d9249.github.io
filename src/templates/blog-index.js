@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import CategoryNav from "../components/CategoryNav";
 import Layout from "../components/Layout";
@@ -68,14 +69,17 @@ const BlogIndexTemplate = ({ data, pageContext }) => {
 
 export default BlogIndexTemplate;
 
-export const Head = ({ pageContext }) => {
+export const Head = ({ location, pageContext }) => {
   const { currentPage, pageCount } = pageContext;
   const title = currentPage > 1 ? `Blog Page ${currentPage}` : "Blog";
 
   return (
     <>
-      <title>{title}</title>
-      <meta name="description" content="전체 기술 블로그 글 목록입니다." />
+      <PageHead
+        location={location}
+        title={title}
+        description="전체 기술 블로그 글 목록입니다."
+      />
       {currentPage > 1 ? (
         <link rel="prev" href={getBlogPagePath(currentPage - 1)} />
       ) : null}

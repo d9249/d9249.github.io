@@ -31,7 +31,7 @@ AI 코딩 에이전트가 강력해질수록 “코드를 잘 쓰느냐”보다
 
 조사 시점 기준 저장소 `github/spec-kit`은 Python 중심 프로젝트이고, CLI 패키지 이름은 `specify-cli`, 실행 명령은 `specify`다. GitHub API와 checked-in `LICENSE` 모두 MIT 라이선스로 확인되고, 최신 GitHub Release는 `v0.8.13`이다. README와 docs는 이 프로젝트를 “vibe coding을 줄이고 product scenario와 predictable outcome에 집중하게 하는 툴킷”으로 설명한다.
 
-![Spec Kit Specify CLI 데모](/images/tips/spec-kit-specify-cli.gif)
+<video data-demo controls muted loop playsinline preload="none" width="1080" height="714" poster="/images/tips/spec-kit-specify-cli-poster.webp" src="/images/tips/spec-kit-specify-cli.mp4" aria-label="Spec Kit Specify CLI 데모"></video>
 
 ## Spec Kit 개요
 

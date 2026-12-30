@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import {
   ChevronDown,
   ChevronLeft,
@@ -330,12 +331,10 @@ const PortfolioPage = () => {
 
 export default PortfolioPage;
 
-export const Head = () => (
-  <>
-    <title>이상민 포트폴리오</title>
-    <meta
-      name="description"
-      content="이상민의 AI 연구와 제품 개발 경험을 발표용 슬라이드로 정리한 포트폴리오 페이지입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="이상민 포트폴리오"
+    description="이상민의 AI 연구와 제품 개발 경험을 발표용 슬라이드로 정리한 포트폴리오 페이지입니다."
+  />
 );

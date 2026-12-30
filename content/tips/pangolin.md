@@ -30,7 +30,7 @@ draft: false
 
 중요한 점은 접속 권한의 단위다. 전통적인 VPN처럼 사용자를 네트워크 전체에 넣는 대신, 관리자가 정의한 resource와 role에만 연결하도록 설계되어 있다.[1][3] 집·소규모 팀의 self-hosted 앱, 분리된 원격 서버, 외부 협력자에게 일부 내부 서비스만 열어야 하는 상황에서 특히 이해하기 쉽다.
 
-![Pangolin public-resource dashboard](/images/tips/pangolin-hero.png)
+![Pangolin public-resource dashboard](/images/tips/pangolin-hero.webp)
 
 *공식 Pangolin 대시보드 예시. public resource, health, access, authentication을 한 화면에서 관리한다.[1]*
 

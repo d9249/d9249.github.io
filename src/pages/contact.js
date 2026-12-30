@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { Link } from "gatsby";
 import {
   ArrowUpRight,
@@ -165,9 +166,10 @@ const ContactPage = () => {
 
 export default ContactPage;
 
-export const Head = () => (
-  <>
-    <title>Contact</title>
-    <meta name="description" content="Sangmin Lee 연락 및 소개 페이지입니다." />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Contact"
+    description="Sangmin Lee 연락 및 소개 페이지입니다."
+  />
 );

@@ -20,9 +20,9 @@ draft: false
 중요한 범위도 분명하다. 결과는 네 Theory-of-Mind(ToM) benchmark의 구조화된 문제와 저자 protocol에 대한 것이다. 따라서 “모든 약한 모델이 큰 모델처럼 된다”는 주장이 아니라, **반복되는 task structure를 코드·routing·format contract로 외재화할 수 있을 때** 강한 builder가 약한 target의 실패 부담을 줄일 수 있다는 실험적 주장으로 읽어야 한다.
 
 <figure style="margin: 1.8rem 0;">
-  <a href="/images/blog/ai4ai-strong-to-weak-harness-workflow.png">
+  <a href="/images/blog/ai4ai-strong-to-weak-harness-workflow.webp">
     <img
-      src="/images/blog/ai4ai-strong-to-weak-harness-workflow.png"
+      src="/images/blog/ai4ai-strong-to-weak-harness-workflow.webp"
       alt="AI4AI 공식 workflow. builder model이 rule file, target model demo, validation set을 바탕으로 scaffold를 build·revise하고 validation error를 진단한다. 최종 scaffold는 builder가 볼 수 없는 hidden test set에서 human evaluator가 target model에 적용한다."
       style="width: 100%; max-width: 100%; height: auto; display: block; background: #fff;"
     />

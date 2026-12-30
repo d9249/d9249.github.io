@@ -74,3 +74,44 @@ test("ignores unsafe logins and uses the display name", () => {
     "https://github.com/d9249/d9249.github.io/issues/9",
   );
 });
+
+test("the approved issue closes only after its Pages deployment succeeds", () => {
+  const { execFileSync } = require("node:child_process");
+  const { readFileSync } = require("node:fs");
+  const path = require("node:path");
+  const { jobs } = require("js-yaml").load(
+    readFileSync(
+      path.resolve(__dirname, "../../.github/workflows/prompt-submission.yml"),
+      "utf8",
+    ),
+  );
+  assert.equal(jobs.deploy.uses, "./.github/workflows/github-pages.yml");
+  assert.equal(
+    jobs.deploy.with.revision,
+    "${{ needs.publish.outputs.revision }}",
+  );
+  assert.deepEqual(jobs.notify.needs, ["publish", "deploy"]);
+  assert.match(jobs.notify.if, /always\(\)/);
+
+  // Exercise the actual notification step with no CLI or credentials available.
+  const report = (publish, deploy) =>
+    execFileSync(
+      "/bin/bash",
+      [
+        "-eo",
+        "pipefail",
+        "-c",
+        'gh() { echo "$2"; if [[ "$2" == comment ]]; then while read -r line; do :; done; fi; }\n' +
+          jobs.notify.steps[0].run,
+      ],
+      {
+        encoding: "utf8",
+        env: { PATH: "", PUBLISH_RESULT: publish, DEPLOY_RESULT: deploy },
+      },
+    ).trim();
+  assert.equal(report("success", "success"), "close");
+  for (const result of ["failure", "cancelled", "skipped"]) {
+    assert.equal(report("success", result), "comment\nedit");
+  }
+  assert.equal(report("failure", "skipped"), "comment\nedit");
+});

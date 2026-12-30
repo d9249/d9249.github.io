@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql, Link } from "gatsby";
 import Layout from "../components/Layout";
 import ProjectImageLightbox from "../components/ProjectImageLightbox";
@@ -215,11 +216,13 @@ const ProjectPostTemplate = ({ data }) => {
 
 export default ProjectPostTemplate;
 
-export const Head = ({ data }) => (
-  <>
-    <title>{data.project.frontmatter.title} - 이상민 Portfolio</title>
-    <meta name="description" content={data.project.frontmatter.description} />
-  </>
+export const Head = ({ location, data }) => (
+  <PageHead
+    location={location}
+    title={`${data.project.frontmatter.title} - 이상민 Portfolio`}
+    description={data.project.frontmatter.description}
+    type="article"
+  />
 );
 
 export const query = graphql`

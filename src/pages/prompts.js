@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { ArrowUpRight, Search, Send, Shuffle, Bookmark, X } from "lucide-react";
 import Layout from "../components/Layout";
 import { Button, PageHeader, SectionHeading } from "../components/ui";
@@ -752,12 +753,10 @@ const PromptsPage = () => {
 
 export default PromptsPage;
 
-export const Head = () => (
-  <>
-    <title>Prompts</title>
-    <meta
-      name="description"
-      content="출처와 라이선스를 밝힌 AI 프롬프트 라이브러리. 용도·AI별 검색, 빈칸 템플릿, 프롬프트 빌더, 공유 기능을 제공합니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Prompts"
+    description="출처와 라이선스를 밝힌 AI 프롬프트 라이브러리. 용도·AI별 검색, 빈칸 템플릿, 프롬프트 빌더, 공유 기능을 제공합니다."
+  />
 );

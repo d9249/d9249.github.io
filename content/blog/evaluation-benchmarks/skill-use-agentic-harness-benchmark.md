@@ -98,9 +98,9 @@ Skill-Use의 강점은 skill 문서와 task를 느슨하게 연결하지 않는 
  즉 “스킬을 못 따른다”는 한 문장은 recognition failure와 execution failure를 섞어 버린다.[2]
 
 <figure style="margin: 1.8rem 0;">
-  <a href="/images/blog/skill-use-benchmark-results.png">
+  <a href="/images/blog/skill-use-benchmark-results.webp">
     <img
-      src="/images/blog/skill-use-benchmark-results.png"
+      src="/images/blog/skill-use-benchmark-results.webp"
       alt="Skill-Use 논문 Figure 6. 스킬 라이브러리가 1개에서 10개로 늘 때 target-skill selection이 크게 떨어지고, 대규모 라이브러리에서 실패의 대부분은 잘못된 스킬 호출보다 스킬을 전혀 호출하지 않는 경우임을 보여 준다. 또한 낮은 SU에서는 task completion gain이 음수이고 높은 SU에서만 양수가 된다."
       style="width: 100%; max-width: 100%; height: auto; display: block; background: #fff;"
     />

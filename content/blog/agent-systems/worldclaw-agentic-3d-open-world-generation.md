@@ -20,9 +20,9 @@ draft: false
 공개 프로젝트 페이지는 눈·산·호수·마을이 섞인 하나의 장면을 입력 예시로 삼아, 계획과 자산·지형 생성, 선택 지역의 객체 배치, 최종 scene refinement가 어떻게 연결되는지 보여 준다.[4] Hugging Face Papers에는 2026년 8월 5일 공개된 논문으로 등록되어 있으며, 저자는 Chunchao Guo, Jinpeng Li, Yang Li, Zilong Huang이다.[1][2]
 
 <figure style="margin: 1.8rem 0;">
-  <a href="/images/blog/worldclaw-agentic-3d-pipeline.jpg">
+  <a href="/images/blog/worldclaw-agentic-3d-pipeline.webp">
     <img
-      src="/images/blog/worldclaw-agentic-3d-pipeline.jpg"
+      src="/images/blog/worldclaw-agentic-3d-pipeline.webp"
       alt="사용자 입력을 intent analysis와 planning, 전역 지형 생성, 지역별 객체 생성과 배치, 장면 refinement를 거쳐 편집 가능한 3D scene으로 만드는 WorldClaw의 공식 파이프라인"
       style="width: 100%; max-width: 100%; height: auto; display: block; background: #fff;"
     />

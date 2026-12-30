@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 
 const RedirectPage = ({ pageContext }) => {
   React.useEffect(() => {
@@ -16,10 +17,14 @@ const RedirectPage = ({ pageContext }) => {
 
 export default RedirectPage;
 
-export const Head = ({ pageContext }) => (
+export const Head = ({ location, pageContext }) => (
   <>
     <meta httpEquiv="refresh" content={`0;url=${pageContext.to}`} />
     <link rel="canonical" href={pageContext.to} />
-    <title>Redirecting...</title>
+    <PageHead
+      location={location}
+      title="Redirecting..."
+      description="새 주소로 이동합니다."
+    />
   </>
 );
