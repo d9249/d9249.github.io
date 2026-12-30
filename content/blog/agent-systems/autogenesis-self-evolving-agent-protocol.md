@@ -146,4 +146,4 @@ AGP/AGS는 이 문제를 정면으로 다룬다. 프롬프트, agent, tool, envi
 
 그럼에도 방향성은 중요하다. 에이전트의 다음 병목은 단순히 모델이 더 똑똑해지는 것이 아니라, 에이전트가 자기 주변의 프롬프트, 도구, 메모리, 환경, 하위 에이전트를 안전하게 바꾸고 검증하는 방법이다. Autogenesis는 그 문제를 “자가 개선”이라는 느슨한 말에서 꺼내 **버전 관리되는 리소스와 감사 가능한 evolution operator**의 문제로 옮긴다. 바로 그 점이 이 논문의 가장 큰 가치다.
 
-Sources: https://arxiv.org/abs/2604.15034, https://arxiv.org/html/2604.15034v3, https://github.com/DVampire/Autogenesis, https://api.github.com/repos/DVampire/Autogenesis, https://raw.githubusercontent.com/DVampire/Autogenesis/main/README.md, https://raw.githubusercontent.com/DVampire/Autogenesis/main/scripts/INSTALL.md, https://raw.githubusercontent.com/DVampire/Autogenesis/main/src/optimizer/README.md
+Sources: https://arxiv.org/abs/2604.15034, https://arxiv.org/html/2604.15034v3, https://github.com/DVampire/Autogenesis, https://api.github.com/repos/DVampire/Autogenesis, https://raw.githubusercontent.com/DVampire/Autogenesis/main/README.md, https://raw.githubusercontent.com/DVampire/Autogenesis/main/scripts/INSTALL.md, https://raw.githubusercontent.com/DVampire/Autogenesis/fd6ab4c3d07df88b24045430ef02ee976943760d/src/optimizer/README.md

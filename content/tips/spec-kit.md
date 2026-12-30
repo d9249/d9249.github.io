@@ -152,6 +152,6 @@ Spec Kit은 “AI 코딩을 더 많이 시키는 도구”라기보다 **AI 코�
 - [Spec Kit documentation](https://github.github.io/spec-kit/)
 - [GitHub Blog: Spec-driven development with AI](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
 - [Spec Kit installation guide](https://github.github.io/spec-kit/installation.html)
-- [Spec Kit CLI reference](https://github.github.io/spec-kit/reference/overview.html)
-- [Spec Kit integrations reference](https://github.github.io/spec-kit/reference/integrations.html)
+- [Spec Kit CLI reference](https://github.com/github/spec-kit/blob/697daec7333874788c3791812624c5043394888d/docs/reference/overview.md)
+- [Spec Kit integrations reference](https://github.com/github/spec-kit/blob/cba00ab9a5f3ee1eb1577987a2e0ab4770efd9d7/docs/reference/integrations.md)
 - [PyTorchKR 소개 글](https://discuss.pytorch.kr/t/github-spec-driven-development-spec-kit/7675)

@@ -19,7 +19,7 @@ draft: false
 
 흥미로운 점은 이 저장소가 스스로를 "오픈소스 Bloomberg 대안"처럼 마케팅하면서도, 실제 내부 구조는 훨씬 복합적이라는 것이다. 공개 문서 기준으로 Fincept Terminal은 멀티에셋 분석 툴킷이자 트레이딩 프런트엔드이고, 동시에 AI 투자 페르소나 집합이며, 100개 이상 데이터 커넥터를 붙인 리서치 런타임이고, 나아가 MCP 도구와 비주얼 워크플로우를 포함한 자동화 플랫폼이기도 하다. 즉 하나의 제품이라기보다 **금융 분석용 로컬 슈퍼앱**에 가깝다.
 
-![Fincept Terminal banner](https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/FinceptBanner.png)
+![Fincept Terminal banner](https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/ea8fd517f9beecbf657d28de7597dbad694cbed6/images/FinceptBanner.png)
 
 ## 무엇을 해결하려는가
 
@@ -88,4 +88,4 @@ AI 측면에서도 흥미롭다. 이 저장소의 AI는 단순 챗봇 장식이 
 
 그럼에도 이 프로젝트가 던지는 메시지는 분명하다. 앞으로 금융 AI 제품 경쟁은 단순한 모델 답변보다, **어떤 데이터·분석·실행·자동화 계층을 하나의 실전 인터페이스로 묶을 수 있느냐**로 옮겨갈 수 있다. Fincept Terminal은 그 점에서 단순한 "오픈 블룸버그 클론"보다, **에이전트와 정량 분석을 탑재한 네이티브 금융 워크스테이션**을 만들려는 야심이 더 잘 보이는 저장소다.
 
-Sources: https://github.com/Fincept-Corporation/FinceptTerminal, https://api.github.com/repos/Fincept-Corporation/FinceptTerminal, https://api.github.com/repos/Fincept-Corporation/FinceptTerminal/tags, https://github.com/Fincept-Corporation/FinceptTerminal/releases/tag/v4.0.2, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/README.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/CONTRIBUTING.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/PYTHON_CONTRIBUTOR_GUIDE.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/COMMERCIAL_LICENSE.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/updates.json, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/funding.json
+Sources: https://github.com/Fincept-Corporation/FinceptTerminal, https://api.github.com/repos/Fincept-Corporation/FinceptTerminal, https://api.github.com/repos/Fincept-Corporation/FinceptTerminal/tags, https://github.com/Fincept-Corporation/FinceptTerminal/releases/tag/v4.0.2, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/README.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/CONTRIBUTING.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/PYTHON_CONTRIBUTOR_GUIDE.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/5e43594517a0cd41fb724daba207bc786090364a/docs/COMMERCIAL_LICENSE.md, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/updates.json, https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/funding.json

@@ -286,7 +286,7 @@ draft: false
 - **[Lively Wallpaper](https://livelywallpaper.net/)** · 웹페이지나 영상을 움직이는 배경으로 쓸 수 있다. 직접 준비한 영상으로 여러 화면을 꾸미기에 좋다.
 - **[ModernFlyouts](https://modernflyouts-community.github.io/)** · 음량이나 미디어 조작 때 잠깐 나타나는 Windows 팝업을 바꾼다. 현재 빌드의 플라이아웃과 충돌 여부를 확인할 항목이다.
 - **[Search Deflector](https://github.com/spikespaz/search-deflector)** · 시작 메뉴의 웹 검색을 지정한 검색엔진으로 보내던 도구다. Windows 업데이트의 영향을 받는 연결이므로 지원 빌드를 확인해야 한다.
-- **[TaskbarX](https://chrisandriessen.nl/taskbarx)** · 작업 표시줄 아이콘을 중앙에 배치하는 도구다. 중앙 정렬이 기본으로 제공되는 Windows에서는 애니메이션과 세부 동작을 비교하면 된다.
+- **[TaskbarX](https://chrisandriessen.nl/projects/taskbarx)** · 작업 표시줄 아이콘을 중앙에 배치하는 도구다. 중앙 정렬이 기본으로 제공되는 Windows에서는 애니메이션과 세부 동작을 비교하면 된다.
 - **[Cursor Selector](https://protagonistlabs.app/cursorselector/)** · 커서 테마의 모양을 미리 확인하고 묶음으로 바꾼다. 개별 포인터 설정을 하나씩 바꾸는 횟수를 줄인다.
 - **[DesktopCat](https://desktopcat.com)** · 키보드나 마우스 움직임에 반응하는 바탕화면 고양이를 띄운다. 작업 화면을 꾸미는 작은 프로그램이다.
 - **[Klakk](https://tryklakk.com/en/windows/?utm_source=awesome-windows&utm_medium=referral&utm_campaign=windows-discovery&utm_content=customization-en)** · 키를 누를 때 선택한 타건음이 나도록 한다. 하드웨어 변경 없이 키보드 소리 분위기를 바꾸는 용도다.
@@ -375,7 +375,7 @@ draft: false
 - **[LeanFPS](https://leanfps.com/)** · 게임 성능을 측정하고 Windows 설정을 하나씩 바꿔 비교한다. 변경을 개별적으로 되돌리며 실제 FPS 차이를 볼 수 있다.
 - **[Lume](https://protagonistlabs.app/lume/)** · Alt+Space로 앱 검색창을 여는 키보드 런처다. 자주 여는 앱을 짧은 조작으로 실행할 수 있다.
 - **[MangoDisk](https://mangodisk.app/)** · 디스크의 큰 항목과 중복을 찾고 정리할 대상을 고른다. 어떤 파일이나 앱이 공간을 차지하는지 먼저 확인하는 데 쓸 수 있다.
-- **[Mist](https://getmist.app)** · 화면을 캡처하고 필요한 부분을 정리해 공유하는 도구다. 매번 같은 공유 단계를 밟는 업무에서 후보가 된다.
+- **[Mist](https://github.com/smith505/mist-releases)** · 화면을 캡처하고 필요한 부분을 정리해 공유하는 도구다. 매번 같은 공유 단계를 밟는 업무에서 후보가 된다.
 - **[Mole](https://github.com/tw93/Mole/tree/windows)** · 명령줄에서 캐시와 앱 흔적을 살피고 시스템 상태를 확인한다. 원문이 가리키는 Windows 브랜치는 기본 macOS 배포와 구분된다.
 - **[SafeSweep](https://safesweep.sk1ff.chatgpt.site/)** · 임시 파일과 캐시를 지우기 전에 목록으로 검토한다. 대상과 예상 확보 용량을 확인하고 정리하는 용도다.
 - **[ShotsGlow](https://shotsglow.com/)** · 캡처에 배경과 주석, 흐림 처리를 적용한다. 문서에 넣을 설명 이미지에서 민감한 부분을 가려야 할 때 쓸 수 있다.
@@ -446,7 +446,7 @@ draft: false
 - **[Audacity](https://audacityteam.org/)** · 인터뷰나 내레이션을 녹음한 뒤 잘라 붙이고 잡음을 줄이는 데 적합하다. 짧은 오디오 작업부터 시작하기 좋다.
 - **[AudioNodes](https://audionodes.com/)** · 노드를 연결해 신시사이저, MIDI, 효과의 신호 흐름을 조립한다. 소리가 만들어지는 경로를 직접 바꿔 보고 싶을 때 쓴다.
 - **[Cider](https://cider.sh/)** · Apple Music 계정으로 스트리밍을 듣는 별도 클라이언트다. 같은 서비스를 다른 데스크톱 인터페이스로 사용하고 싶을 때 비교할 수 있다.
-- **[Dopamine](https://digimezzo.github.io/site/)** · 디스크에 모아둔 음원을 아티스트·앨범별로 탐색하고 재생한다. 로컬 음악 폴더를 라이브러리로 정리하는 용도다.
+- **[Dopamine](https://github.com/digimezzo/dopamine)** · 디스크에 모아둔 음원을 아티스트·앨범별로 탐색하고 재생한다. 로컬 음악 폴더를 라이브러리로 정리하는 용도다.
 - **[DuckDeck](https://duckdeck.app/)** · 게임을 끄거나 창을 바꾸지 않고 음악 소리를 낮춘다. Discord로 대화할 때 배경 음악이 말을 덮는 상황에 맞는다.
 - **[FL Studio](https://www.image-line.com/)** · 피아노 롤과 패턴 편집을 중심으로 비트와 멜로디를 쌓고 믹싱하는 DAW다. 루프에서 곡을 전개하기 좋다.
 - **[FlexASIO](https://flexasio.com/)** · 전용 ASIO 드라이버가 없는 장치에서도 DAW와 오디오 입출력을 연결해 버퍼와 지연을 조정할 수 있다.
@@ -470,7 +470,7 @@ draft: false
 - **[WACUP](https://getwacup.com/preview)** · Winamp 사용 방식에 익숙한 사람이 기존 라이브러리와 스킨을 이어서 살펴볼 수 있는 커뮤니티 프로젝트다.
 - **[BluetoothHandsFreeToggle](https://github.com/Avazbek22/BluetoothHandsFreeToggle)** · 헤드셋이 통화 프로필로 바뀌며 음악 소리가 탁해질 때 핸즈프리 기능을 전환한다. 전환하면 헤드셋 마이크 사용에도 영향이 갈 수 있다.
 - **[MyMusik](https://mymusik.app/)** · 인터넷 연결 없이 개인 음원을 정리하고 재생한다. 모아둔 음악을 다른 형식으로 바꾸는 작업도 한곳에서 시도할 수 있다.
-- **[VPX](https://vpx-landing.vercel.app/en/?utm_source=awesome-windows)** · 재생하면서 파형을 확인할 수 있는 음악 플레이어다. 음원 파일을 탐색하고 원하는 구간으로 이동하는 데 맞는다.
+- **[VPX](https://itch.io/t/6840267/vpx-see-the-sound-wave-a-music-player-with-a-live-oscilloscope)** · 재생하면서 파형을 확인할 수 있는 음악 플레이어다. 음원 파일을 탐색하고 원하는 구간으로 이동하는 데 맞는다.
 
 <h2 id="design">그래픽·디자인·CAD</h2>
 
@@ -526,7 +526,7 @@ UI 협업, 사진 보정, 벡터 그래픽과 치수 기반 CAD는 필요한 파
 
 - **[Hexchat](https://hexchat.github.io/news/2.16.2.html)** · IRC 서버와 채널을 동시에 열 수 있는 XChat 계열 클라이언트다. 마지막 릴리스 이후에는 유지보수 상태를 고려해 사용해야 한다.
 - **[LimeChat](http://limechat.net)** · IRC 대화와 채널을 관리하는 클라이언트다. 사용하려는 운영체제에 맞는 배포판을 확인할 항목이다.
-- **[Caprine](https://sindresorhus.com/caprine/)** · Facebook Messenger를 데스크톱 창에서 쓰는 비공식 앱이다. 브라우저 탭 없이 대화창을 분리하고 싶을 때 후보다.
+- **[Caprine](https://github.com/sindresorhus/caprine)** · Facebook Messenger를 데스크톱 창에서 쓰는 비공식 앱이다. 브라우저 탭 없이 대화창을 분리하고 싶을 때 후보다.
 - **[mIRC](http://www.mirc.com/)** · Windows의 여러 IRC 네트워크에 접속해 채널과 개인 메시지를 관리한다. 스크립트로 조작을 맞춤 설정할 수 있다.
 - **[Quassel](http://quassel-irc.org/)** · IRC 연결을 유지하는 코어에 여러 클라이언트를 붙일 수 있다. 기기를 바꿔도 같은 채널과 기록을 이어 보기 좋다.
 - **[Mattermost](https://mattermost.com/)** · 자체 호스팅이 가능한 팀 채팅 도구다. 개발팀이 저장 위치와 봇 연동을 직접 관리하는 데 적합하다.
@@ -663,7 +663,7 @@ API 요청 예제를 저장할 도구와 실제 앱의 요청을 관찰할 도�
 
 ### 개발 도구
 
-- **[Addict](https://github.com/dthree/addict)** · 관리 권한이 있는 Active Directory의 기능을 REST 인터페이스로 노출하던 프로젝트다. 오래된 구성이나 통합 코드를 이해하는 데 참고할 수 있다.
+- **[Addict](https://web.archive.org/web/20180530194845/https://github.com/dthree/addict)** · 관리 권한이 있는 Active Directory의 기능을 REST 인터페이스로 노출하던 프로젝트다. 오래된 구성이나 통합 코드를 이해하는 데 참고할 수 있다.
 - **[HeidiSQL](http://www.heidisql.com/)** · MySQL·MariaDB 등을 열어 테이블, 쿼리와 데이터를 다룬다. Windows에서 DB 관리 작업을 가볍게 처리하는 후보다.
 - **[I'm Only Resting](https://github.com/SwensenSoftware/im-only-resting)** · Windows 폼 인터페이스에서 HTTP 요청을 만들고 응답을 확인한다. 작은 REST 테스트 도구의 사용 사례로 볼 수 있다.
 - **[Keylord](https://protonail.com/products/keylord)** · Redis 같은 키·값 저장소를 GUI에서 탐색한다. 데이터 저장소를 여러 개 관리하면서 키의 값과 유형을 바로 볼 때 맞는다.
@@ -683,7 +683,7 @@ API 요청 예제를 저장할 도구와 실제 앱의 요청을 관찰할 도�
 - **[Zsh](http://www.zsh.org/)** · 탭 자동완성과 셸 설정을 폭넓게 꾸밀 수 있다. Windows에서는 WSL이나 호환 셸 환경에서 사용하는 선택지다.
 - **[ExtendsClass](https://extendsclass.com/)** · 정규식, JSON과 SQLite 등 작은 작업을 브라우저에서 점검하는 도구 묶음이다. 올려도 되는 샘플로 빠르게 실험할 때 적합하다.
 - **[GitHub CLI](https://cli.github.com/)** · 터미널에서 GitHub 이슈와 PR, 릴리스 등을 다룬다. 편집기에서 브라우저로 이동하지 않고 반복 작업을 이어가기 좋다.
-- **[NSudo](https://nsudo.m2team.org/)** · Windows 프로그램의 실행 권한을 바꾸는 관리자 도구다. 필요한 시스템 관리 작업과 권한을 분명히 알고 있을 때 검토할 항목이다.
+- **[NSudo](https://github.com/M2TeamArchived/NSudo)** · Windows 프로그램의 실행 권한을 바꾸는 관리자 도구다. 필요한 시스템 관리 작업과 권한을 분명히 알고 있을 때 검토할 항목이다.
 - **[Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)** · 프로세스별 파일, 레지스트리와 기타 활동을 시간순으로 추적한다. 앱이 어떤 경로를 찾다 실패했는지 확인하기 좋다.
 - **[TailBlazer](https://github.com/RolandPheasant/TailBlazer)** · 계속 쌓이는 로그를 추적하며 검색과 필터로 필요한 줄을 골라 본다. 실행 중인 서비스의 오류를 재현할 때 유용하다.
 - **[Xftp](https://www.netsarang.com/en/xftp/)** · 원문에 버전 번호 없이도 실린 원격 파일 전송 제품이다. 같은 제품군의 Xftp 5·7과 배포 세대를 구분해 보면 된다.
@@ -803,7 +803,7 @@ API 요청 예제를 저장할 도구와 실제 앱의 요청을 관찰할 도�
 - **[Cinema](https://github.com/marm00/cinema)** · 여러 영상 소스를 한 화면에 배치하는 명령줄 도구다. 로컬 영상과 온라인 화면을 나란히 띄워 비교할 때 맞는다.
 - **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)** · OS와 주요 하드웨어 정보를 터미널에서 요약한다. 장비 사양을 이슈나 지원 요청에 붙일 때 유용하다.
 - **[gallery-dl](https://github.com/mikf/gallery-dl)** · 지원하는 온라인 갤러리의 이미지와 메타데이터를 일정한 폴더 구조로 보관한다. 다운로드가 허용된 자료를 정리하는 용도다.
-- **[gitty](https://github.com/Omibranch/gitty)** · 작업 트리의 Git 변경을 스테이징·커밋·푸시 흐름으로 이어 주는 도구다. 반복 명령을 짧게 실행하고 싶을 때 살펴볼 수 있다.
+- **[gitty](https://web.archive.org/web/20260511064631/https://github.com/Omibranch/gitty)** · 작업 트리의 Git 변경을 스테이징·커밋·푸시 흐름으로 이어 주는 도구다. 반복 명령을 짧게 실행하고 싶을 때 살펴볼 수 있다.
 - **[gsudo](https://gerardog.github.io/gsudo/)** · 현재 터미널에서 관리자 권한이 필요한 명령을 실행할 수 있게 해 준다. 권한 요청이 필요한 개별 작업에 쓰기 좋다.
 - **[PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)** · 객체를 파이프로 넘겨 파일과 시스템 정보를 처리하는 셸이다. 여러 운영체제에서 같은 관리 스크립트를 쓰고 싶을 때 맞는다.
 - **[Scoop](https://scoop.sh/)** · 사용자 폴더에서 개발용 명령줄 도구를 설치하고 버전을 관리한다. 개인 개발 환경을 다시 만들기 좋다.
@@ -837,7 +837,7 @@ API 요청 예제를 저장할 도구와 실제 앱의 요청을 관찰할 도�
 
 ### 게임·게임 플랫폼
 
-- **[Awesome Games](https://github.com/leereilly/games)** · GitHub에 공개된 게임과 게임 관련 프로젝트를 찾아보는 목록이다. 소스를 읽거나 짧은 게임을 발굴하는 데 맞는다. 원문의 다른 동명 항목은 별도의 [게임 목록](https://awesomekalin.github.io/games/)을 가리킨다.
+- **[Awesome Games](https://github.com/leereilly/games)** · GitHub에 공개된 게임과 게임 관련 프로젝트를 찾아보는 목록이다. 소스를 읽거나 짧은 게임을 발굴하는 데 맞는다. 원문의 다른 동명 항목은 별도의 게임 목록(원문이 삭제됨)을 가리킨다.
 - **[Epic Games](https://www.epicgames.com/store/)** · Epic Games Store에서 구매하거나 받은 게임을 설치하고 실행한다. Epic 계정과 라이브러리를 관리하는 용도다.
 - **[Freeciv](https://www.freeciv.org/)** · 연구와 외교, 도시 건설로 문명을 발전시키는 턴제 게임이다. 문명류 규칙을 무료 프로젝트로 경험해 볼 수 있다.
 - **[Gale](https://github.com/Kesomannen/gale)** · Thunderstore 모드와 프로필을 관리한다. 모드 조합을 게임별 또는 멀티플레이 모임별로 나눠 설치하기 좋다.

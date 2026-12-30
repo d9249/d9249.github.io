@@ -166,4 +166,4 @@ Agents-A1의 가장 큰 의미는 에이전트 성능을 **모델 크기 하나�
 
 그래도 방향은 흥미롭다. 에이전트가 점점 더 긴 작업을 맡게 될수록, 단순히 더 큰 모델을 호출하는 것만으로는 부족하다. 어떤 evidence를 봤고, 어떤 action을 했고, 어떤 observation을 받았고, 어떤 verifier가 통과/실패를 말했는지를 데이터 구조로 남기는 능력이 중요해진다. Agents-A1은 그 과정을 35B 공개 모델과 연결했다는 점에서, agentic model training의 다음 기준선을 꽤 선명하게 제시한다.
 
-Sources: https://huggingface.co/papers/2606.30616, https://arxiv.org/abs/2606.30616, https://arxiv.org/html/2606.30616v1, https://internscience.github.io/Agents-A1/, https://github.com/InternScience/Agents-A1, https://huggingface.co/InternScience/Agents-A1, https://huggingface.co/api/models/InternScience/Agents-A1, https://huggingface.co/collections/InternScience/agents-a1, https://modelscope.cn/models/InternScience/Agents-A1
+Sources: https://huggingface.co/papers/2606.30616, https://arxiv.org/abs/2606.30616, https://arxiv.org/html/2606.30616v1, https://internscience.github.io/Sage-A1/, https://github.com/InternScience/Agents-A1, https://huggingface.co/InternScience/Agents-A1, https://huggingface.co/api/models/InternScience/Agents-A1, https://huggingface.co/collections/InternScience/agents-a1, https://modelscope.cn/models/InternScience/Agents-A1

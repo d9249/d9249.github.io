@@ -112,7 +112,7 @@ Docker와 모델 API를 운영할 수 있고, 매일 확인할 산업 브리핑�
 
 [10] https://api.github.com/repos/KKKKhazix/AIHOT/tags?per_page=10 — AIHOT GitHub tags
 
-[11] https://api.github.com/repos/KKKKhazix/AIHOT/releases/latest — AIHOT latest GitHub release
+[11] https://api.github.com/repos/KKKKhazix/AIHOT/releases — AIHOT latest GitHub release
 
 [12] https://api.github.com/repos/KKKKhazix/AIHOT/commits?per_page=5 — AIHOT recent commit history
 

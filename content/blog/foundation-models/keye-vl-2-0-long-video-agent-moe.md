@@ -122,6 +122,6 @@ MOPD는 이 혼합에서 생기는 충돌을 줄이려는 장치다. 논문에 �
 - 요청 소스: [Hugging Face Papers 2606.10651](https://huggingface.co/papers/2606.10651)
 - arXiv: [Kwai Keye-VL-2.0 Technical Report](https://arxiv.org/abs/2606.10651) / [HTML](https://arxiv.org/html/2606.10651)
 - Hugging Face model: [Kwai-Keye/Keye-VL-2.0-30B-A3B](https://huggingface.co/Kwai-Keye/Keye-VL-2.0-30B-A3B)
-- Project page: [kwai-keye.github.io](https://kwai-keye.github.io/)
+- Project page: [kling-keye.github.io](https://kling-keye.github.io/)
 - GitHub: [Kwai-Keye/Keye](https://github.com/Kwai-Keye/Keye)
 - Serving dependencies: [Kwai-Keye/sglang](https://github.com/Kwai-Keye/sglang/tree/keye-vl-v2-30b-release), [Kwai-Keye/DeepGEMM](https://github.com/Kwai-Keye/DeepGEMM/tree/keye_support), [Kwai-Keye/EffectiveKernels](https://github.com/Kwai-Keye/EffectiveKernels)

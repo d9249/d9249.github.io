@@ -125,11 +125,11 @@ REA는 에이전트에게 “소스가 없는 앱도 대충 설명해 보라”�
 
 [2] https://rea.tools
 
-[3] https://raw.githubusercontent.com/morluto/rea/main/docs/installation.md
+[3] https://raw.githubusercontent.com/morluto/rea/3b79af28e80785afce9f5998d8f03289402a1847/docs/installation.md
 
-[4] https://raw.githubusercontent.com/morluto/rea/main/docs/mcp-contracts.md
+[4] https://raw.githubusercontent.com/morluto/rea/3b79af28e80785afce9f5998d8f03289402a1847/docs/mcp-contracts.md
 
-[5] https://raw.githubusercontent.com/morluto/rea/main/docs/javascript-application-workflows.md
+[5] https://raw.githubusercontent.com/morluto/rea/3b79af28e80785afce9f5998d8f03289402a1847/docs/javascript-application-workflows.md
 
 [6] https://raw.githubusercontent.com/morluto/rea/main/SECURITY.md
 
@@ -141,4 +141,4 @@ REA는 에이전트에게 “소스가 없는 앱도 대충 설명해 보라”�
 
 [10] https://rea.tools/first-investigation
 
-[11] https://raw.githubusercontent.com/morluto/rea/main/docs/native-investigation.md
+[11] https://raw.githubusercontent.com/morluto/rea/3b79af28e80785afce9f5998d8f03289402a1847/docs/native-investigation.md

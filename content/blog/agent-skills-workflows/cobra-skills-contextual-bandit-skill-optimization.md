@@ -96,7 +96,7 @@ COBRA-Skills가 주는 운영적 교훈은 “더 많은 skill을 써라”가 �
 [4] https://raw.githubusercontent.com/Jerry-LuP/COBRA-Skills/main/README.md — COBRA-Skills README
 [5] https://api.github.com/repos/Jerry-LuP/COBRA-Skills — COBRA-Skills GitHub metadata
 [6] https://api.github.com/repos/Jerry-LuP/COBRA-Skills/tags — COBRA-Skills GitHub tags
-[7] https://api.github.com/repos/Jerry-LuP/COBRA-Skills/releases/latest — COBRA-Skills GitHub latest release
+[7] https://api.github.com/repos/Jerry-LuP/COBRA-Skills/releases — COBRA-Skills GitHub latest release
 [8] https://raw.githubusercontent.com/Jerry-LuP/COBRA-Skills/main/pyproject.toml — COBRA-Skills package metadata
 [9] https://raw.githubusercontent.com/Jerry-LuP/COBRA-Skills/main/data/README.md — COBRA-Skills benchmark data README
 [10] https://raw.githubusercontent.com/Jerry-LuP/COBRA-Skills/main/THIRD_PARTY_NOTICES.md — COBRA-Skills third-party notices

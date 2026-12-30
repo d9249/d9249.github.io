@@ -146,6 +146,6 @@ Ponytail은 “AI 에이전트에게 미니멀하게 답하라”는 말투 프�
 - [Ponytail README](https://github.com/DietrichGebert/ponytail/blob/main/README.md)
 - [Agent portability documentation](https://github.com/DietrichGebert/ponytail/blob/main/docs/agent-portability.md)
 - [`skills/ponytail/SKILL.md`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)
-- [`ponytail-mcp` README](https://github.com/DietrichGebert/ponytail/blob/main/ponytail-mcp/README.md)
+- [`ponytail-mcp` README](https://github.com/DietrichGebert/ponytail/blob/08e952d7a8057a57ce561ff1330d093fd92eec67/ponytail-mcp/README.md)
 - [Agentic benchmark result, 2026-06-18](https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md)
 - [Ponytail v4.8.0 release](https://github.com/DietrichGebert/ponytail/releases/tag/v4.8.0)
