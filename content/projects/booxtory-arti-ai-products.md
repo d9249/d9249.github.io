@@ -6,7 +6,7 @@ period: "ArtygenSpace / 2024.07 - 2025.07"
 periodOrder: 20250706
 description: "ArtygenSpace에서 1년간 진행한 두 개의 핵심 프로젝트, booxTory와 arti의 AI 개발 경험을 정리한 포트폴리오 허브입니다. booxTory는 웅진씽크빅과 공동 개발한 독서 AI 제품이고, arti는 booxTory의 AI 엔진입니다."
 metrics:
-  - "2 Product Projects"
+  - "웅진씽크빅 공동 개발"
   - "booxTory Best of Innovation"
   - "arti CES 2025 혁신상"
 stack:
