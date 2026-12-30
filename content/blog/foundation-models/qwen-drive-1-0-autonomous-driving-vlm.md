@@ -21,7 +21,7 @@ draft: false
 
 <figure style="margin: 1.8rem 0;">
   <img
-    src="/images/blog/qwen-drive-1-0-unified-architecture.png"
+    src="/images/blog/qwen-drive-1-0-unified-architecture.webp"
     alt="공유 비전 인코더와 VLM에서 텍스트 응답, 외부 BEV 인지 헤드, Planning Expert가 각각 3D 인지와 미래 자차 궤적을 생성하는 Qwen-Drive-1.0 공식 구조도"
     style="width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto;"
   />

@@ -18,9 +18,9 @@ draft: false
 이 글은 새로운 single benchmark나 특정 framework의 성능 보고가 아니라 survey다. 저자들은 foundation model을 둘러싼 Prompt·Context Engineering, 단일 agent의 Harness·Loop Engineering 다음 단계로, 여러 task·agent·공유 자원·실행 상태를 함께 조직하는 **System Intelligence**라는 관점을 제시한다.[1][2] 따라서 “그래프를 쓰면 agent가 좋아진다”는 일반 명제가 아니라, 복잡한 에이전트 운영에서 그래프가 *시스템의 제어·기록·복구 구조*가 될 수 있다는 설계 언어로 읽는 편이 정확하다.
 
 <figure style="margin: 1.8rem 0;">
-  <a href="/images/blog/graph-engineering-system-intelligence-overview.png">
+  <a href="/images/blog/graph-engineering-system-intelligence-overview.webp">
     <img
-      src="/images/blog/graph-engineering-system-intelligence-overview.png"
+      src="/images/blog/graph-engineering-system-intelligence-overview.webp"
       alt="Foundation Model, Prompt Engineering, Context Engineering, Harness Engineering, Loop Engineering, Graph Engineering, Ontology Engineering으로 이어지는 계층과 Model·Individual·System Intelligence 범위를 정리한 Graph Engineering 공식 개요 그림"
       style="width: 100%; max-width: 100%; height: auto; display: block; background: #fff;"
     />

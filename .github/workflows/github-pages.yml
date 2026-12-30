@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -21,6 +26,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.revision || github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -39,15 +46,18 @@ jobs:
         if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: npm ci --prefer-offline --no-audit --no-fund
 
+      - name: Test before deployment
+        run: npm test
+
       - name: Restore Gatsby cache
         uses: actions/cache@v6
         with:
           path: |
             .cache
             node_modules/.cache
-          key: ${{ runner.os }}-node24-gatsby-${{ hashFiles('package-lock.json', 'gatsby-config.js', 'gatsby-node.js', 'gatsby-browser.js', 'gatsby-ssr.js') }}-${{ github.run_id }}
+          key: ${{ runner.os }}-node24-gatsby-${{ hashFiles('package-lock.json', 'gatsby-config.js', 'gatsby-node.js', 'gatsby-browser.js', 'gatsby-ssr.js', 'plugins/article-media/**') }}-${{ github.run_id }}
           restore-keys: |
-            ${{ runner.os }}-node24-gatsby-${{ hashFiles('package-lock.json', 'gatsby-config.js', 'gatsby-node.js', 'gatsby-browser.js', 'gatsby-ssr.js') }}-
+            ${{ runner.os }}-node24-gatsby-${{ hashFiles('package-lock.json', 'gatsby-config.js', 'gatsby-node.js', 'gatsby-browser.js', 'gatsby-ssr.js', 'plugins/article-media/**') }}-
             ${{ runner.os }}-node24-gatsby-
 
       - name: Build Gatsby

@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import AwardSheet from "../components/AwardSheet";
 import InlineEvidenceViewer from "../components/InlineEvidenceViewer";
 import Layout from "../components/Layout";
@@ -187,12 +188,10 @@ const AwardsPage = () => {
 
 export default AwardsPage;
 
-export const Head = () => (
-  <>
-    <title>Awards</title>
-    <meta
-      name="description"
-      content="이상민의 CES, 장관상, 논문경진대회 수상과 학회 우수 논문 선정 기록입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Awards"
+    description="이상민의 CES, 장관상, 논문경진대회 수상과 학회 우수 논문 선정 기록입니다."
+  />
 );

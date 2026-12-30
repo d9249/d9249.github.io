@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import CategoryNav from "../components/CategoryNav";
 import Layout from "../components/Layout";
@@ -34,14 +35,12 @@ const BlogTagTemplate = ({ data, pageContext }) => {
 
 export default BlogTagTemplate;
 
-export const Head = ({ pageContext }) => (
-  <>
-    <title>#{pageContext.tag}</title>
-    <meta
-      name="description"
-      content={`${pageContext.tag} 태그가 붙은 블로그 글 목록입니다.`}
-    />
-  </>
+export const Head = ({ location, pageContext }) => (
+  <PageHead
+    location={location}
+    title={`#${pageContext.tag}`}
+    description={`${pageContext.tag} 태그가 붙은 블로그 글 목록입니다.`}
+  />
 );
 
 export const query = graphql`

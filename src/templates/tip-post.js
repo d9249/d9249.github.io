@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql, Link } from "gatsby";
 import BlogArticleBody from "../components/BlogArticleBody";
 import Layout from "../components/Layout";
@@ -140,11 +141,13 @@ const TipPostTemplate = ({ data, pageContext }) => {
 
 export default TipPostTemplate;
 
-export const Head = ({ data }) => (
-  <>
-    <title>{data.tip.frontmatter.title}</title>
-    <meta name="description" content={data.tip.frontmatter.description} />
-  </>
+export const Head = ({ location, data }) => (
+  <PageHead
+    location={location}
+    title={data.tip.frontmatter.title}
+    description={data.tip.frontmatter.description}
+    type="article"
+  />
 );
 
 export const query = graphql`

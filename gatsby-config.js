@@ -37,6 +37,14 @@ module.exports = {
         ],
       },
     },
-    "gatsby-plugin-sitemap",
+    "article-media",
+    {
+      resolve: "gatsby-plugin-sitemap",
+      options: {
+        excludes: require("./src/data/legacy-redirects.json").map(
+          ({ from }) => from,
+        ),
+      },
+    },
   ],
 };
