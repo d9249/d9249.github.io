@@ -15,7 +15,7 @@ draft: false
 
 RAG와 semantic search를 실제 제품으로 만들면, 가장 먼저 부딪히는 병목은 “모든 문서 벡터와 query 벡터를 매번 비교할 수는 없다”는 점이다. 문서가 수천 개일 때는 brute-force scan도 충분하지만, 수백만·수십억 벡터로 커지면 검색 latency와 비용이 곧 제품의 한계가 된다.
 
-Victoria Slocum의 HNSW 설명 포스트는 이 문제를 좋은 비유로 압축한다. **Hierarchical Navigable Small World(HNSW)**는 위쪽 layer에서 비행기처럼 멀리 점프하고, 중간 layer에서 기차처럼 지역을 좁힌 뒤, 가장 아래 layer에서 자전거처럼 근처를 촘촘히 찾는 구조다. 그래서 HNSW는 단순한 “빠른 인덱스 옵션”이 아니라, 벡터 DB가 recall, latency, memory를 교환하는 핵심 제어면에 가깝다.
+Victoria Slocum의 HNSW 설명 포스트는 이 문제를 좋은 비유로 압축한다. <strong>Hierarchical Navigable Small World(HNSW)</strong>는 위쪽 layer에서 비행기처럼 멀리 점프하고, 중간 layer에서 기차처럼 지역을 좁힌 뒤, 가장 아래 layer에서 자전거처럼 근처를 촘촘히 찾는 구조다. 그래서 HNSW는 단순한 “빠른 인덱스 옵션”이 아니라, 벡터 DB가 recall, latency, memory를 교환하는 핵심 제어면에 가깝다.
 
 ![Victoria Slocum HNSW explanation infographic](/images/blog/hnsw-vector-search-linkedin-infographic.webp)
 

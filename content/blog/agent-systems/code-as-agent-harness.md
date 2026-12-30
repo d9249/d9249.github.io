@@ -14,7 +14,7 @@ tags:
 draft: false
 ---
 
-코딩 에이전트 논의는 자주 “모델이 코드를 얼마나 잘 쓰는가”로 시작한다. 하지만 **`Code as Agent Harness: Toward Executable, Verifiable, and Stateful Agent Systems`**는 질문을 한 단계 위로 올린다. 코드는 더 이상 에이전트가 마지막에 뱉는 산출물만이 아니라, 에이전트가 추론하고, 행동하고, 환경을 모델링하고, 검증을 받는 **운영 기판**이라는 것이다.
+코딩 에이전트 논의는 자주 “모델이 코드를 얼마나 잘 쓰는가”로 시작한다. 하지만 <strong>`Code as Agent Harness: Toward Executable, Verifiable, and Stateful Agent Systems`</strong>는 질문을 한 단계 위로 올린다. 코드는 더 이상 에이전트가 마지막에 뱉는 산출물만이 아니라, 에이전트가 추론하고, 행동하고, 환경을 모델링하고, 검증을 받는 **운영 기판**이라는 것이다.
 
 이 논문은 새로운 단일 모델이나 벤치마크를 제안하는 글이라기보다, 최근 agentic AI 시스템에서 흩어져 있던 설계 패턴을 “code as harness”라는 축으로 재정렬한 survey다. LLM 주변의 tool, sandbox, memory, validator, permission boundary, execution loop, feedback channel이 어떻게 코드 중심의 하네스로 묶이는지 정리한다.
 
@@ -102,9 +102,9 @@ draft: false
 
 ## 공개된 근거에서 확인되는 점
 
-arXiv metadata 기준 이 논문은 2026년 5월 18일 제출된 `cs.CL`, `cs.AI` 분야 survey이며, 제목은 **`Code as Agent Harness`**다. HTML 버전은 Figure 1부터 Figure 12까지 taxonomy, interface, planning, memory, tool use, PEV loop, adaptive harness optimization, multi-agent scaling, application domains를 시각적으로 정리한다.
+arXiv metadata 기준 이 논문은 2026년 5월 18일 제출된 `cs.CL`, `cs.AI` 분야 survey이며, 제목은 <strong>`Code as Agent Harness`</strong>다. HTML 버전은 Figure 1부터 Figure 12까지 taxonomy, interface, planning, memory, tool use, PEV loop, adaptive harness optimization, multi-agent scaling, application domains를 시각적으로 정리한다.
 
-공식 companion repository와 project page도 함께 공개되어 있다. 저장소 이름은 **`YennNing/Awesome-Code-as-Agent-Harness-Papers`**이고, README는 이 저장소가 논문을 보조하는 paper list라고 설명한다. 즉 이 저장소는 runnable agent framework라기보다, 논문 taxonomy에 맞춰 대표 연구들을 계속 모으는 curated reading map에 가깝다. 새로 확인되는 project page는 paper, arXiv, GitHub 링크와 함께 “3 connected layers”, “6+ application areas”, “102 PDF pages”, “450+ cited work”라는 survey scope를 전면에 둔다.
+공식 companion repository와 project page도 함께 공개되어 있다. 저장소 이름은 <strong>`YennNing/Awesome-Code-as-Agent-Harness-Papers`</strong>이고, README는 이 저장소가 논문을 보조하는 paper list라고 설명한다. 즉 이 저장소는 runnable agent framework라기보다, 논문 taxonomy에 맞춰 대표 연구들을 계속 모으는 curated reading map에 가깝다. 새로 확인되는 project page는 paper, arXiv, GitHub 링크와 함께 “3 connected layers”, “6+ application areas”, “102 PDF pages”, “450+ cited work”라는 survey scope를 전면에 둔다.
 
 2026년 6월 25일 현재 확인 가능한 공개 표면은 다음과 같다.
 

@@ -85,7 +85,7 @@ Pangolin의 좋은 점은 네트워크 장비나 cloud VPN product를 바꾸는 
 
 ## 내 판단
 
-Pangolin은 Tailscale을 대체하는 가벼운 mesh VPN만 찾는 사람보다, **“self-hosted service를 공개/비공개 resource로 나누고 identity 기반으로 통제하고 싶다”**는 운영자에게 더 잘 맞는다. WireGuard와 reverse proxy를 조합하는 것은 가능하지만, SSO/RBAC·access policy·health·site connector 운영을 각각 연결하는 비용이 빠르게 커지기 때문이다.
+Pangolin은 Tailscale을 대체하는 가벼운 mesh VPN만 찾는 사람보다, <strong>“self-hosted service를 공개/비공개 resource로 나누고 identity 기반으로 통제하고 싶다”</strong>는 운영자에게 더 잘 맞는다. WireGuard와 reverse proxy를 조합하는 것은 가능하지만, SSO/RBAC·access policy·health·site connector 운영을 각각 연결하는 비용이 빠르게 커지기 때문이다.
 
 반대로 public IP와 domain을 운영하기 어렵거나, private network 전체를 단순히 mesh VPN에 붙이는 목적이라면 더 단순한 도구가 낫다. Pangolin은 편한 자동화 레이어를 제공하지만, Internet edge와 권한 모델을 책임지는 플랫폼이라는 전제를 받아들일 때 가치가 가장 크다.
 

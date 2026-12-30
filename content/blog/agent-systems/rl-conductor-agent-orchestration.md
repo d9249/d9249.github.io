@@ -16,7 +16,7 @@ draft: false
 
 LLM 에이전트 시스템에서 점점 더 중요한 질문은 "어떤 모델이 제일 강한가"가 아니다. 이미 실무 환경에는 GPT, Claude, Gemini, 오픈 모델, 검색, 코드 실행, 사내 도구가 함께 들어온다. 병목은 단일 모델의 순수 추론 능력만이 아니라, **이 서로 다른 지능을 어떤 순서와 역할로 묶을 것인가**로 이동한다.
 
-Sakana AI의 **`Learning to Orchestrate Agents in Natural Language with the Conductor`**는 이 문제를 꽤 직접적으로 다룬다. 논문은 7B Conductor 모델을 reinforcement learning으로 학습해, 문제를 직접 풀기보다 여러 worker LLM에게 줄 자연어 subtask, 모델 선택, 그리고 worker 간 communication topology를 설계하게 만든다. OpenReview 기준 ICLR 2026 Poster로 공개되어 있고, arXiv v5는 2026년 5월 6일 개정판이다.
+Sakana AI의 <strong>`Learning to Orchestrate Agents in Natural Language with the Conductor`</strong>는 이 문제를 꽤 직접적으로 다룬다. 논문은 7B Conductor 모델을 reinforcement learning으로 학습해, 문제를 직접 풀기보다 여러 worker LLM에게 줄 자연어 subtask, 모델 선택, 그리고 worker 간 communication topology를 설계하게 만든다. OpenReview 기준 ICLR 2026 Poster로 공개되어 있고, arXiv v5는 2026년 5월 6일 개정판이다.
 
 핵심은 단순한 router가 아니다. Conductor는 "이 문제는 GPT-5에게", "저 문제는 Claude에게"처럼 한 번 고르는 classifier가 아니라, 최대 5단계의 협업 workflow를 생성한다. 쉬운 지식 문제에는 한두 모델만 쓰고, 어려운 coding 문제에는 planner, coder, verifier에 가까운 역할을 여러 모델에 나눠 준다. Sakana AI 공식 글의 표현을 빌리면, 사람이 하던 prompt engineering과 multi-agent workflow design을 모델이 자연어로 배우게 한 실험이다.
 

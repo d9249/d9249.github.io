@@ -121,13 +121,13 @@ const BlogPostTemplate = ({ data, pageContext }) => {
               <div className="source-card post-sources-card">
                 <div className="meta">Sources</div>
                 <div className="post-source-list">
-                  {postSources.map((source, index) => (
+                  {postSources.map((source) => (
                     <a
-                      key={source.href}
-                      id={`post-source-${index + 1}`}
+                      key={source.number}
+                      id={`post-source-${source.number}`}
                       href={source.href}
                     >
-                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <span>{String(source.number).padStart(2, "0")}</span>
                       <strong>{source.label}</strong>
                       <code>{source.href}</code>
                     </a>

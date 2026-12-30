@@ -17,7 +17,7 @@ draft: false
 
 LLM에게 데이터베이스를 붙이면 곧바로 BI 에이전트가 되는 것처럼 보일 때가 많다. 하지만 실제 현장에서는 SQL을 _쓸 수 있느냐_ 보다, **그 SQL이 조직의 의미 체계를 제대로 반영하느냐**가 훨씬 더 어렵다. 같은 `revenue`라도 어떤 테이블을 기준으로 보고, 어떤 join 경로를 허용하고, 어떤 계산식을 표준으로 삼고, 어떤 객체는 아예 접근시키지 않을지를 정하지 않으면 모델은 문법적으로 그럴듯한 쿼리를 내놓아도 비즈니스적으로는 틀린 답을 만든다.
 
-`Canner/WrenAI`가 흥미로운 이유는 바로 이 문제를 정면으로 다룬다는 점이다. 이 프로젝트는 자신을 단순한 text-to-SQL 앱이 아니라 **"The open context layer that gives AI agents grounded, governed SQL across 20+ data sources"**라고 정의한다. 다시 말해 핵심은 SQL 생성기 자체보다, **에이전트와 데이터 웨어하우스 사이에 semantic layer, memory, governed access, reusable project structure를 끼워 넣는 것**에 있다.
+`Canner/WrenAI`가 흥미로운 이유는 바로 이 문제를 정면으로 다룬다는 점이다. 이 프로젝트는 자신을 단순한 text-to-SQL 앱이 아니라 <strong>"The open context layer that gives AI agents grounded, governed SQL across 20+ data sources"</strong>라고 정의한다. 다시 말해 핵심은 SQL 생성기 자체보다, **에이전트와 데이터 웨어하우스 사이에 semantic layer, memory, governed access, reusable project structure를 끼워 넣는 것**에 있다.
 
 내가 보기에 WrenAI의 진짜 포인트는 “LLM이 SQL을 잘 쓰게 하자”가 아니다. 더 중요한 것은 **여러 에이전트와 여러 툴이 같은 데이터 의미를 공유하도록 만드는 운영 계층**을 오픈소스로 제품화했다는 점이다. 최근의 agent stack에서 검색용 context layer가 중요해졌듯, 데이터 질의에서도 raw schema 위에 바로 에이전트를 올리는 대신 **context-first query plane**을 따로 두겠다는 발상이다.
 
@@ -125,7 +125,7 @@ WrenAI는 이 과정을 프롬프트 엔지니어링으로 수습하지 않고, 
 
 또 하나 실용적인 지점은 **memory를 query learning plane으로 넣었다는 점**이다. 많은 text-to-SQL 시스템이 매 질문을 stateless하게 처리하는데, WrenAI는 schema retrieval과 confirmed NL→SQL pair recall을 공식 기능으로 넣었다. 이는 RAG를 얹은 SQL assistant와 비슷해 보이지만, 더 정확히는 **semantic layer 위에서 동작하는 query memory**에 가깝다. 특히 팀이 반복적으로 비슷한 metric 질문을 던지는 환경에서는 이 차이가 꽤 커질 수 있다.
 
-에이전트 통합 전략도 좋다. README가 가장 빠른 설치 경로로 `npx skills add ...`를 제시하고, LangChain toolkit이 `system_prompt()`까지 함께 제공하는 것은 단순 convenience를 넘는다. 프로젝트가 **"사람이 제품을 쓰는 법"보다 "에이전트가 제품을 operational substrate로 쓰는 법"**을 더 앞에 놓고 있다는 신호다. 최근 agentic tooling에서 이런 시점 전환은 생각보다 중요하다.
+에이전트 통합 전략도 좋다. README가 가장 빠른 설치 경로로 `npx skills add ...`를 제시하고, LangChain toolkit이 `system_prompt()`까지 함께 제공하는 것은 단순 convenience를 넘는다. 프로젝트가 <strong>"사람이 제품을 쓰는 법"보다 "에이전트가 제품을 operational substrate로 쓰는 법"</strong>을 더 앞에 놓고 있다는 신호다. 최근 agentic tooling에서 이런 시점 전환은 생각보다 중요하다.
 
 물론 한계도 있다. 첫째, semantic layer 구축 비용은 공짜가 아니다. MDL을 잘 정의하려면 결국 조직이 자기 metric과 관계를 어느 정도 명시적으로 합의해야 한다. 둘째, 20+ connector 지원은 매력적이지만 실제 운영에서는 datasource별 인증·권한·성능·SQL dialect 차이를 계속 관리해야 한다. 셋째, multi-license 구조와 fast-moving package split은 엔터프라이즈 도입 시 버전/정책 확인을 더 꼼꼼히 하게 만든다.
 

@@ -18,7 +18,7 @@ AI 연구 에이전트를 이야기할 때 가장 헷갈리는 지점은 “논�
 
 `NatureBench: Can Coding Agents Match the Published SOTA of Nature-Family Papers?`는 이 차이를 정면으로 벤치마크화한다. 논문은 Nature 계열 저널의 peer-reviewed 논문에서 추출한 **90개 과학 ML 과제**를 컨테이너 환경으로 만들고, 에이전트에게 원 논문의 방법은 숨긴 채 데이터와 과제 설명만 제공한다. 목표는 재현이 아니라 **발견**이다. 에이전트가 스스로 방법을 선택해 원 논문이 보고한 SOTA 점수에 도달하거나 이를 넘어설 수 있는지 본다.
 
-결과는 꽤 냉정하다. 10개 frontier coding-agent 설정을 웹 검색 비활성화, 과제당 4시간 budget으로 평가했을 때, 가장 강한 Claude Opus 4.7 + Claude Code 조합도 `g > 0.1` 기준 Surpass-SOTA는 **17.8%**, `g >= 0` 기준 Match-SOTA는 **47.8%**에 그쳤다. NatureBench의 핵심 메시지는 “에이전트가 코드를 못 짠다”가 아니라, **과학 문제에서 올바른 방법 계열을 고르고 충분히 깊게 실행하는 능력이 아직 부족하다**는 쪽에 가깝다.
+결과는 꽤 냉정하다. 10개 frontier coding-agent 설정을 웹 검색 비활성화, 과제당 4시간 budget으로 평가했을 때, 가장 강한 Claude Opus 4.7 + Claude Code 조합도 `g > 0.1` 기준 Surpass-SOTA는 **17.8%**, `g >= 0` 기준 Match-SOTA는 <strong>47.8%</strong>에 그쳤다. NatureBench의 핵심 메시지는 “에이전트가 코드를 못 짠다”가 아니라, **과학 문제에서 올바른 방법 계열을 고르고 충분히 깊게 실행하는 능력이 아직 부족하다**는 쪽에 가깝다.
 
 <figure style="margin: 1.8rem 0;">
   <a href="/images/blog/naturebench-overview.webp">

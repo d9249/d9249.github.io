@@ -48,7 +48,7 @@ Headroom의 핵심은 “큰 맥락을 LLM에 그대로 밀어 넣지 말고, �
 
 ## 설치와 첫 사용법
 
-공식 README와 `pyproject.toml` 기준 Python 패키지명은 **`headroom-ai`**이고, 설치 후 실행 명령이 `headroom`이다.
+공식 README와 `pyproject.toml` 기준 Python 패키지명은 <strong>`headroom-ai`</strong>이고, 설치 후 실행 명령이 `headroom`이다.
 
 ```bash
 pip install "headroom-ai[all]"          # Python, 전체 extras

@@ -17,7 +17,7 @@ draft: false
 
 엔터프라이즈 AI 에이전트가 잘 안착하지 못하는 이유를 모델 성능 부족으로만 설명하기는 어렵다. 이미 모델은 코드를 쓰고, PR을 리뷰하고, 간단한 풀스택 앱을 빠르게 만들 수 있다. 그런데 실제 조직의 Jira epic은 여전히 잘 움직이지 않고, 운영 사고를 해결하는 데 필요한 맥락은 여전히 사람 머릿속에 남아 있다.
 
-AI Engineer 채널의 워크숍 영상 **"Demand-Driven Context: A Methodology for Coherent Knowledge Bases Through Agent Failure"**는 이 간극을 정면으로 다룬다. 발표자인 Raj Navakoti는 자신을 IKEA의 delivery and services 도메인에서 일하는 staff software engineer라고 소개하며, 에이전트가 실패하는 지점을 지식 베이스 설계의 입력으로 삼는 **Demand-Driven Context, DDC**를 설명한다.
+AI Engineer 채널의 워크숍 영상 <strong>"Demand-Driven Context: A Methodology for Coherent Knowledge Bases Through Agent Failure"</strong>는 이 간극을 정면으로 다룬다. 발표자인 Raj Navakoti는 자신을 IKEA의 delivery and services 도메인에서 일하는 staff software engineer라고 소개하며, 에이전트가 실패하는 지점을 지식 베이스 설계의 입력으로 삼는 **Demand-Driven Context, DDC**를 설명한다.
 
 이 글의 핵심 해석은 간단하다. DDC는 RAG나 MCP를 더 많이 붙이는 방법론이 아니다. 오히려 "무엇을 문서화해야 하는가"를 사람이 미리 정하지 않고, **실제 work item에서 에이전트가 실패하며 요구한 지식만 큐레이션하는 방식**이다.
 

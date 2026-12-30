@@ -18,7 +18,7 @@ AI 제품의 가격 책정은 전통적인 SaaS보다 훨씬 불안정하다. �
 
 하지만 LLM 기반 제품에서는 같은 가격표라도 원가가 완전히 다르게 움직인다. 일부 사용자가 대부분의 inference 비용을 태울 수 있고, 모델 가격은 계속 바뀌며, 오늘 premium feature였던 기능이 몇 달 뒤에는 기본 기능이 될 수 있다. 고객에게는 token, API call, context length 같은 기술 단위가 낯설지만, 공급자 입장에서는 바로 그 단위가 실제 원가를 만든다.
 
-AI Engineer Europe의 발표 **"Mastering AI Pricing: Flexible & Agile Monetization"**은 이 문제를 Stripe의 관점에서 정리한다. 발표자인 Mayank Pant는 Stripe의 billing solution architect로 자신을 소개하고, 최근 2년간 AI 회사들과 billing/pricing을 다루며 얻은 관찰을 공유한다. 핵심 메시지는 명확하다. AI pricing은 한 번 정하는 가격표가 아니라, **가치 지표와 사용량 원가, 고객 신뢰, 실험 속도를 함께 다루는 제품 설계 문제**가 된다.
+AI Engineer Europe의 발표 <strong>"Mastering AI Pricing: Flexible & Agile Monetization"</strong>은 이 문제를 Stripe의 관점에서 정리한다. 발표자인 Mayank Pant는 Stripe의 billing solution architect로 자신을 소개하고, 최근 2년간 AI 회사들과 billing/pricing을 다루며 얻은 관찰을 공유한다. 핵심 메시지는 명확하다. AI pricing은 한 번 정하는 가격표가 아니라, **가치 지표와 사용량 원가, 고객 신뢰, 실험 속도를 함께 다루는 제품 설계 문제**가 된다.
 
 ## 무엇을 다루는 영상인가
 

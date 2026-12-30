@@ -14,7 +14,7 @@ image: "/images/blog/anthropic-rsi-code-output.webp"
 draft: false
 ---
 
-Anthropic Institute의 **`When AI builds itself`**는 제목만 보면 “재귀적 자기개선이 곧 온다”는 선언처럼 읽히기 쉽다. 하지만 글의 실제 무게중심은 조금 더 운영적이다. Anthropic은 AI가 이미 AI 개발 과정을 가속하고 있으며, 그 결과 인간의 역할이 “직접 실행”에서 “목표 선택, 판단, 검증, 감독”으로 빠르게 이동하고 있다고 주장한다.
+Anthropic Institute의 <strong>`When AI builds itself`</strong>는 제목만 보면 “재귀적 자기개선이 곧 온다”는 선언처럼 읽히기 쉽다. 하지만 글의 실제 무게중심은 조금 더 운영적이다. Anthropic은 AI가 이미 AI 개발 과정을 가속하고 있으며, 그 결과 인간의 역할이 “직접 실행”에서 “목표 선택, 판단, 검증, 감독”으로 빠르게 이동하고 있다고 주장한다.
 
 핵심은 recursive self-improvement를 과장해서 이미 도착한 사건으로 포장하는 것이 아니다. Anthropic도 “아직 거기에 도달하지 않았고, 필연적이지도 않다”고 선을 긋는다. 대신 공개 벤치마크, Claude Code 사용 데이터, 내부 연구·엔지니어링 사례를 묶어 **AI 연구개발 루프의 어느 부분이 자동화되고 있고, 그 자동화가 조직의 병목을 어디로 옮기는지**를 보여 준다.
 

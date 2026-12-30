@@ -60,7 +60,7 @@ K3 report에서 인상적인 부분은 million-token agentic RL을 model loss만
 
 ### 3. API에서는 reasoning level과 history가 contract다
 
-Kimi API는 OpenAI-compatible Chat Completions에서 `model="kimi-k3"`로 호출한다. K3는 thinking을 끌 수 없으며 top-level `reasoning_effort`에 **`low`·`high`·`max`**를 넣을 수 있고 default는 `max`다. 초기 런치 시점의 “max only” 안내는 현재 문서 기준으로는 더 이상 정확하지 않다.
+Kimi API는 OpenAI-compatible Chat Completions에서 `model="kimi-k3"`로 호출한다. K3는 thinking을 끌 수 없으며 top-level `reasoning_effort`에 <strong>`low`·`high`·`max`</strong>를 넣을 수 있고 default는 `max`다. 초기 런치 시점의 “max only” 안내는 현재 문서 기준으로는 더 이상 정확하지 않다.
 
 multi-turn 및 tool-call loop에서는 이전 assistant message 전체를 다음 request에 그대로 넣어야 한다. `content`만 남기면 reasoning/tool state를 잃을 수 있다. `max_completion_tokens`는 기본 131,072, 최대 1,048,576이며, `temperature=1.0`, `top_p=0.95`, `n=1` 등은 fixed value라 request에서 생략하라고 문서가 안내한다. vision input은 public image URL을 직접 받지 않고 base64 또는 `ms://<file-id>`를 써야 한다.
 

@@ -37,7 +37,7 @@ OSCAR의 핵심 아이디어는 두 축으로 요약된다. 첫째는 생성형 
 
 ### 1) Generative-Discriminative Gap 활용
 
-논문은 LLaVA-1.5-7B가 자유 서술에서는 이미지에 없는 `clock`을 환각하지만, 같은 이미지에 대해 "시계가 있느냐"고 묻는 판별형 질문에는 `No`를 맞히는 사례를 제시한다. 더 정량적으로는 COCO 샘플 500장에 대해 hallucinated object를 검출한 뒤 이를 Yes/No 검증 질문으로 바꿔 다시 묻는 방식으로 self-verification을 수행했고, 그 결과 CHAIR S가 **49.0% → 36.0%**, CHAIR I가 **14.3% → 9.3%**로 내려간다고 보고한다. 생성은 흔들려도, 특정 객체 존재 여부를 확인하는 판별은 더 안정적이라는 뜻이다.
+논문은 LLaVA-1.5-7B가 자유 서술에서는 이미지에 없는 `clock`을 환각하지만, 같은 이미지에 대해 "시계가 있느냐"고 묻는 판별형 질문에는 `No`를 맞히는 사례를 제시한다. 더 정량적으로는 COCO 샘플 500장에 대해 hallucinated object를 검출한 뒤 이를 Yes/No 검증 질문으로 바꿔 다시 묻는 방식으로 self-verification을 수행했고, 그 결과 CHAIR S가 **49.0% → 36.0%**, CHAIR I가 <strong>14.3% → 9.3%</strong>로 내려간다고 보고한다. 생성은 흔들려도, 특정 객체 존재 여부를 확인하는 판별은 더 안정적이라는 뜻이다.
 
 ### 2) MCTS 기반 sentence-level 탐색
 

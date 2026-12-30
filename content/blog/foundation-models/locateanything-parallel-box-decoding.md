@@ -15,7 +15,7 @@ draft: false
 
 비전-언어 모델이 “이미지 안의 무엇을 어디에 있는가”까지 다루려면 결국 언어와 좌표 사이를 오가야 한다. 최근 VLM들은 객체 탐지, 문서 레이아웃, GUI grounding, OCR 위치 추정, referring expression comprehension을 모두 텍스트 입출력 문제처럼 다루려 한다. 하지만 이 방식에는 불편한 병목이 있다. 박스 하나는 본질적으로 `(x1, y1, x2, y2)`가 함께 움직이는 2D 기하 구조인데, 많은 generative grounding 모델은 이를 여러 좌표 토큰으로 쪼개 순차 생성한다.
 
-NVIDIA Research의 **LocateAnything**은 이 병목을 정면으로 겨냥한다. 논문과 프로젝트 페이지가 내세우는 핵심은 **Parallel Box Decoding(PBD)**이다. 좌표를 `x1 → y1 → x2 → y2`처럼 하나씩 뽑는 대신, 박스나 포인트를 하나의 atomic geometric unit으로 보고 한 번에 병렬 예측한다. 그래서 이 글의 관전 포인트는 “또 다른 object detection 모델”이 아니라, **VLM 기반 localization을 더 빠르고 더 기하적으로 일관된 decoding 문제로 바꿀 수 있는가**다.
+NVIDIA Research의 **LocateAnything**은 이 병목을 정면으로 겨냥한다. 논문과 프로젝트 페이지가 내세우는 핵심은 <strong>Parallel Box Decoding(PBD)</strong>이다. 좌표를 `x1 → y1 → x2 → y2`처럼 하나씩 뽑는 대신, 박스나 포인트를 하나의 atomic geometric unit으로 보고 한 번에 병렬 예측한다. 그래서 이 글의 관전 포인트는 “또 다른 object detection 모델”이 아니라, **VLM 기반 localization을 더 빠르고 더 기하적으로 일관된 decoding 문제로 바꿀 수 있는가**다.
 
 공개 bundle도 비교적 넓다. arXiv paper와 NVIDIA project page, `NVlabs/Eagle/Embodied` 코드, Hugging Face `nvidia/LocateAnything-3B` 모델, 데모 Space가 함께 제공된다. 다만 모델 license는 NVIDIA License 기반의 비상업 연구·평가용이고, 대규모 학습 데이터셋은 통계와 data engine 설명은 공개됐지만 project page 기준으로 dataset은 아직 incoming 상태다. 즉 실험을 읽을 때는 “논문+모델+코드는 나와 있지만, 전체 데이터 재현성은 아직 제한된 release”로 보는 편이 안전하다.
 

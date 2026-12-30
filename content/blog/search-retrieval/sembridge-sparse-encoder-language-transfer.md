@@ -17,9 +17,9 @@ Sparse retrieval은 RAG 시스템에서 여전히 매력적이다. Dense retriev
 
 그런데 sparse encoder를 영어 밖으로 가져가면 구조적인 문제가 생긴다. Dense model은 연속 latent space에서 언어 간 의미가 어느 정도 섞일 수 있지만, sparse encoder는 **출력 공간 자체가 vocabulary**다. 영어 중심 vocabulary에 한국어·중국어·아랍어 token이 거의 없다면, target language term에 중요도를 줄 차원 자체가 부족하다. 단순 fine-tuning만으로는 “한국어 검색어를 영어 vocabulary 위에 어떻게 표시할 것인가”라는 병목을 피하기 어렵다.
 
-arXiv `2605.26002`의 **SemBridge: Language Transfer in Sparse Encoders via Multilingual Semantic Bridges**는 이 문제를 model architecture가 아니라 **target tokenizer embedding 초기화** 문제로 재정의한다. 핵심 아이디어는 간단하다. 영어 sparse encoder가 이미 학습한 source vocabulary embedding을 버리지 말고, multilingual dense embedding model을 semantic bridge로 써서 target-language token을 source token들의 sparse weighted combination으로 초기화한다.
+[arXiv 2605.26002](https://arxiv.org/abs/2605.26002v1)의 **SemBridge: Language Transfer in Sparse Encoders via Multilingual Semantic Bridges**는 이 문제를 model architecture가 아니라 **target tokenizer embedding 초기화** 문제로 재정의한다. 핵심 아이디어는 간단하다. 영어 sparse encoder가 이미 학습한 source vocabulary embedding을 버리지 말고, multilingual dense embedding model을 semantic bridge로 써서 target-language token을 source token들의 sparse weighted combination으로 초기화한다.
 
-논문 기준 SemBridge는 2026년 5월 25일 제출된 cs.IR preprint이며, 저자는 Korea University와 University of Amsterdam 소속의 Seongtae Hong, Youngjoon Jang, Jia-Heui Ju, Hyeonseok Moon, Heuiseok Lim이다. 실험은 Arabic, Chinese, Hindi, Korean, Russian 다섯 언어와 네 sparse encoder(`splade-v3`, `Splade_PP_en_v1`, `opensearch-neural-sparse-encoding-v1`, `granite-embedding-30m-sparse`)를 대상으로 한다. 평가에는 WebFAQ와 MIRACL, 지표는 nDCG@10과 FLOPS가 사용된다.
+논문 기준 SemBridge는 2026년 5월 25일 제출된 cs.IR preprint이며, 저자는 Korea University와 University of Amsterdam 소속의 Seongtae Hong, Youngjoon Jang, Jia-Huei Ju, Hyeonseok Moon, Heuiseok Lim이다. 실험은 Arabic, Chinese, Hindi, Korean, Russian 다섯 언어와 네 sparse encoder(`splade-v3`, `Splade_PP_en_v1`, `opensearch-neural-sparse-encoding-v1`, `granite-embedding-30m-sparse`)를 대상으로 한다. 평가에는 WebFAQ와 MIRACL, 지표는 nDCG@10과 FLOPS가 사용된다.
 
 ## 왜 sparse encoder의 다국어 이전은 어렵나
 
@@ -28,6 +28,8 @@ Sparse encoder는 문서나 query를 “vocabulary token별 중요도”로 표�
 논문은 여러 source sparse encoder의 vocabulary 분포를 분석한다. 대부분의 모델에서 non-English token 비중은 매우 작고, 특히 `granite-embedding-30m-sparse`는 Korean token이 2개뿐이라고 보고한다. `splade-v3`도 영어 편향이 크다. 즉 한국어 query를 넣어도 모델이 한국어 token 차원에 충분한 중요도를 줄 수 있는 구조가 애초에 없다.
 
 ![SemBridge token distribution](/images/blog/sembridge-token-distribution.webp)
+
+*Hong 외, [SemBridge 논문 그림 1](https://arxiv.org/html/2605.26002v1#S1.F1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
 
 이 병목을 피하려면 target language tokenizer를 붙여야 한다. 하지만 새 tokenizer의 token embedding을 어떻게 초기화할지가 문제다. Random이나 평균 초기화는 source sparse encoder가 갖고 있던 term weighting 지식을 거의 보존하지 못한다. 표면 문자열 overlap에 의존하는 방법도 script가 다른 언어에서는 약하다. SemBridge는 여기서 “문자열이 닮았는가”가 아니라 “multilingual dense space에서 의미가 닮았는가”를 기준으로 source token을 골라 온다.
 
@@ -45,6 +47,8 @@ SemBridge는 target tokenizer를 기존 sparse encoder에 붙일 때 embedding m
    Target token 하나를 모든 source token의 평균으로 만들면 noise가 너무 많다. SemBridge는 similarity vector에 Entmax를 적용해 소수의 core synonym만 남긴다. 논문은 기본적으로 `alpha = 4`를 사용해 높은 sparsity를 둔다. 최종 target embedding은 선택된 source embedding들의 weighted sum으로 초기화된다.
 
 ![SemBridge initialization overview](/images/blog/sembridge-initialization-overview.webp)
+
+*Hong 외, [SemBridge 논문 그림 2](https://arxiv.org/html/2605.26002v1#S3.F2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
 
 이 설계가 중요한 이유는 architecture를 바꾸지 않는다는 점이다. Embedding dimension은 source sparse encoder와 동일하게 유지되고, target tokenizer vocabulary만 확장 또는 교체된다. 따라서 기존 sparse encoder의 retrieval capability를 최대한 보존하면서 target language query/document를 받을 수 있다.
 
@@ -73,6 +77,8 @@ SemBridge는 이 구간에서 강하게 차이를 만든다. 예를 들어 `spla
 
 ![SemBridge zero-shot sparsity ablation](/images/blog/sembridge-zero-shot-sparsity-ablation.webp)
 
+*Hong 외, [SemBridge 논문 그림 4](https://arxiv.org/html/2605.26002v1#S5.F4) · WebFAQ와 MIRACL 결과 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
+
 위 그림은 Entmax sparsity level `alpha`를 바꿨을 때의 zero-shot 성능을 보여 준다. Softmax에 해당하는 `alpha = 1`은 모든 source token에 weight를 나눠 주므로 semantic noise를 함께 가져오기 쉽다. `alpha >= 2`부터는 sparse weighting이 들어가면서 성능이 안정적으로 올라가고, 논문은 `alpha = 3, 4`가 FOCUS/OFA보다 강한 구간을 보인다고 해석한다. 단, 너무 sparse하면 의미 단서를 버릴 수 있으므로 언어·tokenizer별 adaptive sparsity는 후속 과제로 남는다.
 
 ## 결과 2: fine-tuning 후에도 초기화의 흔적은 남는다
@@ -89,9 +95,13 @@ Table 2에서 `splade-v3`의 fine-tuned 평균 nDCG@10은 WebFAQ 기준 SemBridg
 
 ![SemBridge training loss trajectories](/images/blog/sembridge-training-loss-trajectories.webp)
 
+*Hong 외, [SemBridge 논문 그림 3](https://arxiv.org/html/2605.26002v1#S4.F3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
+
 Efficiency 관점도 중요하다. Sparse retrieval은 성능만 높으면 되는 것이 아니라, inverted index에서 실제로 얼마나 sparse하게 검색되는지가 운영 비용과 latency에 직결된다. 논문은 MIRACL dev set의 Chinese 실험에서 FLOPS와 nDCG@10 trade-off를 비교한다. FOCUS는 FLOPS가 과도하게 높고, Gaussian 계열은 FLOPS는 낮지만 성능이 불안정하다. SemBridge는 높은 nDCG@10과 낮은 FLOPS 사이에서 더 좋은 균형을 보인다고 보고한다.
 
 ![SemBridge efficiency trade-off](/images/blog/sembridge-efficiency-tradeoff.webp)
+
+*Hong 외, [SemBridge 논문 그림 5](https://arxiv.org/html/2605.26002v1#S6.F5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
 
 이 지점이 SemBridge의 제품적 의미다. 다국어 검색기를 만들 때 dense retriever만 쓰면 언어 이전은 쉬울 수 있지만 inverted index compatibility와 term-level interpretability를 잃기 쉽다. 반대로 sparse retriever를 그대로 쓰면 target language vocabulary 병목이 생긴다. SemBridge는 sparse retrieval의 운영 장점을 유지하면서, target language 초기화를 더 의미 있게 만드는 중간 경로다.
 
@@ -102,6 +112,8 @@ Efficiency 관점도 중요하다. Sparse retrieval은 성능만 높으면 되�
 FOCUS는 `ani`, `##asa` 같은 무의미한 subword나 문맥상 어긋난 token을 고르는 경우가 있고, OFA는 `family`, `maison`처럼 일부 개선된 결과를 보이지만 Arabic에서 `israel`, Chinese에서 `hush`처럼 불안정한 alignment도 나온다. 반면 SemBridge는 `home`, `house`, `casa`, `maison`처럼 핵심 의미가 더 가까운 source token을 일관되게 고른다. `alpha = 2`는 `dwelling`, `households`처럼 넓은 문맥 단서도 포함하고, `alpha = 4`는 더 좁은 core synonym 중심으로 noise를 줄인다.
 
 ![SemBridge qualitative home-token comparison](/images/blog/sembridge-home-token-qualitative.webp)
+
+*Hong 외, [SemBridge 논문 표 3](https://arxiv.org/html/2605.26002v1#S6.T3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*
 
 이 분석은 숫자보다 더 중요한 메시지를 준다. Sparse encoder의 다국어 이전은 단순히 embedding matrix를 채우는 작업이 아니다. Target token 하나하나가 source sparse model이 이미 배운 semantic term space에서 어느 좌표를 차지해야 하는지 정하는 작업이다. SemBridge는 multilingual dense model을 이 좌표 찾기의 중간 번역기로 쓴다.
 

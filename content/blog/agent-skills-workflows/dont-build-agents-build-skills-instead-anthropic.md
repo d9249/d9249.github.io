@@ -14,7 +14,7 @@ tags:
 draft: false
 ---
 
-에이전트가 실제 업무에 들어오기 시작하면서 질문의 중심이 조금 바뀌고 있다. 작년까지의 질문이 “언제 agent를 만들 것인가”였다면, 이제는 “모든 도메인마다 agent를 다시 만들어야 하는가”에 가깝다. Anthropic의 Barry Zhang과 Mahesh Murag가 AI Engineer에서 발표한 **`Don't Build Agents, Build Skills Instead`**는 이 변화를 매우 직접적으로 말한다. 더 많은 agent scaffolding을 만드는 대신, 재사용 가능한 **domain expertise**를 skill로 포장하자는 것이다.
+에이전트가 실제 업무에 들어오기 시작하면서 질문의 중심이 조금 바뀌고 있다. 작년까지의 질문이 “언제 agent를 만들 것인가”였다면, 이제는 “모든 도메인마다 agent를 다시 만들어야 하는가”에 가깝다. Anthropic의 Barry Zhang과 Mahesh Murag가 AI Engineer에서 발표한 <strong>`Don't Build Agents, Build Skills Instead`</strong>는 이 변화를 매우 직접적으로 말한다. 더 많은 agent scaffolding을 만드는 대신, 재사용 가능한 **domain expertise**를 skill로 포장하자는 것이다.
 
 이 발표는 앞선 Anthropic의 effective agent 논의와 이어진다. agent의 공통 골격은 점점 얇아지고 있다. 모델은 런타임 환경과 결합되고, 파일 시스템과 Bash, Python, API 호출 같은 코드 인터페이스를 통해 다양한 디지털 작업을 수행한다. 그런데 실제 업무에서 남는 병목은 “모델이 충분히 똑똑한가”보다 “처음부터 필요한 절차 지식과 조직 맥락을 갖고 있는가”다. Anthropic은 이 지점을 **Agent Skills**로 풀려고 한다.
 
@@ -34,7 +34,7 @@ draft: false
   ></iframe>
 </div>
 
-영상은 AI Engineer 채널에 2025-12-08 업로드된 약 16분짜리 발표다. YouTube metadata 기준 제목은 **`Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic`**이고, 설명란은 Skills를 “procedural knowledge를 동적으로 로드할 수 있는 minimal form factor”로 소개한다. 공식 chapter는 제공되지 않아, 아래 타임라인은 transcript와 화면 전환을 기준으로 재구성했다.
+영상은 AI Engineer 채널에 2025-12-08 업로드된 약 16분짜리 발표다. YouTube metadata 기준 제목은 <strong>`Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic`</strong>이고, 설명란은 Skills를 “procedural knowledge를 동적으로 로드할 수 있는 minimal form factor”로 소개한다. 공식 chapter는 제공되지 않아, 아래 타임라인은 transcript와 화면 전환을 기준으로 재구성했다.
 
 | 구간 | 발표 내용 | 글에서 보는 포인트 |
 |---|---|---|

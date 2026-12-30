@@ -13,7 +13,7 @@ tags:
 draft: false
 ---
 
-비디오 MLLM이 영상 내용을 잘 요약한다고 해서, 그 답을 검증하기 쉬운 것은 아니다. “요리사가 치즈를 사용한 순간은 언제인가”, “문 앞에 무엇을 놓았는가”, “드론 장면이 나온 모든 구간은 어디인가” 같은 질문에는 무엇(what)뿐 아니라 **어느 시간대(when)**가 답의 일부가 된다. 특히 긴 영상에서는 비슷한 장면이 반복되고, 근거가 한 번이 아니라 여러 구간에 흩어질 수 있다. 그때 자연어 답만 내놓는 모델은 검색·감사·후속 agent action의 출발점으로 부족하다.
+비디오 MLLM이 영상 내용을 잘 요약한다고 해서, 그 답을 검증하기 쉬운 것은 아니다. “요리사가 치즈를 사용한 순간은 언제인가”, “문 앞에 무엇을 놓았는가”, “드론 장면이 나온 모든 구간은 어디인가” 같은 질문에는 무엇(what)뿐 아니라 <strong>어느 시간대(when)</strong>가 답의 일부가 된다. 특히 긴 영상에서는 비슷한 장면이 반복되고, 근거가 한 번이 아니라 여러 구간에 흩어질 수 있다. 그때 자연어 답만 내놓는 모델은 검색·감사·후속 agent action의 출발점으로 부족하다.
 
 `TimeLens2: Generalist Video Temporal Grounding with Multimodal LLMs`는 이 문제를 video temporal grounding의 일반화 문제로 정의한다. 핵심은 한 모델이 짧은 action clip, 긴 영상의 반복 evidence, question-form query, first-person footage까지 다루며, 답을 하나 이상의 시간 구간으로 반환하게 만드는 것이다. 논문은 temporal evidence를 timestamp 두 개가 아니라 **variable-cardinality interval set**으로 끝까지 취급한다. 데이터 구축, SFT, GRPO reward, 평가가 모두 이 표현을 공유한다.
 
@@ -91,7 +91,7 @@ TimeLens2-93K의 출발점은 34,867개 YouTube video다. 저자들은 1분 미�
   </figcaption>
 </figure>
 
-논문은 tIoU와 Wasserstein을 대체 관계가 아니라 보완 관계로 둔다. tIoU는 정확히 겹친 support를 보상하고, temporal Wasserstein은 아직 겹치지 않은 prediction에도 이동 방향을 준다. 프로젝트 페이지 기준 이 조합은 all-zero-tIoU GRPO group의 **75.8%**에서 informative ordering을 복원했고, constant-reward group 비율을 **13.8%에서 3.6%**로 낮췄으며, within-group reward variance를 **4배** 높였다.
+논문은 tIoU와 Wasserstein을 대체 관계가 아니라 보완 관계로 둔다. tIoU는 정확히 겹친 support를 보상하고, temporal Wasserstein은 아직 겹치지 않은 prediction에도 이동 방향을 준다. 프로젝트 페이지 기준 이 조합은 all-zero-tIoU GRPO group의 <strong>75.8%</strong>에서 informative ordering을 복원했고, constant-reward group 비율을 <strong>13.8%에서 3.6%</strong>로 낮췄으며, within-group reward variance를 **4배** 높였다.
 
 ## 공개된 근거에서 확인되는 점
 

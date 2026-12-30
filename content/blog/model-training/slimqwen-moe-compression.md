@@ -31,7 +31,7 @@ MoE 압축의 어려움은 압축 축이 하나가 아니라는 데 있다. Qwen
 - **Expert compression은 어떻게 해야 하는가?** router score, routing frequency, expert activation, REAP류 기준 등 여러 expert pruning/merging 방법이 continual pretraining 뒤에도 큰 차이를 만드는지 본다.
 - **압축 뒤 계속 학습할 때 어떤 recipe가 좋은가?** KD만 쓸지, LM loss를 섞을지, MTP distillation을 넣을지, 한 번에 줄일지 단계적으로 줄일지 비교한다.
 
-이 질문이 중요한 이유는 실무적으로 명확하다. 이미 비싼 비용으로 학습된 frontier급 MoE가 있을 때, 작은 serving variant를 만들고 싶다면 scratch pretraining을 다시 하는 것은 거의 항상 비싸다. 하지만 무작정 pruning만 하면 성능이 무너질 수 있다. SlimQwen은 이 사이에서 **“얼마나 잘라낼 것인가”보다 “어떤 궤적으로 작게 만들 것인가”**를 중심 질문으로 세운다.
+이 질문이 중요한 이유는 실무적으로 명확하다. 이미 비싼 비용으로 학습된 frontier급 MoE가 있을 때, 작은 serving variant를 만들고 싶다면 scratch pretraining을 다시 하는 것은 거의 항상 비싸다. 하지만 무작정 pruning만 하면 성능이 무너질 수 있다. SlimQwen은 이 사이에서 <strong>“얼마나 잘라낼 것인가”보다 “어떤 궤적으로 작게 만들 것인가”</strong>를 중심 질문으로 세운다.
 
 ## 핵심 아이디어 / 구조 / 동작 방식
 

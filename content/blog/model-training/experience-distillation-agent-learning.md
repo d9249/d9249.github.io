@@ -16,9 +16,9 @@ draft: false
 
 agent가 실제 환경에서 배우게 하려면 대가가 크다. 코드 수정 agent라면 repository를 열고, 명령을 실행하고, 테스트를 돌리고, 실패를 해석하며 다시 시도해야 한다. 실험실·법률 검토·human feedback처럼 한 번의 환경 상호작용 자체가 비싼 장면에서는 RL의 대량 rollout이 곧바로 학습 비용의 병목이 된다.
 
-`Sample-Efficient Learning from Agent Experience`는 이 병목을 **Experience Distillation(EPD)**이라는 문제로 정식화한다. 핵심 관찰은 간단하다. agent가 이미 모은 시행착오 기록을 context에 넣으면 다음 시도가 좋아질 수 있지만, context를 빼면 그 이득도 사라진다. 반대로 그 기록을 그대로 SFT하면, 성공을 낳은 *경험을 읽고 판단하는 과정*이 아니라 과거 행동 문자열만 모방하기 쉽다.
+`Sample-Efficient Learning from Agent Experience`는 이 병목을 <strong>Experience Distillation(EPD)</strong>이라는 문제로 정식화한다. 핵심 관찰은 간단하다. agent가 이미 모은 시행착오 기록을 context에 넣으면 다음 시도가 좋아질 수 있지만, context를 빼면 그 이득도 사라진다. 반대로 그 기록을 그대로 SFT하면, 성공을 낳은 *경험을 읽고 판단하는 과정*이 아니라 과거 행동 문자열만 모방하기 쉽다.
 
-저자들의 해법은 경험을 읽은 교사 model이 **이미 기록된 과거 상태에서 다음 결정 하나만** 다시 생성하게 하고, 그 결정을 경험 context가 없는 학생에게 학습시키는 것이다. 미래 관측을 합성하지 않으므로 추가 환경 실행도, 긴 world model rollout도 필요하지 않다. 논문 보고치에서는 749개 curated software-engineering task에서 ICL이 만든 이득의 **64.8%**를 가중치에 남겼고, 같은 경험을 직접 SFT한 경우는 **3.8%**에 그쳤다.
+저자들의 해법은 경험을 읽은 교사 model이 **이미 기록된 과거 상태에서 다음 결정 하나만** 다시 생성하게 하고, 그 결정을 경험 context가 없는 학생에게 학습시키는 것이다. 미래 관측을 합성하지 않으므로 추가 환경 실행도, 긴 world model rollout도 필요하지 않다. 논문 보고치에서는 749개 curated software-engineering task에서 ICL이 만든 이득의 <strong>64.8%</strong>를 가중치에 남겼고, 같은 경험을 직접 SFT한 경우는 <strong>3.8%</strong>에 그쳤다.
 
 <figure style="margin: 1.8rem 0;">
   <a href="/images/blog/experience-distillation-process.svg">

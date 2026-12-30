@@ -13,7 +13,7 @@ tags:
 draft: false
 ---
 
-Google I/O 2026의 Sundar Pichai 오프닝 키노트는 단순한 신제품 발표라기보다, Google이 AI 경쟁을 어디로 끌고 가려는지 보여 주는 전략 문서에 가깝다. 공식 제목은 **“Welcome to the agentic Gemini era”**다. 여기서 중요한 단어는 Gemini보다 오히려 *agentic*이다.
+Google I/O 2026의 Sundar Pichai 오프닝 키노트는 단순한 신제품 발표라기보다, Google이 AI 경쟁을 어디로 끌고 가려는지 보여 주는 전략 문서에 가깝다. 공식 제목은 <strong>“Welcome to the agentic Gemini era”</strong>다. 여기서 중요한 단어는 Gemini보다 오히려 *agentic*이다.
 
 Google은 이번 발표에서 Gemini를 챗봇, 검색 보조, 이미지 생성 모델 중 하나로만 설명하지 않는다. Gemini 3.5 Flash, Gemini Omni, Antigravity 2.0, Gemini Spark, Search agents, TPU 8t/8i, SynthID, Flow, Docs Live, Gemini for Science까지 이어지는 계층을 한 번에 보여 준다. 메시지는 명확하다. Google은 모델 성능 경쟁을 **제품 표면, 에이전트 하네스, 인프라, 배포 채널을 모두 묶은 풀스택 경쟁**으로 바꾸려 한다.
 

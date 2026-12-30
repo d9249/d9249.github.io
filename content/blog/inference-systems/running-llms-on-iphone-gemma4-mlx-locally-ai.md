@@ -18,7 +18,7 @@ draft: false
 
 로컬 LLM 이야기는 오랫동안 Mac Studio나 RTX 데스크톱 같은 “개인용 서버” 이미지에 가까웠다. 하지만 Apple Silicon 세대가 쌓이면서 질문이 조금 바뀌고 있다. “내 노트북에서 돌릴 수 있는가”를 넘어, 이제는 **iPhone에서 충분히 빠르게 돌아가는가**가 실제 제품 질문이 된다. 사용자가 항상 들고 다니는 디바이스에서 네트워크 없이, 로그인 없이, 개인 데이터를 밖으로 보내지 않고, 몇 초 안에 답하는 모델이 가능하다면 로컬 AI의 의미는 훨씬 넓어진다.
 
-AI Engineer 채널의 **`Running LLMs on your iPhone: 40 tok/s Gemma 4 with MLX — Adrien Grondin, Locally AI`**는 그 전환을 짧게 보여 주는 발표다. Locally AI의 Adrien Grondin은 Gemma 4를 MLX 기반으로 iPhone에서 실행하는 데모를 보여 주고, 개발자가 같은 흐름을 앱에 붙일 때 어떤 조합을 쓰면 되는지 설명한다. 핵심 구성은 단순하다. Apple의 MLX, Swift 앱용 MLX Swift LM, Hugging Face의 MLX Community weights, 그리고 사용자-facing 앱인 Locally AI다.
+AI Engineer 채널의 <strong>`Running LLMs on your iPhone: 40 tok/s Gemma 4 with MLX — Adrien Grondin, Locally AI`</strong>는 그 전환을 짧게 보여 주는 발표다. Locally AI의 Adrien Grondin은 Gemma 4를 MLX 기반으로 iPhone에서 실행하는 데모를 보여 주고, 개발자가 같은 흐름을 앱에 붙일 때 어떤 조합을 쓰면 되는지 설명한다. 핵심 구성은 단순하다. Apple의 MLX, Swift 앱용 MLX Swift LM, Hugging Face의 MLX Community weights, 그리고 사용자-facing 앱인 Locally AI다.
 
 내가 보기에는 이 영상의 메시지는 “iPhone에서도 LLM이 돌아간다”보다 조금 더 구체적이다. **온디바이스 LLM 제품의 병목이 모델 자체에서 패키징·양자화·모델 유통·네이티브 앱 통합으로 이동하고 있다**는 점이 중요하다. 모델이 공개되는 것만으로는 부족하고, 그 모델이 4-bit/6-bit/8-bit로 변환되어 Hugging Face에 올라오고, Swift 패키지에서 model id만으로 내려받아 실행되고, 사용자는 App Store 앱에서 바로 테스트할 수 있어야 한다.
 
