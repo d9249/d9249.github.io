@@ -1,5 +1,6 @@
 import * as React from "react";
 import ImageViewer from "./ImageViewer";
+import useScrollableRegions from "./useScrollableRegions";
 
 export default function ProjectImageLightbox({
   bodyClassName = "article-body project-markdown-body",
@@ -11,6 +12,7 @@ export default function ProjectImageLightbox({
 }) {
   const articleRef = React.useRef(null);
   const [gallery, setGallery] = React.useState(null);
+  useScrollableRegions(articleRef, html);
   React.useEffect(() => {
     const images = [...articleRef.current.querySelectorAll("img")];
     const cleanups = images.map((image) => {

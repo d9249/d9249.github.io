@@ -167,3 +167,43 @@ test("revealing presentation controls does not zoom and Escape works on the slid
     await enter.waitFor();
     assert.equal(await page.locator(".is-fallback-fullscreen").count(), 0);
   }));
+
+test("the address names the slide without piling up history", () =>
+  withPage(async (page) => {
+    const base = process.env.UI_BASE_URL || "http://127.0.0.1:9000";
+    const hash = (value) =>
+      page.waitForFunction((want) => window.location.hash === want, value);
+    await go(page, "/blog/");
+    await go(page, "/portfolio/");
+    await checkSlide(page, slides[0]);
+    assert.equal(page.url(), base + "/portfolio/");
+    for (let i = 0; i < 14; i += 1) await page.keyboard.press("ArrowRight");
+    await hash("#15");
+    await checkSlide(page, slides[14]);
+    await page.reload();
+    await page.waitForFunction(
+      (src) =>
+        document.querySelector(".deck-image")?.getAttribute("src") === src,
+      slides[14].src,
+    );
+    assert.equal(await page.evaluate(() => window.location.hash), "#15");
+    // a new number typed into the address
+    await page.evaluate(() => {
+      window.location.hash = "#10";
+    });
+    await page
+      .getByRole("heading", { name: slides[9].title, exact: true })
+      .waitFor();
+    await page.goBack();
+    await page
+      .getByRole("heading", { name: slides[14].title, exact: true })
+      .waitFor();
+    await page.goBack();
+    await page.waitForURL("**/blog/");
+    for (const wrong of ["#0", "#999"]) {
+      await go(page, "/blog/");
+      await go(page, "/portfolio/" + wrong);
+      await hash("");
+      await checkSlide(page, slides[0]);
+    }
+  }));

@@ -158,6 +158,7 @@ export function mountShowreel(root, DATA, TREE) {
   const rPins = RS.slice(0, RSN).map((r, i) => {
     const e = document.createElement("a");
     e.className = "pin pin-r";
+    e.tabIndex = -1; // #pins is hidden from readers; #rList carries the same links
     e.textContent = r.id;
     if (r.color) e.style.setProperty("--c", r.color);
     e.href = rRows[i].firstChild.href;

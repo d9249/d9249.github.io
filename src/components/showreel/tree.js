@@ -65,7 +65,15 @@ export function createTreeKit({
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
-  const onColor = (hex) => (lumi(hex) > 0.36 ? "#16171B" : "#F7F3EA");
+  // small text on a colour: paper, else ink, else white, whichever first reads at 4.5:1
+  const contrast = (a, b) => {
+    const x = lumi(a),
+      y = lumi(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const onColor = (hex) =>
+    ["#F7F3EA", "#16171B"].find((text) => contrast(text, hex) >= 4.5) ||
+    "#FFFFFF";
   const mix = (h1, h2, t) => {
     const a = hex2rgb(h1),
       b = hex2rgb(h2);

@@ -1,6 +1,8 @@
 import * as React from "react";
+import { useLocation } from "@gatsbyjs/reach-router";
 import {
   clampSlideIndex,
+  slideIndexFromHash,
   fullscreenEvents,
   getFullscreenElement,
   requestNativeFullscreen,
@@ -18,8 +20,42 @@ export default function usePortfolioDeck(slides) {
   const stageRef = React.useRef(null);
   const presentationOpener = React.useRef(null);
   const hideControlsTimerRef = React.useRef(null);
+  const location = useLocation();
+  const addressedIndex = React.useRef(0);
   const activeSlide = slides[activeIndex];
   const isPresentationMode = isNativeFullscreen || isFallbackFullscreen;
+
+  // The address names the slide (/portfolio/#15) so it can be shared and survives a reload. The entry
+  // is replaced, not added: Back leaves the deck instead of walking through its slides.
+  React.useEffect(() => {
+    if (activeIndex === addressedIndex.current) return undefined;
+    // Safari refuses a burst of history writes (a held arrow key), so only the slide it rests on.
+    const timer = window.setTimeout(() => {
+      if (window.location.pathname !== location.pathname) return;
+      addressedIndex.current = activeIndex;
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `#${activeIndex + 1}`,
+      );
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, location]);
+
+  // Runs after the effect above, which must not write slide 1 over the address being read here.
+  React.useEffect(() => {
+    // the skip link's #main-content is not about slides
+    if (location.hash && !/^#\d+$/.test(location.hash)) return;
+    const index = slideIndexFromHash(location.hash, slides.length);
+    addressedIndex.current = index ?? 0;
+    setActiveIndex(index ?? 0);
+    if (location.hash && index === null)
+      window.history.replaceState(
+        window.history.state,
+        "",
+        location.pathname + location.search,
+      );
+  }, [location, slides.length]);
 
   const goToSlide = React.useCallback(
     (nextIndex) => {
