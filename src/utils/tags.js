@@ -12,12 +12,20 @@ const getTipTagPath = (tag) => `/tips/tags/${slugifyTag(tag)}/`;
 
 const getTagPath = getBlogTagPath;
 
+const getTagPosts = (posts, slug) =>
+  posts.filter((post) =>
+    post.frontmatter?.tags?.some((tag) => slugifyTag(tag) === slug),
+  );
+
 const getTagSummaries = (posts = []) => {
   const tagMap = new Map();
 
   posts.forEach((post) => {
+    const seen = new Set();
     (post.frontmatter?.tags || []).forEach((tag) => {
       const slug = slugifyTag(tag);
+      if (seen.has(slug)) return;
+      seen.add(slug);
       const current = tagMap.get(slug);
 
       tagMap.set(slug, {
@@ -49,6 +57,7 @@ const getTagSummaries = (posts = []) => {
 };
 
 exports.getTagPath = getTagPath;
+exports.getTagPosts = getTagPosts;
 exports.getBlogTagPath = getBlogTagPath;
 exports.getTagSummaries = getTagSummaries;
 exports.getTipTagPath = getTipTagPath;

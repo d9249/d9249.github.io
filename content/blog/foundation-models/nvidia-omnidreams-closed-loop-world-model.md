@@ -14,7 +14,7 @@ image: "/images/blog/omnidreams-closed-loop-workflow.webp"
 draft: false
 ---
 
-자율주행 시뮬레이션에서 가장 어려운 지점은 “예쁜 도로 영상을 만든다”가 아니다. 실제 병목은 정책이 행동을 내면 그 행동이 다음 세계 상태를 바꾸고, 바뀐 세계가 다시 정책의 다음 결정을 바꾸는 **폐루프(closed-loop)**다. 기록된 주행 로그를 재생하거나, 특정 구간을 neural reconstruction으로 복원하는 방식은 photorealism에는 강하지만, 차량이 원래 로그와 다른 방향으로 움직이거나 폭설·강풍·예상 밖 보행자 행동 같은 long-tail 조건을 만들 때 한계가 드러난다.
+자율주행 시뮬레이션에서 가장 어려운 지점은 “예쁜 도로 영상을 만든다”가 아니다. 실제 병목은 정책이 행동을 내면 그 행동이 다음 세계 상태를 바꾸고, 바뀐 세계가 다시 정책의 다음 결정을 바꾸는 <strong>폐루프(closed-loop)</strong>다. 기록된 주행 로그를 재생하거나, 특정 구간을 neural reconstruction으로 복원하는 방식은 photorealism에는 강하지만, 차량이 원래 로그와 다른 방향으로 움직이거나 폭설·강풍·예상 밖 보행자 행동 같은 long-tail 조건을 만들 때 한계가 드러난다.
 
 NVIDIA가 공개한 **OmniDreams**는 이 병목을 generative world model로 푼다. 공식 페이지와 arXiv 기술보고서 기준 OmniDreams는 NVIDIA Cosmos diffusion model에서 mid-/post-training된 action-conditioned world model이며, 21k hours 규모의 driving scenarios로 학습되어 과거 프레임, 현재 simulator state, 즉시 driving action을 조건으로 다음 camera observation을 생성한다. 핵심은 긴 동영상을 한 번에 뽑는 오프라인 비디오 모델이 아니라, 정책 또는 사람이 매 step마다 조향을 바꿀 수 있는 **실시간 반응형 시뮬레이터**라는 점이다.
 

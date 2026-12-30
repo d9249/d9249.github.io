@@ -107,4 +107,4 @@ AI 관점에서 이 논문의 흥미로운 점은 “효율적 학습은 균일�
 
 결론적으로 이 논문은 critical brain 가설을 효율적 코딩, Fisher information, sloppiness라는 세 언어로 다시 번역한다. 가장 중요한 함의는 임계성이 반드시 외부에서 fine-tuning된 특수 상태가 아닐 수 있다는 점이다. 자원이 제한된 population code가 중요한 stimulus direction을 최대한 잘 구분하려고 하면, stiff한 정보 축과 soft한 global mode가 동시에 생기고, 그 결과 긴 상관 길이와 느린 relaxation, heavy-tailed response가 함께 나타날 수 있다. 실무 AI 연구자에게도 이 프레임은 모델을 “많은 방향이 균일하게 강한 시스템”이 아니라, **제약 속에서 정보가 몰리는 방향과 유연하게 남는 방향이 공존하는 시스템**으로 보는 데 도움을 준다.
 
-Sources: https://huggingface.co/papers/2605.22598 (요청 URL, 확인 시 404), https://arxiv.org/abs/2605.22598, https://arxiv.org/pdf/2605.22598
+Sources: https://arxiv.org/abs/2605.22598, https://arxiv.org/pdf/2605.22598

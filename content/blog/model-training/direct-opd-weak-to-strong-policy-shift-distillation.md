@@ -46,25 +46,23 @@ Direct-OPD의 문제 설정은 이 둘을 분리하는 것이다. 작은 모델�
 
 ## 핵심 아이디어 / 구조 / 동작 방식
 
-teacher의 RL 이전 기준 체크포인트를 $\pi_{T_{\mathrm{ref}}}$, RL 이후 teacher를 $\pi_T$라 두면 Direct-OPD가 읽는 신호는 다음과 같다.
+Direct-OPD는 같은 prompt x에 대한 응답 y의 로그 확률을 teacher의 RL 전후 체크포인트에서 비교한다.
 
-$$
-\Delta_T(y \mid x) = \log \pi_T(y \mid x) - \log \pi_{T_{\mathrm{ref}}}(y \mid x)
-$$
+정책 변화량 = RL 이후의 로그 확률 − RL 이전의 로그 확률
 
-같은 prompt에서 어떤 응답의 확률이 RL 뒤 높아졌다면 $\Delta_T$는 양수, 낮아졌다면 음수가 된다. 논문은 KL-regularized RL의 해가 $\pi^* \propto \pi_{\mathrm{ref}}\exp(r/\beta)$라는 성질을 사용한다. 따라서 post-RL policy와 reference policy의 로그비는 prompt별 상수를 제외하면, teacher RL이 사용한 reward에 비례하는 값으로 해석할 수 있다.
+같은 prompt에서 어떤 응답의 확률이 RL 뒤 높아졌다면 변화량은 양수, 낮아졌다면 음수가 된다. 논문은 KL-regularized RL에서 최적 정책의 응답 확률이 기준 정책의 응답 확률에 exp(r/β)를 곱한 값에 비례한다는 성질을 사용한다. 따라서 post-RL policy와 reference policy의 로그비는 prompt별 상수를 제외하면, teacher RL이 사용한 reward에 비례하는 값으로 해석할 수 있다.
 
-중요한 것은 이 reward-like signal을 **teacher가 만든 trajectory**가 아니라 student가 현재 만든 trajectory에서 평가한다는 점이다. 매 prefix에서 student가 고려하는 top-$k$ token에 대해 teacher와 reference의 log-prob 차이를 계산하고, 이를 dense token-level reward로 쓴다. student는 자기 초기 체크포인트 $\pi_S$에서 너무 멀어지지 않도록 별도의 KL 항으로 제약된다.
+중요한 것은 이 reward-like signal을 **teacher가 만든 trajectory**가 아니라 student가 현재 만든 trajectory에서 평가한다는 점이다. 매 prefix에서 student가 고려하는 top-k token에 대해 teacher와 reference의 log-prob 차이를 계산하고, 이를 dense token-level reward로 쓴다. student는 자기 초기 체크포인트에서 너무 멀어지지 않도록 별도의 KL 항으로 제약된다.
 
 | 단계 | Direct-OPD에서 일어나는 일 | 목적 |
 |---|---|---|
-| 1. 작은 모델 RL | $\pi_{T_{\mathrm{ref}}} \rightarrow \pi_T$ | 값싼 모델에서 verifier 기반 탐색과 credit assignment 수행 |
-| 2. policy shift 추출 | $\log \pi_T - \log \pi_{T_{\mathrm{ref}}}$ | 작은 모델 자체가 아니라 RL이 만든 변화만 분리 |
-| 3. student on-policy rollout | 현재 $\pi_\theta$가 응답과 prefix 생성 | 실제 배포 모델이 방문할 상태에서 학습 |
-| 4. top-$k$ dense supervision | student 후보 token을 shift로 점수화 | sparse reward를 다시 실행하지 않고 local learning signal 제공 |
-| 5. student KL 제어 | $\pi_\theta$를 $\pi_S$에 anchor | teacher/reference가 의미 없는 OOD 상태로의 과도한 drift 억제 |
+| 1. 작은 모델 RL | 기준 체크포인트에서 teacher를 RL로 학습 | 값싼 모델에서 verifier 기반 탐색과 credit assignment 수행 |
+| 2. policy shift 추출 | RL 이후의 로그 확률 − RL 이전의 로그 확률 | 작은 모델 자체가 아니라 RL이 만든 변화만 분리 |
+| 3. student on-policy rollout | 현재 student 정책이 응답과 prefix 생성 | 실제 배포 모델이 방문할 상태에서 학습 |
+| 4. top-k dense supervision | student 후보 token을 shift로 점수화 | sparse reward를 다시 실행하지 않고 local learning signal 제공 |
+| 5. student KL 제어 | 현재 student 정책을 초기 student 정책에 anchor | teacher/reference가 의미 없는 OOD 상태로의 과도한 drift 억제 |
 
-구현상 Direct-OPD는 일반 OPD의 on-policy·top-$k$ 인터페이스를 유지한다. 달라지는 것은 teacher의 최종 확률분포를 KL로 맞추는 대신, teacher/reference 쌍의 차이를 token별 advantage처럼 사용한다는 부분이다. 논문 기본 설정은 `verl` 위에서 global batch 64, rollout $n=4$, student top-$k=16$, 300 step, 최대 응답 길이 2,048 token이다.
+구현상 Direct-OPD는 일반 OPD의 on-policy · top-k 인터페이스를 유지한다. 달라지는 것은 teacher의 최종 확률분포를 KL로 맞추는 대신, teacher/reference 쌍의 차이를 token별 advantage처럼 사용한다는 부분이다. 논문 기본 설정은 `verl` 위에서 global batch 64, rollout n=4, student top-k=16, 300 step, 최대 응답 길이 2,048 token이다.
 
 ### KL은 부수적 regularizer가 아니라 신호의 적용 범위를 정한다
 

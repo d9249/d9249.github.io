@@ -34,7 +34,7 @@ draft: false
 
 논문이 다루는 것은 외부 retriever가 후보를 미리 정렬하는 문제가 아니라, 후보 slate가 이미 주어진 뒤 정책이 episode 중간에 직접 내리는 **in-policy selection**이다. 에이전트는 이름과 한 줄 설명만 보고 여러 후보 중 하나를 읽거나, 아예 읽지 않을 수 있다. 스킬 본문을 열기 전에는 어떤 절차가 들어 있는지 알 수 없고, 비슷해 보이지만 기능적으로 틀린 hard negative도 함께 놓인다.[2]
 
-기본적인 outcome-only RL에서는 terminal reward에서 계산한 하나의 advantage가 trajectory의 생성 토큰 전반에 broadcast된다. 문제는 읽을 스킬의 path에서 identity를 결정하는 토큰이 너무 작다는 점이다. 저자들이 완료된 on-policy 학습 run의 12,800개 trajectory를 감사한 결과, 이 토큰들의 loss 점유율 중앙값은 **0.14%**였고 trajectory가 길어질수록 약 **7배** 더 희석됐다.[2][3]
+기본적인 outcome-only RL에서는 terminal reward에서 계산한 하나의 advantage가 trajectory의 생성 토큰 전반에 broadcast된다. 문제는 읽을 스킬의 path에서 identity를 결정하는 토큰이 너무 작다는 점이다. 저자들이 완료된 on-policy 학습 run의 12,800개 trajectory를 감사한 결과, 이 토큰들의 loss 점유율 중앙값은 <strong>0.14%</strong>였고 trajectory가 길어질수록 약 **7배** 더 희석됐다.[2][3]
 
 더 근본적인 문제는 credit의 부호다. 스킬 선택이 맞아도 이후 코드 실행이나 tool call이 실패하면, 선택 토큰은 음의 advantage를 받을 수 있다. 논문은 올바른 선택이 그런 wrong-signed credit을 받는 비율이 약 40%라고 보고한다. 반면 prompt group을 맞춰 비교하면 oracle skill을 읽는 것은 task success를 **+11.2 percentage point** 높였다.[2] 가치가 큰 선택이 가장 약하고 때로는 반대 방향인 신호를 받는 셈이다.
 

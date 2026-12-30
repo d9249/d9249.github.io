@@ -18,7 +18,7 @@ draft: false
 
 `ReferTrack: Referring Then Tracking for Embodied Visual Tracking`은 이 문제를 **대상을 먼저 명시적으로 지목한 뒤 추적한다**는 두 단계로 나눈다. 기존 vision-language-action(VLA) policy가 target identification과 waypoint prediction을 하나의 latent reasoning 흐름에 묶는 경우가 많았다면, ReferTrack은 현재 화면의 보행자 bounding box에 index를 붙이고 model이 그중 하나를 단일 `Refer-CoT` token으로 선택하게 한다. 그 선택을 근거로 waypoint를 생성하며, 이전에 고른 target box는 temporal memory로 보존한다.
 
-논문은 단일 전방 RGB camera만 쓰는 EVT-Bench에서 single-target, distracted, ambiguity split의 success rate를 각각 **89.4%, 73.3%, 74.1%**로 보고한다. Unitree Go2 사족보행 로봇과 Unitree G1 humanoid robot에서의 real-world qualitative deployment도 함께 보인다. 다만 코드 링크가 있는 것과 실행 가능한 release가 있는 것은 다르다. 공개 GitHub repository는 현재 model checkpoint·evaluation code·dataset·training code·data engine을 모두 TODO로 남긴 초기 project surface다.
+논문은 단일 전방 RGB camera만 쓰는 EVT-Bench에서 single-target, distracted, ambiguity split의 success rate를 각각 <strong>89.4%, 73.3%, 74.1%</strong>로 보고한다. Unitree Go2 사족보행 로봇과 Unitree G1 humanoid robot에서의 real-world qualitative deployment도 함께 보인다. 다만 코드 링크가 있는 것과 실행 가능한 release가 있는 것은 다르다. 공개 GitHub repository는 현재 model checkpoint·evaluation code·dataset·training code·data engine을 모두 TODO로 남긴 초기 project surface다.
 
 <figure style="margin: 1.8rem 0;">
   <a href="/images/blog/refertrack-architecture.webp">

@@ -59,9 +59,9 @@ Sionic은 K축을 16개로 나누는 Split-K로 충분한 CTA를 만들고, 해�
 
 ### 2. Blackwell의 TMEM은 FLOPS보다 pipeline 모양을 바꾼다
 
-원문은 기존 HMMA path에서 K=48 반복마다 scale calculation이 barrier처럼 작동한다고 설명한다. 다음 weight를 미리 가져오는 비동기 pipeline이 끊기면서 effective bandwidth가 약 **0.49TB/s(peak의 6%)**까지 내려간다는 것이다.
+원문은 기존 HMMA path에서 K=48 반복마다 scale calculation이 barrier처럼 작동한다고 설명한다. 다음 weight를 미리 가져오는 비동기 pipeline이 끊기면서 effective bandwidth가 약 <strong>0.49TB/s(peak의 6%)</strong>까지 내려간다는 것이다.
 
-여기서 사용한 Blackwell 특화 장치가 `tcgen05`와 TMEM(Tensor Memory)이다. tensor-core 결과와 관련 scale 처리를 TMEM 중심으로 다루면 accumulator를 register에 계속 붙잡아 둘 필요가 줄고, weight load와 tensor-core calculation을 더 오래 겹칠 수 있다. Sionic은 이 경로의 bandwidth가 **1.53TB/s(19%)**로 약 3.1배 올랐다고 보고한다.
+여기서 사용한 Blackwell 특화 장치가 `tcgen05`와 TMEM(Tensor Memory)이다. tensor-core 결과와 관련 scale 처리를 TMEM 중심으로 다루면 accumulator를 register에 계속 붙잡아 둘 필요가 줄고, weight load와 tensor-core calculation을 더 오래 겹칠 수 있다. Sionic은 이 경로의 bandwidth가 <strong>1.53TB/s(19%)</strong>로 약 3.1배 올랐다고 보고한다.
 
 이 수치는 “TMEM을 쓰면 모든 모델이 3.1배 빨라진다”는 뜻이 아니다. batch-1 MoE, live quantization, B300의 특정 kernel shape에서 나온 값이다. 오히려 실무적 결론은 더 보수적이다. GPU 세대가 새 기능을 내더라도, 실제 이득은 feature 사용 여부가 아니라 **register·CTA·prefetch·barrier 배치를 함께 바꿨는가**에 달려 있다.
 

@@ -33,7 +33,7 @@ LLM 관찰성은 출시 직전에 붙이는 대시보드가 아니다. 검색 �
     <div class="figure-cell">step 02<strong>Reason</strong>Stateful agent workflow</div>
     <div class="figure-cell">step 03<strong>Trace</strong>Latency, source, fallback evidence</div>
   </div>
-  <figcaption>Agentic RAG 글에서 사용할 수 있는 구조도 블록. 실제 구현 단계에서는 Markdown의 HTML 블록과 연결한다.</figcaption>
+  <figcaption>그래프와 벡터 검색으로 근거를 모으고, 에이전트가 판단을 내리면 지연 시간과 출처, 대체 경로를 기록한다.</figcaption>
 </figure>
 
 ## 제품화 단계에서 봐야 할 체크리스트
@@ -50,5 +50,3 @@ RAG가 데모에서 제품으로 이동할 때는 모델 정확도보다 운영 
 ## 이 블로그의 역할
 
 이 블로그는 경력 소개 페이지이면서 동시에 이런 운영 관점을 정리하는 개인 기술 저널이다. README의 수상과 프로젝트를 단순히 나열하는 대신, 어떤 문제를 어떤 구조로 풀었는지 기록한다. 트렌드 글도 뉴스 요약보다 한 단계 더 들어가서, 실제 제품과 연구 플랫폼에 적용할 때 무엇이 바뀌는지 설명하는 방식이 어울린다.
-
-앞으로 업로드할 Markdown 글은 이러한 구조를 그대로 따르면 된다. frontmatter에는 제목, 날짜, 태그, 요약을 넣고, 본문에는 문제 정의, 아키텍처 관점, 구현상의 함정, 운영 체크리스트를 둔다. 그러면 블로그는 단순 아카이브가 아니라 AI 엔지니어로서의 판단 과정을 보여주는 공개 노트가 된다.

@@ -14,7 +14,7 @@ image: "/images/blog/three-roles-one-model-architecture.webp"
 draft: false
 ---
 
-작은 LLM 에이전트의 문제를 설명할 때 우리는 보통 모델 크기부터 본다. 8B라서 안 되는가, 33B면 되는가, 아니면 GPT-4o나 Claude급 frontier model이 필요할까. **`Three Roles, One Model`**은 이 질문을 조금 다르게 놓는다. 같은 8B 모델이라도, 한 번에 모든 것을 하게 만들지 않고 역할을 나눠 호출하면 얼마나 달라질까?
+작은 LLM 에이전트의 문제를 설명할 때 우리는 보통 모델 크기부터 본다. 8B라서 안 되는가, 33B면 되는가, 아니면 GPT-4o나 Claude급 frontier model이 필요할까. <strong>`Three Roles, One Model`</strong>은 이 질문을 조금 다르게 놓는다. 같은 8B 모델이라도, 한 번에 모든 것을 하게 만들지 않고 역할을 나눠 호출하면 얼마나 달라질까?
 
 논문이 다루는 환경은 AppWorld다. AppWorld는 9개 앱과 457개 API endpoint로 구성된 현실적인 소프트웨어 작업 벤치마크이며, 에이전트는 인증 토큰, API schema, 중간 응답, 오류 복구, 긴 상호작용 이력을 다뤄야 한다. 저자들은 단일 24GB GPU라는 제약 아래 Qwen3-8B를 평가하고, **추가 학습 없이 inference-time scaffolding만으로** 작은 모델의 agent 성능을 끌어올릴 수 있는지 실험한다.
 

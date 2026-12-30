@@ -33,7 +33,7 @@ draft: false
   </iframe>
 </div>
 
-이 영상은 AI Engineer 채널에 2026-04-17 업로드된 약 46분 길이의 발표와 Q&A다. 발표자는 OpenAI Member of Technical Staff인 **Ryan Lopopolo**이며, 설명란은 OpenAI 공식 글 **`Harness engineering: leveraging Codex in an agent-first world`**와 Ryan의 X, LinkedIn, GitHub 프로필을 연결한다.
+이 영상은 AI Engineer 채널에 2026-04-17 업로드된 약 46분 길이의 발표와 Q&A다. 발표자는 OpenAI Member of Technical Staff인 **Ryan Lopopolo**이며, 설명란은 OpenAI 공식 글 <strong>`Harness engineering: leveraging Codex in an agent-first world`</strong>와 Ryan의 X, LinkedIn, GitHub 프로필을 연결한다.
 
 공식 YouTube chapter는 제공되지 않는다. 그래서 이 글은 `yt-dlp` metadata, oEmbed title, 전체 transcript, 영상에서 추출한 주요 슬라이드 프레임, 그리고 OpenAI 공식 글을 기준으로 흐름을 재구성했다. 특히 OpenAI 글은 2026-02-11 게시된 companion source로, 발표에서 언급되는 “0 lines of manually-written code”, Codex 중심 개발, repo-local knowledge base, custom lint, observability stack 같은 세부 내용을 교차 검증하는 데 중요하다.
 
@@ -148,7 +148,7 @@ OpenAI 글의 layered domain architecture 예시는 이 철학을 잘 보여 준
 
 ## 영상과 공개 자료에서 확인되는 점
 
-확인 가능한 사실부터 나누면, 영상 metadata와 oEmbed title은 모두 **`Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI`**로 일치한다. 채널은 AI Engineer, upload date는 2026-04-17이다. transcript 초반에서도 사회자가 OpenAI MTS Ryan Lopopolo를 소개하고, Ryan은 harness engineering과 agent-first software development를 주제로 발표를 시작한다.
+확인 가능한 사실부터 나누면, 영상 metadata와 oEmbed title은 모두 <strong>`Harness Engineering: How to Build Software When Humans Steer, Agents Execute — Ryan Lopopolo, OpenAI`</strong>로 일치한다. 채널은 AI Engineer, upload date는 2026-04-17이다. transcript 초반에서도 사회자가 OpenAI MTS Ryan Lopopolo를 소개하고, Ryan은 harness engineering과 agent-first software development를 주제로 발표를 시작한다.
 
 영상 설명란의 핵심 companion link는 OpenAI 공식 글이다. 이 글은 2026-02-11 게시되었고, 작성자는 Ryan Lopopolo로 표시된다. 여기서 확인되는 구체적 수치는 다음과 같다.
 

@@ -45,11 +45,12 @@ export const Head = ({ pageContext }) => (
 );
 
 export const query = graphql`
-  query BlogTagPage($tag: String!) {
+  query BlogTagPage($postIds: [String!]!) {
     posts: allMarkdownRemark(
       filter: {
         fields: { contentType: { eq: "blog-post" } }
-        frontmatter: { draft: { ne: true }, tags: { in: [$tag] } }
+        id: { in: $postIds }
+        frontmatter: { draft: { ne: true } }
       }
       sort: { frontmatter: { date: DESC } }
     ) {

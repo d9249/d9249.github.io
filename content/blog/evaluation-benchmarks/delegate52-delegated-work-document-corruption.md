@@ -49,7 +49,7 @@ arXiv 논문 `LLMs Corrupt Your Documents When You Delegate`는 바로 이 지�
 
 연구진은 이 왕복 구조를 한 번만 쓰지 않고 연속적으로 이어 붙인다. 논문이 말하는 `round-trip relay`가 바로 그것이다. 즉 모델이 문서를 한 번 고쳤다가 되돌리고, 다시 다른 구조 편집을 하고 또 복원하는 식으로 **긴 위임 상호작용을 시뮬레이션**한다. 각 단계가 끝날 때마다 원본 문서와 얼마나 가까운지를 domain-specific evaluator로 재측정한다.
 
-이 설계가 좋은 이유는 reference solution을 일일이 사람이 만들지 않아도 된다는 점이다. 정답 파일을 수작업으로 구축하는 대신, **"되돌릴 수 있는 작업이면 원래 상태로 돌아와야 한다"**는 원리를 이용해 장기 안정성을 평가한다.
+이 설계가 좋은 이유는 reference solution을 일일이 사람이 만들지 않아도 된다는 점이다. 정답 파일을 수작업으로 구축하는 대신, <strong>"되돌릴 수 있는 작업이면 원래 상태로 돌아와야 한다"</strong>는 원리를 이용해 장기 안정성을 평가한다.
 
 <figure style="margin: 1.8rem 0;">
   <img
@@ -120,7 +120,7 @@ companion source들도 흥미롭다. GitHub repo `microsoft/delegate52`는 확�
 
 지금까지 많은 평가가 최종 답이 맞는지, task completion이 되었는지, 또는 judge model이 답변을 좋게 보는지에 집중했다. 하지만 실제 delegated work에서는 최종 답이 그럴듯해 보여도 중간 파일 하나가 망가지면 전체 워크플로우가 무너질 수 있다. 코드에서 import 한 줄이 빠지거나, ledger에서 날짜 정렬이 깨지거나, notation 파일에서 구조적 토큰 하나가 잘못 바뀌면 사용자는 사후에 발견하기 어렵다.
 
-이 벤치마크는 그런 위험을 매우 실무적인 방식으로 드러낸다. 특히 reversible edit를 relay로 이어 붙이는 설계는, 장기 에이전트 평가에서 앞으로 더 많이 쓰일 가능성이 있다. reference solution을 만들지 않고도 **"되돌렸을 때 원상복구되는가"**를 통해 안정성을 측정할 수 있기 때문이다.
+이 벤치마크는 그런 위험을 매우 실무적인 방식으로 드러낸다. 특히 reversible edit를 relay로 이어 붙이는 설계는, 장기 에이전트 평가에서 앞으로 더 많이 쓰일 가능성이 있다. reference solution을 만들지 않고도 <strong>"되돌렸을 때 원상복구되는가"</strong>를 통해 안정성을 측정할 수 있기 때문이다.
 
 동시에 이 논문은 agent tooling에 대한 흔한 낙관론도 경계하게 만든다. 현재 많은 팀이 "채팅형 모델은 불안정하지만 file tools와 shell을 주면 해결될 것"이라고 믿는다. 그러나 DELEGATE-52는 적어도 현재 세대 모델과 단순 harness 조합에서는 그 가정이 자동으로 성립하지 않는다는 점을 보여준다.
 
@@ -130,6 +130,6 @@ companion source들도 흥미롭다. GitHub repo `microsoft/delegate52`는 확�
 
 ## 한 줄로 요약하면
 
-`DELEGATE-52`는 "모델이 일을 대신 해줄 수 있는가"를 묻지 않는다. 대신 **"긴 위임형 워크플로우가 끝났을 때 원래 문서가 아직 살아 있는가"**를 묻고, 현재 frontier LLM조차 그 질문에 아직 신뢰할 만한 답을 주지 못한다는 사실을 보여준다.
+`DELEGATE-52`는 "모델이 일을 대신 해줄 수 있는가"를 묻지 않는다. 대신 <strong>"긴 위임형 워크플로우가 끝났을 때 원래 문서가 아직 살아 있는가"</strong>를 묻고, 현재 frontier LLM조차 그 질문에 아직 신뢰할 만한 답을 주지 못한다는 사실을 보여준다.
 
 Sources: https://arxiv.org/abs/2604.15597, https://arxiv.org/html/2604.15597, https://github.com/microsoft/DELEGATE52, https://huggingface.co/datasets/microsoft/DELEGATE52, https://api.github.com/repos/microsoft/DELEGATE52, https://raw.githubusercontent.com/microsoft/DELEGATE52/main/README.md, https://raw.githubusercontent.com/microsoft/DELEGATE52/main/LICENSE, https://raw.githubusercontent.com/microsoft/DELEGATE52/main/requirements.txt

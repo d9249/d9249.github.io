@@ -52,7 +52,7 @@ TAMP-Nav의 문제 정의는 그래서 “더 긴 reasoning을 어떻게 만들�
 
 저자들은 9만 개 trajectory로 구성한 MultiNav-CoT를 만들었다. trajectory의 semantic relevance와 scene transition을 점수화하고, 공간 거리 기반 filtering과 temporal padding을 거쳐 약 30%의 key node만 CoT supervision 대상으로 고른다. CoT는 Gemini 2.5 Flash로 task phase localization, 현재 관측 분석, 미래 행동 reasoning을 나눠 생성한 뒤 하나의 서술로 합친다.[1]
 
-실행 중 critical node는 visual evidence·reasoning summary·state를 포함한 high-fidelity **anchor**로 저장한다. 그 사이의 routine path는 모든 frame을 보존하는 대신 position·orientation·time을 부호화한 lightweight **Space-Time Indicator(STI)**로 남긴다. 이 alternating anchor–trajectory sequence가 landmark의 의미와 이동 경로의 연결성을 함께 보존하려는 Anchor-Trajectory Memory다.[1][2]
+실행 중 critical node는 visual evidence·reasoning summary·state를 포함한 high-fidelity **anchor**로 저장한다. 그 사이의 routine path는 모든 frame을 보존하는 대신 position·orientation·time을 부호화한 lightweight <strong>Space-Time Indicator(STI)</strong>로 남긴다. 이 alternating anchor–trajectory sequence가 landmark의 의미와 이동 경로의 연결성을 함께 보존하려는 Anchor-Trajectory Memory다.[1][2]
 
 <figure style="margin: 1.8rem 0;">
   <a href="/images/blog/embodied-navigator-tamp-nav-selective-reasoning.webp">

@@ -35,7 +35,7 @@ NVIDIA 글이 정리한 NVFP4 recipe의 첫 번째 축은 **16-element micro blo
 
 두 번째 축은 **2D weight scaling**이다. weight는 16×16 block마다 FP8 scale을 둔다. 이유는 forward FPROP과 transpose를 쓰는 DGRAD에서 weight 표현이 서로 일관되도록 만들기 위해서다. 반면 activation과 gradient는 overhead를 줄이기 위해 1×16 scaling을 유지한다. 이 차이가 중요하다. 모든 tensor에 같은 scaling을 쓰는 단순 규칙이 아니라, GEMM 방향과 transpose consistency를 기준으로 scale layout을 다르게 둔다.
 
-세 번째 축은 **Random Hadamard Transform(RHT)**와 **stochastic rounding**이다. RHT는 outlier를 더 Gaussian-like하게 펴서 4비트 quantization 전에 분포를 완화하는 역할을 한다. 다만 NVIDIA 글은 RHT를 모든 경로에 붙이지 않고 WGRAD GEMM input에만 적용한다고 설명한다. FPROP과 DGRAD에 붙이면 weight transform까지 필요해져 2D scale consistency를 깨기 때문이다. Stochastic rounding은 작은 update가 0으로 뭉개지는 bias를 줄이기 위해 gradient quantizer에만 쓴다. weights와 activations는 round-to-nearest-even을 유지한다.
+세 번째 축은 <strong>Random Hadamard Transform(RHT)</strong>와 **stochastic rounding**이다. RHT는 outlier를 더 Gaussian-like하게 펴서 4비트 quantization 전에 분포를 완화하는 역할을 한다. 다만 NVIDIA 글은 RHT를 모든 경로에 붙이지 않고 WGRAD GEMM input에만 적용한다고 설명한다. FPROP과 DGRAD에 붙이면 weight transform까지 필요해져 2D scale consistency를 깨기 때문이다. Stochastic rounding은 작은 update가 0으로 뭉개지는 bias를 줄이기 위해 gradient quantizer에만 쓴다. weights와 activations는 round-to-nearest-even을 유지한다.
 
 ![NVFP4 quantized linear layer compute flow](/images/blog/nvidia-jax-maxtext-nvfp4-flow.webp)
 

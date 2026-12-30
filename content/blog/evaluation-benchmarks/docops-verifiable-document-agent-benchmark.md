@@ -63,7 +63,7 @@ DocOps의 operation axis는 문서 조작을 세 층으로 나눈다. **Content*
 | Linguistic anchor | task에 필요한 텍스트·진단 keyword | 내용이 누락되거나 엉뚱하게 바뀐 결과 |
 | Preservation predicate | 보호된 style, 수정 대상 밖 sheet·페이지·요소 | 요청 범위를 넘는 destructive modification |
 
-논문은 verifier fidelity도 따로 점검했다. 문서 작업 경험이 있는 CS PhD candidate가 128개 sampled decision을 artifact 단위로 판정한 human audit에서 verifier는 **122개(95.31%)**와 일치했다. 또 36개 verified output에 가한 180개 controlled mutation 중 **174개(96.67%)**의 위반을 탐지했다고 보고한다. 완전무결하다는 뜻은 아니지만, 단순 exact match나 LLM judge보다 document-state 검증에 가까운 contract를 제공하려는 근거다.
+논문은 verifier fidelity도 따로 점검했다. 문서 작업 경험이 있는 CS PhD candidate가 128개 sampled decision을 artifact 단위로 판정한 human audit에서 verifier는 <strong>122개(95.31%)</strong>와 일치했다. 또 36개 verified output에 가한 180개 controlled mutation 중 <strong>174개(96.67%)</strong>의 위반을 탐지했다고 보고한다. 완전무결하다는 뜻은 아니지만, 단순 exact match나 LLM judge보다 document-state 검증에 가까운 contract를 제공하려는 근거다.
 
 ## 결과: 모델보다 harness, local edit보다 workflow가 더 크게 갈린다
 

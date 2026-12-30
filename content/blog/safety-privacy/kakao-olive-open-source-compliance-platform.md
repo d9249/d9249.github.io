@@ -34,7 +34,7 @@ AI 코딩 도구와 에이전트가 늘어날수록 팀이 실제로 관리해�
   ></iframe>
 </div>
 
-YouTube metadata 기준 영상 제목은 **`[ifkakao2020] OLIVE 카카오에서 제공하는 오픈소스 관리 서비스`**이고, 채널은 **kakao tech**다. 설명란은 연사를 황은경 Violet, 김영환 Sean으로 소개하고, OLIVE를 “쉽고, 빠르고, 정확한 오픈소스 검증”을 목표로 하는 서비스라고 설명한다.
+YouTube metadata 기준 영상 제목은 <strong>`[ifkakao2020] OLIVE 카카오에서 제공하는 오픈소스 관리 서비스`</strong>이고, 채널은 **kakao tech**다. 설명란은 연사를 황은경 Violet, 김영환 Sean으로 소개하고, OLIVE를 “쉽고, 빠르고, 정확한 오픈소스 검증”을 목표로 하는 서비스라고 설명한다.
 
 업로드일은 YouTube metadata 기준 2026-06-10이지만, 세션 자체는 if(kakao)2020 발표다. 공식 chapter는 제공되지 않았고, transcript는 YouTube 자동 한국어 자막을 기준으로 사용했다. 자동 자막에는 “오픈소스”가 “오븐 소스”로 인식되는 식의 오류가 있어, 정확한 명칭과 기능 범위는 현재 공개 문서와 영상 슬라이드를 함께 대조했다.
 

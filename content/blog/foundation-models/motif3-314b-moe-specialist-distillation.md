@@ -15,7 +15,7 @@ draft: false
 
 오픈 웨이트 모델의 경쟁은 이제 parameter 수만의 문제가 아니다. MoE가 total parameter를 크게 늘리면서도 token마다 일부 경로만 활성화하는 방식이 보편화됐지만, 그 큰 용량을 코드·도구 사용·장문 맥락·대화처럼 성격이 다른 작업에 어떻게 나누고 다시 하나로 합칠지는 별도의 post-training 문제다. 하나의 RL reward에 전부를 얹으면 verifier의 지연 시간과 reward 분산, 실패 양식이 서로 다른 작업들이 같은 최적화 표면에서 충돌할 수 있다.
 
-Motif Technologies의 **Motif 3**는 이 문제를 전면에 둔 decoder-only MoE 모델이다. 기술 리포트 기준 총 314B parameter 중 token마다 약 13.2B만 활성화하며, 384개 routed expert 가운데 8개를 선택한다. 아키텍처는 GDLA(Grouped Differential Latent Attention), Expert-Specific PolyNorm, 수정한 mHC, 1-layer MTP를 묶고, 256K context까지 학습한다. 더 중요한 차이는 일반 SFT 학생을 만든 뒤 역량별 교사를 따로 훈련하고, 마지막에 **Multi-teacher On-Policy Distillation(MOPD)**으로 단일 모델에 통합하는 post-training 설계다.
+Motif Technologies의 **Motif 3**는 이 문제를 전면에 둔 decoder-only MoE 모델이다. 기술 리포트 기준 총 314B parameter 중 token마다 약 13.2B만 활성화하며, 384개 routed expert 가운데 8개를 선택한다. 아키텍처는 GDLA(Grouped Differential Latent Attention), Expert-Specific PolyNorm, 수정한 mHC, 1-layer MTP를 묶고, 256K context까지 학습한다. 더 중요한 차이는 일반 SFT 학생을 만든 뒤 역량별 교사를 따로 훈련하고, 마지막에 <strong>Multi-teacher On-Policy Distillation(MOPD)</strong>으로 단일 모델에 통합하는 post-training 설계다.
 
 이 글에서 말하는 수치와 성능은 모두 저자가 arXiv 리포트와 모델 카드에 보고한 값이다. 공개 가중치·serving 안내·B200용 학습 예제는 확인할 수 있지만, 외부의 동일 harness 재현 결과와 동의어로 읽어서는 안 된다.
 

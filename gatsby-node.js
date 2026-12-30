@@ -4,9 +4,9 @@ const categories = require("./src/data/categories.json");
 const legacyRedirects = require("./src/data/legacy-redirects.json");
 const tipCategories = require("./src/data/tipCategories.json");
 const {
+  getTagPosts,
   getTagSummaries,
   getTipTagPath,
-  slugifyTag,
 } = require("./src/utils/tags");
 
 const POSTS_PER_BLOG_PAGE = 12;
@@ -264,6 +264,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       component: tagTemplate,
       context: {
         tag: tag.label,
+        postIds: getTagPosts(posts, tag.slug).map((post) => post.id),
         tagSummaries,
       },
     });
@@ -334,9 +335,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       getPagePath: (page) => getTipsTagIndexPath(tag.label, page),
       label: `#${tag.label}`,
       tagSummaries: tipTagSummaries,
-      tipsForIndex: tips.filter((tip) =>
-        tip.frontmatter.tags?.some((tipTag) => slugifyTag(tipTag) === tag.slug),
-      ),
+      tipsForIndex: getTagPosts(tips, tag.slug),
     });
   });
 

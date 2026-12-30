@@ -205,7 +205,7 @@ Q&A 후반부에서 Matt는 coding standards를 에이전트에게 어떻게 전
 
 ## 영상과 공개 자료에서 확인되는 점
 
-확인 가능한 사실부터 정리하면, 영상의 metadata와 oEmbed title은 모두 **`Full Walkthrough: Workflow for AI Coding — Matt Pocock`**로 일치한다. 채널은 AI Engineer, upload date는 2026-04-24로 잡힌다. transcript도 opening에서 Matt가 직접 자신을 teacher라고 소개하고, 이후 AI coding workflow를 워크숍 형식으로 진행한다.
+확인 가능한 사실부터 정리하면, 영상의 metadata와 oEmbed title은 모두 <strong>`Full Walkthrough: Workflow for AI Coding — Matt Pocock`</strong>로 일치한다. 채널은 AI Engineer, upload date는 2026-04-24로 잡힌다. transcript도 opening에서 Matt가 직접 자신을 teacher라고 소개하고, 이후 AI coding workflow를 워크숍 형식으로 진행한다.
 
 공식 chapters는 없다. 그래서 세부 구간은 transcript의 topic shift와 추출 프레임을 기준으로 재구성했다. 이 점은 중요하다. 타임라인은 YouTube가 제공한 chapter 목록이 아니라, 실제 transcript와 화면 변화에서 추론한 독자용 구조다.
 

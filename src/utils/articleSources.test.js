@@ -11,8 +11,16 @@ test("extracts a final numbered Sources section", () => {
 [2] https://example.com/model — Official model page`;
 
   assert.deepEqual(getPostSources(markdown), [
-    { href: "https://arxiv.org/abs/2607.18839", label: "arXiv abstract" },
-    { href: "https://example.com/model", label: "Official model page" },
+    {
+      number: 1,
+      href: "https://arxiv.org/abs/2607.18839",
+      label: "arXiv abstract",
+    },
+    {
+      number: 2,
+      href: "https://example.com/model",
+      label: "Official model page",
+    },
   ]);
 });
 
@@ -30,8 +38,8 @@ test("keeps support for the legacy single-line Sources format", () => {
     "본문\n\nSources: [Paper](https://arxiv.org/abs/1234.5678), https://example.com";
 
   assert.deepEqual(getPostSources(markdown), [
-    { href: "https://arxiv.org/abs/1234.5678", label: "Paper" },
-    { href: "https://example.com", label: "example.com" },
+    { number: 1, href: "https://arxiv.org/abs/1234.5678", label: "Paper" },
+    { number: 2, href: "https://example.com", label: "example.com" },
   ]);
 });
 
@@ -41,11 +49,13 @@ test("extracts Markdown-link bullets from a final Sources section", () => {
 ## Sources
 
 - Paper: [Research title](https://arxiv.org/abs/1234.5678)
-- GitHub: [owner/project](https://github.com/owner/project)`;
+- GitHub: [owner/project](https://github.com/owner/project)
+- https://example.com`;
 
   assert.deepEqual(getPostSources(markdown), [
-    { href: "https://arxiv.org/abs/1234.5678", label: "Paper" },
-    { href: "https://github.com/owner/project", label: "GitHub" },
+    { number: 1, href: "https://arxiv.org/abs/1234.5678", label: "Paper" },
+    { number: 2, href: "https://github.com/owner/project", label: "GitHub" },
+    { number: 3, href: "https://example.com", label: "example.com" },
   ]);
 });
 
@@ -96,4 +106,47 @@ test("returns html unchanged when the post has no sources", () => {
   const html = "<p>본문이다.[1]</p>";
 
   assert.equal(linkPostCitations(html, 0), html);
+});
+
+test("keeps manuscript numbers even when sources are listed out of order", () => {
+  assert.deepEqual(
+    getPostSources("## Sources\n[2] /blog/b/\n[1] [A](/blog/a/)"),
+    [
+      { number: 2, href: "/blog/b/", label: "/blog/b/" },
+      { number: 1, href: "/blog/a/", label: "A" },
+    ],
+  );
+});
+
+test("rejects gaps, duplicates and unreadable source lines", () => {
+  const first = "## Sources\n[1] https://example.com\n";
+  for (const line of [
+    "[3] https://example.org",
+    "[1] https://example.org",
+    "[2] https://example.org 및 https://example.net",
+    "[2] [외부](//example.org)",
+  ]) {
+    assert.throws(() => getPostSources(first + line), /Sources/);
+  }
+  assert.throws(
+    () => getPostSources("Sources: https://example.org (404)"),
+    /URL/,
+  );
+});
+
+test("reads internal links and nested labels in a single source line", () => {
+  assert.deepEqual(
+    getPostSources("Sources: [[행사] 발표](/blog/talk/), /tips/"),
+    [
+      { number: 1, href: "/blog/talk/", label: "[행사] 발표" },
+      { number: 2, href: "/tips/", label: "/tips/" },
+    ],
+  );
+});
+
+test("keeps unstructured bibliographies in the article", () => {
+  assert.deepEqual(
+    getPostSources("## Sources\n[1] 저자, 제목. https://example.org"),
+    [],
+  );
 });

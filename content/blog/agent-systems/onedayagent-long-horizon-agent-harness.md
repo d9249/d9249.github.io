@@ -62,7 +62,7 @@ OneDayAgent의 harness는 이 문제를 하나의 긴 prompt로 감당하지 않
 
 셋째, model 교체는 harness observability와 함께 해야 한다. backend별 success rate뿐 아니라 planning depth, tool-call mix, verification failure, repair frequency를 함께 기록해야 원인을 model capability와 workflow design으로 나눌 수 있다. OneDayAgent의 핵심 가치는 이 operational difference를 보이게 만드는 데 있다.
 
-공개 GitHub repository는 존재하지만 README에는 **“Releasing soon”**만 표시돼 있어 구현·benchmark artifact가 즉시 사용 가능한 상태라고 보기는 어렵다. 따라서 현재는 재현 가능한 production framework라기보다 long-horizon harness의 연구 설계와 평가 관찰로 읽는 편이 정확하다.[3]
+공개 GitHub repository는 존재하지만 README에는 <strong>“Releasing soon”</strong>만 표시돼 있어 구현·benchmark artifact가 즉시 사용 가능한 상태라고 보기는 어렵다. 따라서 현재는 재현 가능한 production framework라기보다 long-horizon harness의 연구 설계와 평가 관찰로 읽는 편이 정확하다.[3]
 
 핵심 메시지는 단순하다. autonomous agent가 하루짜리 request를 처리하려면 더 큰 context window만으로는 부족하다. goal, state, artifact를 분리해 관리하고, 마지막 결과를 검증·수리하는 **harness-level control loop**가 필요하다.[1][2]
 

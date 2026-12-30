@@ -255,7 +255,7 @@ DeepSeek-OCR 자체 inference는 Transformers뿐 아니라 vLLM upstream guide�
 - image+text OCR dataset을 conversation format과 custom collator로 연결하는 예제를 찾는 사람
 - vLLM/Transformers serving 전, 작은 Colab 실험으로 데이터 적합성을 먼저 검증하려는 사람
 
-반대로 CPU-only OCR, 설치형 데스크톱 앱, 완성된 RAG ingestion product, 검증된 대규모 benchmark를 기대한다면 범위가 다르다. 이 항목은 catalog 관점에서 **“DeepSeek-OCR 3B를 Unsloth로 fine-tuning하는 실행 가능한 Colab recipe”**로 저장해둘 만하다.
+반대로 CPU-only OCR, 설치형 데스크톱 앱, 완성된 RAG ingestion product, 검증된 대규모 benchmark를 기대한다면 범위가 다르다. 이 항목은 catalog 관점에서 <strong>“DeepSeek-OCR 3B를 Unsloth로 fine-tuning하는 실행 가능한 Colab recipe”</strong>로 저장해둘 만하다.
 
 ## 참고한 공개 자료
 

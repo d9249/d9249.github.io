@@ -19,7 +19,7 @@ draft: false
 frame 수가 늘면 attention state, KV cache, 누적 drift가 같이 커지고, offline multi-view model처럼 전체 장면을 한 번에 볼 수도 없다.[2]
 반대로 state를 너무 작게 줄이면 초반의 좌표·scale 기준을 잃고, 멀리 돌아온 위치를 다시 맞추기 어려워진다.[2]
 
-`Geometric Context Transformer for Streaming 3D Reconstruction`은 이 균형을 **Geometric Context Attention (GCA)**으로 다룬다. LingBot-Map은 현재 frame과 과거 관측만 사용해 frame별 camera pose와 depth map을 예측하는 feed-forward streaming model이며, 전체 history를 하나의 무거운 cache로 만들기보다 anchor context, local pose-reference window, trajectory memory라는 세 종류의 state를 나눠 둔다.[1][2]
+`Geometric Context Transformer for Streaming 3D Reconstruction`은 이 균형을 <strong>Geometric Context Attention (GCA)</strong>으로 다룬다. LingBot-Map은 현재 frame과 과거 관측만 사용해 frame별 camera pose와 depth map을 예측하는 feed-forward streaming model이며, 전체 history를 하나의 무거운 cache로 만들기보다 anchor context, local pose-reference window, trajectory memory라는 세 종류의 state를 나눠 둔다.[1][2]
 
 프로젝트는 논문만 공개한 상태가 아니다. 공식 project page와 Apache-2.0 GitHub repository가 공개돼 있다.[3][4]
 Hugging Face checkpoint와 평가 pipeline도 공개돼 있다.[5][6]

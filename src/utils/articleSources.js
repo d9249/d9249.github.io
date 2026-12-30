@@ -1,9 +1,8 @@
 const sourceLinePattern = /(?:^|\n)Sources:\s*(.+?)\s*$/i;
 const sourcesSectionPattern = /(?:^|\n)##\s+Sources\s*\n+([\s\S]+?)\s*$/i;
-const numberedSourcePattern =
-  /^\[\d+\]\s+(?:\[([^\]]+)\]\((https?:\/\/[^)]+)\)|(https?:\/\/\S+))(?:\s+[—–-]\s+(.+))?$/;
-const bulletedSourcePattern =
-  /^-\s+(?:(.+?):\s*)?(?:\[([^\]]+)\]\((https?:\/\/[^)]+)\)|(https?:\/\/\S+))(?:\s+[—–-]\s+(.+))?$/;
+const sourcePattern = /^(?:\[(.+)\]\((\S+)\)|(\S+))(?:\s+[—–-]\s+(.+))?$/;
+const sourceListStart = /^(?:\[\d+\]\s+(?:https?:\/\/|\/|\[)|-\s+)/;
+const sourceEntryPattern = /^(?:\[(\d+)\]|-)\s+(.+)$/;
 
 const getSourceLabel = (href) => {
   try {
@@ -32,7 +31,7 @@ const splitSourceList = (sourceLine) => {
 
     const nextSource = sourceLine
       .slice(index + 1)
-      .match(/^\s*(?:https?:\/\/|\[)/);
+      .match(/^\s*(?:https?:\/\/|\/|\[)/);
     if (
       character === "," &&
       bracketDepth === 0 &&
@@ -48,51 +47,46 @@ const splitSourceList = (sourceLine) => {
   return sources.filter(Boolean);
 };
 
-const parseSectionSource = (line) => {
-  const numberedSource = line.match(numberedSourcePattern);
-
-  if (numberedSource) {
-    const href = numberedSource[2] || numberedSource[3];
-    const label =
-      numberedSource[4] || numberedSource[1] || getSourceLabel(href);
-
-    return { href, label };
+const parseSource = (line, number, prefix) => {
+  const match = line.match(sourcePattern);
+  const href = match && (match[2] || match[3]);
+  if (!href || !/^(?:https?:\/\/|\/(?![\\/]))/.test(href)) {
+    throw new Error("Invalid URL in Sources [" + number + "]");
   }
-
-  const bulletedSource = line.match(bulletedSourcePattern);
-
-  if (!bulletedSource) return null;
-
-  const href = bulletedSource[3] || bulletedSource[4];
-  const label =
-    bulletedSource[5] ||
-    bulletedSource[1] ||
-    bulletedSource[2] ||
-    getSourceLabel(href);
-
-  return { href, label };
+  const label = match[4] || prefix || match[1] || getSourceLabel(href);
+  return { number, href, label };
 };
 
 const getPostSources = (rawMarkdownBody) => {
   const sectionMatch = rawMarkdownBody?.match(sourcesSectionPattern);
 
   if (sectionMatch) {
-    return sectionMatch[1]
+    const lines = sectionMatch[1]
       .split("\n")
-      .map((line) => parseSectionSource(line.trim()))
+      .map((line) => line.trim())
       .filter(Boolean);
+    // Leave prose bibliographies in the article if they have no source list.
+    if (!lines.some((line) => sourceListStart.test(line))) return [];
+    const numbers = new Set();
+    return lines.map((line, index) => {
+      const entry = line.match(sourceEntryPattern);
+      if (!entry) throw new Error("Invalid entry in Sources: " + line);
+      const number = entry[1] ? Number(entry[1]) : index + 1;
+      if (number < 1 || number > lines.length || numbers.has(number)) {
+        throw new Error("Missing or duplicate Sources number [" + number + "]");
+      }
+      numbers.add(number);
+      const bullet = !entry[1] && entry[2].match(/^([^:[/]+):\s*(?!\/\/)(.+)$/);
+      return parseSource(bullet ? bullet[2] : entry[2], number, bullet?.[1]);
+    });
   }
 
   const legacyMatch = rawMarkdownBody?.match(sourceLinePattern);
   if (!legacyMatch) return [];
 
-  return splitSourceList(legacyMatch[1]).map((source) => {
-    const markdownLink = source.match(/^\[(.+)\]\((https?:\/\/[^)]+)\)$/);
-    const href = markdownLink ? markdownLink[2] : source;
-    const label = markdownLink ? markdownLink[1] : getSourceLabel(href);
-
-    return { href, label };
-  });
+  return splitSourceList(legacyMatch[1]).map((line, index) =>
+    parseSource(line, index + 1),
+  );
 };
 
 const removePostSources = (html) =>
