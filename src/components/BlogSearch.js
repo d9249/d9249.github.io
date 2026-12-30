@@ -7,13 +7,13 @@ const MAX_RESULTS = 12;
 const RECENT_ITEM_LIMIT = 8;
 
 const BlogSearch = () => {
-  const indexedItems = useSiteSearch();
   const titleId = React.useId();
   const inputId = React.useId();
   const dialogRef = React.useRef(null);
   const inputRef = React.useRef(null);
   const triggerRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
+  const { items: indexedItems, status, retry } = useSiteSearch(open);
   const [query, setQuery] = React.useState("");
   const [ready, setReady] = React.useState(false);
 
@@ -27,10 +27,11 @@ const BlogSearch = () => {
     [indexedItems, query],
   );
   const isSearching = query.trim().length > 0;
-  const results = matches.slice(
-    0,
-    isSearching ? visibleCount : RECENT_ITEM_LIMIT,
-  );
+  const isReady = status === "ready";
+  const results =
+    isReady || isSearching
+      ? matches.slice(0, isSearching ? visibleCount : RECENT_ITEM_LIMIT)
+      : [];
 
   React.useEffect(() => {
     if (!open) {
@@ -166,10 +167,35 @@ const BlogSearch = () => {
               </button>
             </div>
             <div className="search-meta" role="status">
-              {isSearching
-                ? `${matches.length}개 결과 · ${results.length}개 표시`
-                : "최근 글과 팁 · 프로젝트와 주요 페이지도 검색할 수 있습니다."}
+              {status === "loading"
+                ? "글 목록을 불러오는 중"
+                : status === "failed"
+                  ? "글 목록을 불러오지 못했습니다."
+                  : isSearching
+                    ? `${matches.length}개 결과 · ${results.length}개 표시`
+                    : "최근 글과 팁 · 프로젝트와 주요 페이지도 검색할 수 있습니다."}
             </div>
+            {status === "loading" ? (
+              <div className="search-empty search-wait">
+                <span className="search-spinner" aria-hidden="true" />
+                검색할 글을 받고 있습니다. 잠시만 기다려 주세요.
+              </div>
+            ) : null}
+            {status === "failed" ? (
+              <div className="search-empty search-wait">
+                연결을 확인한 뒤 다시 시도해 주세요.
+                <button
+                  className="ui-button"
+                  type="button"
+                  onClick={() => {
+                    inputRef.current?.focus();
+                    retry();
+                  }}
+                >
+                  다시 시도
+                </button>
+              </div>
+            ) : null}
             {results.length ? (
               <div className="search-results">
                 {results.map((post) => (
@@ -189,7 +215,7 @@ const BlogSearch = () => {
                         .join(" / ")}
                     </span>
                     <strong>{post.frontmatter.title}</strong>
-                    <span>{post.frontmatter.description || post.excerpt}</span>
+                    <span>{post.frontmatter.description}</span>
                     {post.frontmatter.tags?.length ? (
                       <span className="search-result-tags">
                         {post.frontmatter.tags.slice(0, 4).map((tag) => (
@@ -217,11 +243,11 @@ const BlogSearch = () => {
                   </button>
                 ) : null}
               </div>
-            ) : (
+            ) : isReady ? (
               <div className="search-empty" role="status">
                 검색 결과가 없습니다. 다른 검색어로 찾아보세요.
               </div>
-            )}
+            ) : null}
           </section>
         </div>
       ) : null}

@@ -75,7 +75,7 @@ serena init
 serena init -b JetBrains
 ```
 
-주의할 점은 PyPI 이름이다. 이 프로젝트의 패키지명은 **`serena-agent`**이고 설치 후 실행 명령이 `serena`다. PyPI에는 별도의 `serena` 패키지도 존재하지만, 그것은 AMQP 클라이언트로 이 프로젝트와 다르다.
+주의할 점은 PyPI 이름이다. 이 프로젝트의 패키지명은 <strong>`serena-agent`</strong>이고 설치 후 실행 명령이 `serena`다. PyPI에는 별도의 `serena` 패키지도 존재하지만, 그것은 AMQP 클라이언트로 이 프로젝트와 다르다.
 
 업데이트와 제거도 `uv tool` 흐름을 따른다.
 

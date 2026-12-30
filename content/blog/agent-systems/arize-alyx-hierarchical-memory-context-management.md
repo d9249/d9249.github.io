@@ -17,13 +17,13 @@ draft: false
 
 AI 에이전트가 실패하는 이유를 아직도 “프롬프트가 덜 정교해서”라고만 보면, 실제 제품에서 가장 자주 터지는 병목을 놓치기 쉽다. 에이전트는 한 번 답하고 끝나는 챗봇이 아니라, 도구를 호출하고, trace를 읽고, 중간 결과를 남기고, 사용자의 후속 질문을 따라가며, 스스로 만든 데이터까지 다시 분석한다. 이 과정에서 context window는 단순한 토큰 제한이 아니라 제품 경험 전체를 흔드는 운영 자원이 된다.
 
-AI Engineer 채널의 발표 **"Hierarchical Memory: Context Management in Agents"**는 이 문제를 Arize의 AI engineering agent인 **Alyx**를 만든 경험으로 설명한다. 발표자인 Sally-Ann DeLucia는 Arize의 product leader이자 Alyx core contributor로, “context engineering이 prompt engineering보다 중요해지는 순간”을 제품 팀의 실패와 수정 과정으로 풀어낸다.
+AI Engineer 채널의 발표 <strong>"Hierarchical Memory: Context Management in Agents"</strong>는 이 문제를 Arize의 AI engineering agent인 **Alyx**를 만든 경험으로 설명한다. 발표자인 Sally-Ann DeLucia는 Arize의 product leader이자 Alyx core contributor로, “context engineering이 prompt engineering보다 중요해지는 순간”을 제품 팀의 실패와 수정 과정으로 풀어낸다.
 
 이 글의 핵심 해석은 간단하다. Alyx의 사례에서 context management는 요약을 잘하는 문제가 아니었다. **무엇을 context에 남기고, 무엇을 memory store에 보내고, 어떤 작업을 sub-agent로 분리하고, 그 전략이 긴 세션에서 실제로 유지되는지 평가하는 아키텍처 문제**였다.
 
 ## 무엇을 다루는 영상인가
 
-이 영상은 약 16분짜리 컨퍼런스 발표다. 공식 챕터와 영어 자막이 제공되며, 설명란은 발표자 LinkedIn만 링크하지만, 같은 주제의 Arize 공식 블로그 **"Managing Memory in AI Agents: Beyond the Context Window"**가 핵심 companion source 역할을 한다. 이 블로그는 Alyx 2.0을 만들며 얻은 context management 전략을 더 구체적인 설계 단위로 정리한다.
+이 영상은 약 16분짜리 컨퍼런스 발표다. 공식 챕터와 영어 자막이 제공되며, 설명란은 발표자 LinkedIn만 링크하지만, 같은 주제의 Arize 공식 블로그 <strong>"Managing Memory in AI Agents: Beyond the Context Window"</strong>가 핵심 companion source 역할을 한다. 이 블로그는 Alyx 2.0을 만들며 얻은 context management 전략을 더 구체적인 설계 단위로 정리한다.
 
 발표 흐름은 꽤 압축적이다. 처음에는 Alyx가 무엇인지와 context engineering 문제를 소개하고, 중반에는 truncation과 summarization이 왜 실패했는지 설명한다. 후반에는 ID 기반 memory store, long-session evals, sub-agent 분리, 그리고 아직 해결되지 않은 long-term memory와 context quality metric 문제로 넘어간다.
 

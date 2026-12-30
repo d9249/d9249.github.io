@@ -87,7 +87,7 @@ KeyFrame-Compass는 이 실패를 진단 가능한 항목으로 바꾼다. bench
 
 ## 실무 관점에서의 해석
 
-KeyFrame-Compass가 던지는 가장 중요한 질문은 “모델이 영상을 잘 만들었는가”가 아니라 **“사용자의 visual plan을 실제로 실행했는가”**다. 광고 storyboard, 제품 데모, 콘텐츠 제작, 게임 컷신처럼 keyframe이 계약에 가까운 workflow에서는 자연스러운 영상 하나보다, 어떤 anchor가 어느 시점에 재현됐는지 확인할 수 있는 평가가 더 중요할 수 있다. 이 benchmark는 controllability를 text alignment의 하위 항목으로 취급하지 않고, 독립적인 제품 품질 축으로 끌어올린다.
+KeyFrame-Compass가 던지는 가장 중요한 질문은 “모델이 영상을 잘 만들었는가”가 아니라 <strong>“사용자의 visual plan을 실제로 실행했는가”</strong>다. 광고 storyboard, 제품 데모, 콘텐츠 제작, 게임 컷신처럼 keyframe이 계약에 가까운 workflow에서는 자연스러운 영상 하나보다, 어떤 anchor가 어느 시점에 재현됐는지 확인할 수 있는 평가가 더 중요할 수 있다. 이 benchmark는 controllability를 text alignment의 하위 항목으로 취급하지 않고, 독립적인 제품 품질 축으로 끌어올린다.
 
 특히 leaderboard의 rank reversal은 배포팀이 평가 목표를 먼저 명시해야 한다는 신호다. reference identity와 composition을 엄격하게 보존해야 한다면 fidelity·ordering 중심 지표가 중요하고, 최종 결과의 cinematography와 audio-video coherence가 더 중요하다면 quality 축의 비중이 달라진다. Seedance 2.0이 joint score에서 앞섰다는 사실은 유용하지만, 그것이 모든 제작 조건에서 최선이라는 뜻은 아니다. benchmark의 가치는 단일 champion을 선언하는 데보다, 그 선택의 비용을 보이게 하는 데 있다.
 

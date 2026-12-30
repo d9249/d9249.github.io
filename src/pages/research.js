@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import Layout from "../components/Layout";
 import TreeCanvas from "../components/TreeCanvas";
 import { PageHeader } from "../components/ui";
@@ -665,12 +666,10 @@ const ResearchPage = () => {
 
 export default ResearchPage;
 
-export const Head = () => (
-  <>
-    <title>Research</title>
-    <meta
-      name="description"
-      content="이상민의 학위논문, SCIE, KCI, 국제/국내 학회 논문과 연구 성과 목록입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Research"
+    description="이상민의 학위논문, SCIE, KCI, 국제/국내 학회 논문과 연구 성과 목록입니다."
+  />
 );

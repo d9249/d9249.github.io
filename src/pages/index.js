@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql, Link } from "gatsby";
 import Layout from "../components/Layout";
 import { ChevronDown } from "lucide-react";
@@ -133,14 +134,12 @@ const IndexPage = ({ data }) => {
 
 export default IndexPage;
 
-export const Head = () => (
-  <>
-    <title>이상민</title>
-    <meta
-      name="description"
-      content="이상민의 AI 연구, 엔터프라이즈 RAG, 문서 OCR, 추천 시스템, 의료영상 연구, CES 수상 제품 개발 경험을 정리한 포트폴리오입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="이상민"
+    description="이상민의 AI 연구, 엔터프라이즈 RAG, 문서 OCR, 추천 시스템, 의료영상 연구, CES 수상 제품 개발 경험을 정리한 포트폴리오입니다."
+  />
 );
 
 export const query = graphql`

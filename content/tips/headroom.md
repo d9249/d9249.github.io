@@ -32,7 +32,7 @@ AI 코딩 에이전트를 오래 쓰면 “모델이 몰라서”보다 **도구
 
 조사 시점 기준 저장소 `chopratejas/headroom`은 Python 중심 프로젝트이고, GitHub Release와 PyPI `headroom-ai` 최신 버전은 `v0.22.4`다. GitHub API와 checked-in `LICENSE` 모두 Apache-2.0으로 확인된다. 다만 PyPI classifier는 `Development Status :: 4 - Beta`이고, npm registry의 `headroom-ai` latest는 `0.1.0`으로 source package/release tarball의 `0.22.4`와 어긋나므로 TypeScript SDK를 도입할 때는 npm 배포 상태를 따로 확인하는 편이 좋다.
 
-![Headroom demo](/images/tips/headroom-demo.gif)
+<video data-demo controls muted loop playsinline preload="none" width="1280" height="720" poster="/images/tips/headroom-demo-poster.webp" src="/images/tips/headroom-demo.mp4" aria-label="Headroom demo"></video>
 
 ## Headroom 개요
 
@@ -48,7 +48,7 @@ Headroom의 핵심은 “큰 맥락을 LLM에 그대로 밀어 넣지 말고, �
 
 ## 설치와 첫 사용법
 
-공식 README와 `pyproject.toml` 기준 Python 패키지명은 **`headroom-ai`**이고, 설치 후 실행 명령이 `headroom`이다.
+공식 README와 `pyproject.toml` 기준 Python 패키지명은 <strong>`headroom-ai`</strong>이고, 설치 후 실행 명령이 `headroom`이다.
 
 ```bash
 pip install "headroom-ai[all]"          # Python, 전체 extras

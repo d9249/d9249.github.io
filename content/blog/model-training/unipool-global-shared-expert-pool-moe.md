@@ -32,7 +32,7 @@ Mixture-of-Experts가 큰 모델을 효율적으로 키우는 표준처럼 자�
 - 서로 다른 깊이에서 사실상 비슷한 변환을 수행하는 expert가 중복 저장될 수 있다.
 - depth를 늘릴 때 expert budget도 선형적으로 커져야 한다는 암묵적 규칙이 굳어진다.
 
-UniPool은 바로 이 지점을 문제로 본다. 논문의 질문은 “MoE를 더 sparse하게 만들 수 있는가?”가 아니라, **expert를 레이어에 귀속시키지 않고도 sparse routing의 장점을 유지할 수 있는가?**에 가깝다.
+UniPool은 바로 이 지점을 문제로 본다. 논문의 질문은 “MoE를 더 sparse하게 만들 수 있는가?”가 아니라, <strong>expert를 레이어에 귀속시키지 않고도 sparse routing의 장점을 유지할 수 있는가?</strong>에 가깝다.
 
 ## 핵심 아이디어 / 구조 / 동작 방식
 

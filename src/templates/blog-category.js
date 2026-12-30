@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import CategoryNav from "../components/CategoryNav";
 import Layout from "../components/Layout";
@@ -32,11 +33,12 @@ const BlogCategoryTemplate = ({ data, pageContext }) => {
 
 export default BlogCategoryTemplate;
 
-export const Head = ({ pageContext }) => (
-  <>
-    <title>{pageContext.label}</title>
-    <meta name="description" content={pageContext.description} />
-  </>
+export const Head = ({ location, pageContext }) => (
+  <PageHead
+    location={location}
+    title={pageContext.label}
+    description={pageContext.description}
+  />
 );
 
 export const query = graphql`

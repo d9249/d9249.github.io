@@ -63,7 +63,7 @@ taxonomy는 세 level로 나뉜다.
 
 judge는 문서 집합과 rubric을 함께 받아 각 항목을 0~4로 채점한다. 문서가 전부 relevance 0이면 나머지 8차원은 아예 skip하는 relevance gate를 두고, 비교 가능한 동일 사실이 둘 이상 없을 때 conflict는 “실패”가 아니라 not-applicable로 다룬다. 무의미한 set-level 점수를 만들어 내지 않기 위한 설계다.
 
-평가 결과를 보면 기존 12개 reranker는 단순한 leader board로 정리되지 않는다. short-form에서 setwise method는 set composition을 직접 다루는 장점으로 높게 나오지만, multi-turn long-form에서는 reasoning-enhanced reranker가 더 강하다. 저자들이 보고한 overall coverage 최고치는 short-form의 SetR **45.85%**, long-form의 ReasonRank **33.05%**다. 강한 방법도 cross-document coordination을 안정적으로 풀지 못했다는 해석이 가능하다.
+평가 결과를 보면 기존 12개 reranker는 단순한 leader board로 정리되지 않는다. short-form에서 setwise method는 set composition을 직접 다루는 장점으로 높게 나오지만, multi-turn long-form에서는 reasoning-enhanced reranker가 더 강하다. 저자들이 보고한 overall coverage 최고치는 short-form의 SetR **45.85%**, long-form의 ReasonRank <strong>33.05%</strong>다. 강한 방법도 cross-document coordination을 안정적으로 풀지 못했다는 해석이 가능하다.
 
 <figure style="margin: 1.8rem 0;">
   <a href="/images/blog/setwiseevalkit-coverage-correlation.webp">

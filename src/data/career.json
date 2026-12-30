@@ -30,7 +30,7 @@
   },
   {
    "id": "ms-thesis-gcn-recommendation-optimization",
-   "title": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법",
+   "title": "추천 시스템에서 그래프 콘볼루션 네트워크 최적화 방법",
    "venue": "Kyonggi University dCollection",
    "year": 2024,
    "grade": "학위",
@@ -260,11 +260,11 @@
    "grade": "국제학회",
    "first_author": 1,
    "authors": "Sangmin Lee, Namgi Kim",
-   "about": "Xception 기반 방사선 이미지 퇴행성 관절염 분류 연구로 APIC-IST Best Paper에 선정되었습니다.",
-   "award": "Best Paper",
+   "about": "Xception 기반 방사선 이미지 퇴행성 관절염 분류 연구로 APIC-IST 2022 우수 논문에 선정되었습니다.",
+   "award": "우수 논문 선정",
    "url": null,
    "pdf": "/evidence/papers/xception-degenerative-arthritis-apicist-2022.pdf",
-   "tags": "APIC-IST, Best Paper"
+   "tags": "APIC-IST, 우수 논문 선정"
   },
   {
    "id": "overlapped-character-cnn-kiit-2021",
@@ -340,7 +340,7 @@
    "result": "대한상공회의소 회장상",
    "dated": "2025-12",
    "given_to": "제품",
-   "about": "A-VLAN의 이전 버전인 AI 항공조업 안전기술이 기업혁신대상에서 받았습니다.",
+   "about": "AI 항공조업 안전기술이 기업혁신대상에서 받았습니다.",
    "tags": "AI Safety, A-VLAN",
    "links": [
     {
@@ -397,10 +397,10 @@
   {
    "id": "apicist-2022",
    "title": "APIC-IST 2022",
-   "result": "Best Paper",
+   "result": "우수 논문 선정",
    "dated": "2022",
    "given_to": "본인",
-   "about": "Xception 기반 퇴행성 관절염 분류 연구가 APIC-IST Best Paper에 선정되었습니다.",
+   "about": "Xception 기반 퇴행성 관절염 분류 연구가 APIC-IST 2022 우수 논문으로 선정되었습니다.",
    "tags": "Medical Imaging, Xception, 1st author",
    "links": []
   },

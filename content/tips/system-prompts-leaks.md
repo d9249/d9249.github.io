@@ -128,5 +128,5 @@ Release나 tag가 없는 저장소라서 `main` 브랜치의 내용은 언제든
 
 - [asgeirtj/system_prompts_leaks GitHub repository](https://github.com/asgeirtj/system_prompts_leaks)
 - [System Prompts Leaks README](https://github.com/asgeirtj/system_prompts_leaks/blob/main/README.md)
-- [CONTRIBUTING.md](https://github.com/asgeirtj/system_prompts_leaks/blob/main/CONTRIBUTING.md)
+- [CONTRIBUTING.md](https://github.com/asgeirtj/system_prompts_leaks/blob/4611a6275f0bd0d4717cb023c6bc1921597d47b4/CONTRIBUTING.md)
 - [MIT LICENSE](https://github.com/asgeirtj/system_prompts_leaks/blob/main/LICENSE)

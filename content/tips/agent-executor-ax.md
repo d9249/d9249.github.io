@@ -166,7 +166,7 @@ AX는 지금 당장 일반 개발자가 매일 쓰는 “AI 코딩 CLI”라기�
 - [google/ax GitHub repository](https://github.com/google/ax)
 - [Agent Executor official site](https://agentexecutor.io)
 - [Google Cloud Blog: Agent Executor, Google’s distributed Agent Runtime](https://cloud.google.com/blog/products/ai-machine-learning/agent-executor-googles-distributed-agent-runtime)
-- [AX Kubernetes deployment guide](https://github.com/google/ax/blob/main/manifests/README.md)
+- [AX Kubernetes deployment guide](https://github.com/google/ax/blob/3db833342612d1ecd7d411f3858b5186eeafb155/manifests/README.md)
 - [Agent Substrate GitHub repository](https://github.com/agent-substrate/substrate)
 - [Google Cloud Blog: Agent Sandbox on GKE and Agent Substrate](https://cloud.google.com/blog/products/containers-kubernetes/bringing-you-agent-sandbox-on-gke-and-agent-substrate)
 - [Agent Executor demo video](https://www.youtube.com/watch?v=L5Iw1IrZ6Nc)

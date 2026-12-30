@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import Layout from "../components/Layout";
 import { Button, Card, Label } from "../components/ui";
 
@@ -23,4 +24,10 @@ const NotFoundPage = () => (
 
 export default NotFoundPage;
 
-export const Head = () => <title>404</title>;
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="404"
+    description="페이지를 찾을 수 없습니다."
+  />
+);

@@ -15,7 +15,7 @@ draft: false
 
 알터자성(altermagnetism)은 최근 스핀트로닉스에서 꽤 중요한 위치를 차지하기 시작한 자기 질서다. 반강자성처럼 전체 순자화는 0에 가까운데도, 특정 결정 대칭 때문에 운동량 공간에서는 spin-up과 spin-down band가 번갈아 갈라진다. 이 덕분에 상대론적 spin-orbit coupling에만 기대지 않고도 spin current를 만들 수 있지만, 동시에 순자화가 없다는 점은 기존 자기장 기반 조작을 어렵게 만든다.
 
-`Two-dimensional alternating ferrimagnetism with strain-controlled half-metallic state and valley polarization`는 이 병목을 겨냥한다. 논문은 **교대 페리자성(alternating ferrimagnetism, AFiM)**이라는 2D 자기상을 제안한다. 핵심은 알터자성의 운동량 의존 스핀 분할을 유지하면서, 두 sublattice의 자기 모멘트를 일부 불균형하게 만들어 유한한 순자화를 함께 갖게 하는 것이다.
+`Two-dimensional alternating ferrimagnetism with strain-controlled half-metallic state and valley polarization`는 이 병목을 겨냥한다. 논문은 <strong>교대 페리자성(alternating ferrimagnetism, AFiM)</strong>이라는 2D 자기상을 제안한다. 핵심은 알터자성의 운동량 의존 스핀 분할을 유지하면서, 두 sublattice의 자기 모멘트를 일부 불균형하게 만들어 유한한 순자화를 함께 갖게 하는 것이다.
 
 이 글은 AI 모델 논문이 아니라 응집물질/스핀트로닉스 소재 논문이다. 그래도 흥미로운 이유는 명확하다. 스핀 기반 소자에서 중요한 것은 단순히 “자기 질서가 있다”가 아니라, **스핀 분극, valley 선택성, 외부 조작 가능성, 상온 이상 질서**가 한 물질 플랫폼 안에서 얼마나 함께 움직이느냐다. 이 논문은 V2Te2O 계열의 이론 계산을 통해 그 조합을 하나의 설계 원리로 묶으려 한다.
 

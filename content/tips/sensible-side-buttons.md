@@ -123,4 +123,4 @@ SensibleSideButtons는 “작지만 정확한 불편”을 겨냥한 좋은 macO
 - [SensibleSideButtons official website](https://sensible-side-buttons.archagon.net/)
 - [SensibleSideButtons Releases](https://github.com/archagon/sensible-side-buttons/releases)
 - [SensibleSideButtons README](https://github.com/archagon/sensible-side-buttons/blob/master/README.md)
-- [SensibleSideButtons source: AppDelegate.m](https://github.com/archagon/sensible-side-buttons/blob/master/SideButtonFixer/AppDelegate.m)
+- [SensibleSideButtons source: AppDelegate.m](https://github.com/archagon/sensible-side-buttons/blob/5e952a0b15d1b2c26faa17f5b262acc95ea4b11e/SideButtonFixer/AppDelegate.m)

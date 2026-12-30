@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../../utils/PageHead";
 import Layout from "../../components/Layout";
 import { PageHeader } from "../../components/ui";
 import { Sentences } from "../../utils/sentences";
@@ -115,12 +116,10 @@ const DaconCompetitionsPage = () => (
 
 export default DaconCompetitionsPage;
 
-export const Head = () => (
-  <>
-    <title>DACON Competitions</title>
-    <meta
-      name="description"
-      content={`이상민의 DACON 경진대회 ${daconCompetitionItems.length}개 참가 이력과 주요 성과입니다.`}
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="DACON Competitions"
+    description={`이상민의 DACON 경진대회 ${daconCompetitionItems.length}개 참가 이력과 주요 성과입니다.`}
+  />
 );

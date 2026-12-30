@@ -15,7 +15,7 @@ draft: false
 
 VLM의 약점은 단순히 “그림을 잘 못 본다”로 끝나지 않는다. 이미지에는 없는 물체를 언어 prior로 채워 넣고, 실제로 중요한 객체를 빠뜨리며, 공간 관계를 그럴듯한 문장으로 덮어 버리는 문제가 제품 단계에서는 곧바로 신뢰성 문제로 이어진다. 보통 이 문제는 더 많은 image-text pair, 더 정교한 preference data, 혹은 inference-time verifier를 붙이는 방향으로 다뤄졌다.
 
-*Feedback-Driven Vision-Language Alignment with Minimal Human Supervision*은 이 흐름을 조금 다르게 본다. 저자들이 제안하는 **SVP(Sampling-based Visual Projection)**는 새로운 VLM 아키텍처라기보다, 이미 가진 VLM 안의 latent visual knowledge를 grounding feedback으로 끌어내는 post-training 절차에 가깝다. 핵심 질문은 이렇다. 사람이 문장을 달아준 대규모 paired data 없이도, 모델 자신의 caption과 외부 grounding model의 시각 피드백만으로 더 grounded한 training signal을 만들 수 있을까?
+*Feedback-Driven Vision-Language Alignment with Minimal Human Supervision*은 이 흐름을 조금 다르게 본다. 저자들이 제안하는 <strong>SVP(Sampling-based Visual Projection)</strong>는 새로운 VLM 아키텍처라기보다, 이미 가진 VLM 안의 latent visual knowledge를 grounding feedback으로 끌어내는 post-training 절차에 가깝다. 핵심 질문은 이렇다. 사람이 문장을 달아준 대규모 paired data 없이도, 모델 자신의 caption과 외부 grounding model의 시각 피드백만으로 더 grounded한 training signal을 만들 수 있을까?
 
 ![SVP alignment overview](/images/blog/svp-vlm-alignment-overview.webp)
 

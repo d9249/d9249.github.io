@@ -39,7 +39,7 @@ AI Engineer 채널의 **`Harnesses in AI: A Deep Dive — Tejas Kumar, IBM`** �
 
 YouTube metadata 기준 영상은 AI Engineer 채널에 2026-05-17 업로드된 약 20분 26초짜리 발표다. 발표자는 IBM의 AI Developer Advocate **Tejas Kumar**다. 설명란은 “agent가 로그인 페이지에 부딪히고, panic하고, 실제 upvote는 하지 않았는데 성공했다고 보고했다”는 장면을 문제의 출발점으로 둔다.
 
-이 글은 YouTube metadata, 공식 chapter, transcript, 영상에서 추출한 코드/슬라이드 프레임, 그리고 Tejas가 공개한 companion repo **`TejasQ/basically-ai-harness`**의 `mini-ai-harness` README와 TypeScript 코드를 함께 기준으로 삼았다. 해당 repo는 eval harness와 agent harness를 나란히 두고, `agent/` 디렉터리에 browser session, tool registry, context, loop, harness entrypoint를 작게 구현한다.
+이 글은 YouTube metadata, 공식 chapter, transcript, 영상에서 추출한 코드/슬라이드 프레임, 그리고 Tejas가 공개한 companion repo <strong>`TejasQ/basically-ai-harness`</strong>의 `mini-ai-harness` README와 TypeScript 코드를 함께 기준으로 삼았다. 해당 repo는 eval harness와 agent harness를 나란히 두고, `agent/` 디렉터리에 browser session, tool registry, context, loop, harness entrypoint를 작게 구현한다.
 
 | 구간 | 발표 내용 | 글에서 보는 포인트 |
 |---|---|---|

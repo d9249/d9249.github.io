@@ -6,6 +6,13 @@ const clampSlideIndex = (index, length) => {
   return Math.min(Math.max(index, 0), length - 1);
 };
 
+// "#15" → 14; anything that is not a slide of this deck → null
+const slideIndexFromHash = (hash, length) => {
+  const number = /^#\d+$/.test(hash) ? Number(hash.slice(1)) : 0;
+
+  return number >= 1 && number <= length ? number - 1 : null;
+};
+
 const fullscreenEvents = [
   "fullscreenchange",
   "webkitfullscreenchange",
@@ -97,6 +104,7 @@ const unlockOrientation = () => {
 
 export {
   clampSlideIndex,
+  slideIndexFromHash,
   fullscreenEvents,
   getFullscreenElement,
   requestNativeFullscreen,

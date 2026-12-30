@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import Layout from "../components/Layout";
 import ProjectRows, { projectId } from "../components/ProjectRows";
@@ -98,7 +99,7 @@ const ProjectsPage = ({ data }) => {
             unit: "projects",
           }}
           title="프로젝트"
-          lead="현업과 연구실에서 직접 설계하고 운영한 AI 시스템입니다. 나무의 가지 하나가 프로젝트 하나이고, 열매는 그 프로젝트가 낸 성과입니다. 줄을 누르면 한 일과 스택이 펼쳐집니다."
+          lead="현업과 연구실에서 직접 설계하고 개발한 AI 제품과 연구입니다. 나무의 가지 하나가 프로젝트 하나이고, 열매는 그 프로젝트가 낸 성과입니다. 줄을 누르면 한 일과 스택이 펼쳐집니다."
           aside={
             <TreeCanvas
               grow
@@ -126,11 +127,12 @@ const ProjectsPage = ({ data }) => {
 
 export default ProjectsPage;
 
-export const Head = () => (
-  <>
-    <title>Projects</title>
-    <meta name="description" content="이상민의 연구 프로젝트 목록입니다." />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Projects"
+    description="이상민의 연구 프로젝트 목록입니다."
+  />
 );
 
 export const query = graphql`

@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import TipsIndex from "../components/TipsIndex";
 import { getTipTagPath } from "../utils/tags";
@@ -29,7 +30,7 @@ const TipsIndexTemplate = ({ data, pageContext }) => (
 
 export default TipsIndexTemplate;
 
-export const Head = ({ pageContext }) => {
+export const Head = ({ location, pageContext }) => {
   const currentPage = pageContext.currentPage || 1;
   const pageCount = pageContext.pageCount || 1;
   const baseTitle = pageContext.activeTag
@@ -45,8 +46,7 @@ export const Head = ({ pageContext }) => {
 
   return (
     <>
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <PageHead location={location} title={title} description={description} />
       {currentPage > 1 ? (
         <link
           rel="prev"

@@ -149,6 +149,6 @@ X-AnyLabeling은 “웹 기반 annotation 운영 플랫폼”을 대체한다기
 - [X-AnyLabeling custom model documentation](https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/custom_model.md)
 - [X-AnyLabeling Chatbot documentation](https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/chatbot.md)
 - [X-AnyLabeling VQA documentation](https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/vqa.md)
-- [X-AnyLabeling PaddleOCR documentation](https://github.com/CVHub520/X-AnyLabeling/blob/main/docs/en/paddle_ocr.md)
+- [X-AnyLabeling PaddleOCR documentation](https://github.com/CVHub520/X-AnyLabeling/blob/40a11f391fb95f8c97e285990b6bcc974b353358/docs/en/paddle_ocr.md)
 - [x-anylabeling-cvhub PyPI package](https://pypi.org/project/x-anylabeling-cvhub/)
 - [X-AnyLabeling-Server repository](https://github.com/CVHub520/X-AnyLabeling-Server)

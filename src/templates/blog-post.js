@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql, Link } from "gatsby";
 import Layout from "../components/Layout";
 import BlogArticleBody from "../components/BlogArticleBody";
@@ -121,13 +122,13 @@ const BlogPostTemplate = ({ data, pageContext }) => {
               <div className="source-card post-sources-card">
                 <div className="meta">Sources</div>
                 <div className="post-source-list">
-                  {postSources.map((source, index) => (
+                  {postSources.map((source) => (
                     <a
-                      key={source.href}
-                      id={`post-source-${index + 1}`}
+                      key={source.number}
+                      id={`post-source-${source.number}`}
                       href={source.href}
                     >
-                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <span>{String(source.number).padStart(2, "0")}</span>
                       <strong>{source.label}</strong>
                       <code>{source.href}</code>
                     </a>
@@ -144,11 +145,14 @@ const BlogPostTemplate = ({ data, pageContext }) => {
 
 export default BlogPostTemplate;
 
-export const Head = ({ data }) => (
-  <>
-    <title>{data.post.frontmatter.title}</title>
-    <meta name="description" content={data.post.frontmatter.description} />
-  </>
+export const Head = ({ location, data }) => (
+  <PageHead
+    location={location}
+    title={data.post.frontmatter.title}
+    description={data.post.frontmatter.description}
+    image={data.post.frontmatter.image}
+    type="article"
+  />
 );
 
 export const query = graphql`
@@ -163,6 +167,7 @@ export const query = graphql`
         category
       }
       frontmatter {
+        image
         title
         date(formatString: "YYYY.MM.DD")
         description

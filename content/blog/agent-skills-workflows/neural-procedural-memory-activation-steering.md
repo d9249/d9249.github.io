@@ -19,7 +19,7 @@ LLM agent의 메모리라고 하면 보통 RAG를 떠올린다. 과거 기록을
 
 하지만 절차 기억은 다르다. “물건을 목적지에 넣기 전에 필요한 상태로 먼저 바꿔라”는 규칙을 agent가 읽었다고 해서, 실제 ALFWorld 환경에서 bowl을 씻고 cabinet에 넣는 순서를 항상 지키는 것은 아니다. 논문 `Neural Procedural Memory: Empowering LLM Agents with Implicit Activation Steering`은 이 간극을 **text-action disconnect**라고 부른다. 모델이 문장을 이해하는 것과, 긴 action trajectory에서 그 절차를 끝까지 실행하는 것은 다른 문제라는 뜻이다.
 
-이 논문의 제안인 **Neural Procedural Memory(NPM)**는 절차 기억을 텍스트로만 저장하지 않는다. 과거 trajectory의 성공/실패 대비를 모델 activation 공간의 steering vector로 바꾸고, 추론 시점에 residual stream에 더한다. 즉 “이 workflow를 읽어라”가 아니라, “이 task에서 실패 모드에서 성공 모드로 이동하는 activation 방향을 직접 켜라”에 가깝다.
+이 논문의 제안인 <strong>Neural Procedural Memory(NPM)</strong>는 절차 기억을 텍스트로만 저장하지 않는다. 과거 trajectory의 성공/실패 대비를 모델 activation 공간의 steering vector로 바꾸고, 추론 시점에 residual stream에 더한다. 즉 “이 workflow를 읽어라”가 아니라, “이 task에서 실패 모드에서 성공 모드로 이동하는 activation 방향을 직접 켜라”에 가깝다.
 
 <figure style="margin: 1.8rem 0;">
   <img

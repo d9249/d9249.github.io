@@ -59,8 +59,8 @@ AMVL의 비대칭성은 두 KL loss에서 나온다.
 
 | 항목 | 업데이트 대상 | 역할 | 직관 |
 |---|---|---|---|
-| Forward prior alignment | prior | `KL(sg[qφ(Z|x,y)] || pθ(Z|x))` | posterior가 찾은 유용한 latent state를 prior가 따라가게 한다 |
-| Reverse posterior regularization | posterior | `KL(sg[pθ(Z|x)] || qφ(Z|x,y))` | posterior가 prior가 도달할 수 없는 answer-dependent 영역으로 도망가지 못하게 한다 |
+| Forward prior alignment | prior | `KL(sg[qφ(Z\|x,y)] \|\| pθ(Z\|x))` | posterior가 찾은 유용한 latent state를 prior가 따라가게 한다 |
+| Reverse posterior regularization | posterior | `KL(sg[pθ(Z\|x)] \|\| qφ(Z\|x,y))` | posterior가 prior가 도달할 수 없는 answer-dependent 영역으로 도망가지 못하게 한다 |
 | Next-token prediction | decoder/model | posterior sample을 조건으로 답 생성 | latent가 실제 answer likelihood에 도움이 되도록 한다 |
 
 여기서 `sg`는 stop-gradient다. Forward KL에서는 posterior 쪽 gradient를 끊어 prior만 움직인다. Reverse KL에서는 prior 쪽 gradient를 끊어 posterior만 규제한다. 즉 AMVL은 posterior를 유용한 teacher로 쓰지만, 그 teacher가 정답을 훔쳐보는 방향으로 과하게 움직이면 reverse KL로 다시 잡아당긴다.

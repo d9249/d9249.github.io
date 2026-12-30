@@ -37,7 +37,7 @@ WebSwarm의 출발점은 고정 plan의 반대다. 검색이 진행되며 eviden
 
 ## 핵심 아이디어 / 구조 / 동작 방식
 
-논문은 실행 중 만들어지는 트리를 \(\mathcal{T}=(\mathcal{V},\mathcal{E})\)로 둔다. root node는 원래 질문을 받고, 각 non-root node는 local objective \(q_v\)와 mode \(m_v\)를 받는다. edge는 하나의 delegation이며, node는 local task를 직접 해결하거나 child node를 만들어 더 세분화할 수 있다. child 결과 집합 \(R_v\)가 돌아오면 parent는 근거가 충분한지 판단해 answer를 올리거나, 방향을 고치거나, 추가 delegation을 만든다.
+논문은 실행 중 만들어지는 트리를 T = (V, E)로 둔다. root node는 원래 질문을 받고, 각 non-root node는 local objective qᵥ와 mode mᵥ를 받는다. edge는 하나의 delegation이며, node는 local task를 직접 해결하거나 child node를 만들어 더 세분화할 수 있다. child 결과 집합 Rᵥ가 돌아오면 parent는 근거가 충분한지 판단해 answer를 올리거나, 방향을 고치거나, 추가 delegation을 만든다.
 
 공식 repository가 제공하는 method overview는 이 흐름을 한 사례로 보여준다. 먼저 deep node가 인물의 간접 단서를 푼다. 그 답을 받은 뒤 wide node가 transfer-history table을 만들고, entity collection과 parallel atom node가 brand·object·attribute별 정보를 채운다. 오른쪽의 mode palette와 아래쪽의 guidance blocks는, 같은 트리 안에서 “무엇을 찾을지”와 “어떻게 협업할지”를 분리하려는 의도를 보여 준다.
 

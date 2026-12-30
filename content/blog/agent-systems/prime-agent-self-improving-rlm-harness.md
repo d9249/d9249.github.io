@@ -16,8 +16,8 @@ draft: false
 
 긴 작업을 하는 agent가 무너질 때, 원인은 언제나 모델의 추론 부족일까. 앞선 결정을 잃고, 실행 중인 하위 작업을 추적하지 못하고, 파일·로그·검증 결과를 다음 turn에 제대로 다시 가져오지 못해서 실패하는 경우도 많다. `Prime Agent: A Self-Improving RLM Harness`는 이 문제를 model weight나 prompt 한 장의 문제가 아니라, **모델의 문맥 바깥에 상태와 계산을 어떻게 남길지**의 문제로 다룬다.[1][2]
 
-Prime Intellect가 공개한 Prime Agent는 long-horizon evaluation과 coding workflow를 위한 오픈소스 agent harness다.[1][7]
-persistent IPython REPL을 model의 programmatic control surface로 두고, `rlm(...)`으로 독립된 하위 agent session을 만들며, history·memory·skill·prompt·subagent specification을 Continual Harness 상태로 보존한다.[1][7][11]
+Prime Intellect가 공개한 Prime Agent는 long-horizon evaluation과 coding workflow를 위한 오픈소스 agent harness다.[1][5]
+persistent IPython REPL을 model의 programmatic control surface로 두고, `rlm(...)`으로 독립된 하위 agent session을 만들며, history·memory·skill·prompt·subagent specification을 Continual Harness 상태로 보존한다.[1][5][7]
 
 <figure style="margin: 1.8rem 0;">
   <img
@@ -35,8 +35,8 @@ persistent IPython REPL을 model의 programmatic control surface로 두고, `rlm
 일반적인 chat agent에서 활성 문맥은 한 번의 model invocation이 직접 읽는 작업 공간이다.[2] 그러나 실제 장기 작업에는 이미 실행한 명령, 큰 파일의 중간 분석, 결과를 기다리는 subagent, 검증 로그, 다음번에도 써야 할 절차처럼 문맥 창에 모두 넣기 어렵거나 넣을 필요가 없는 상태가 계속 생긴다.[2] 논문은 이를 “언제 무엇을 prompt로 직렬화할지”와 “무엇을 주소 지정 가능한 외부 상태로 남길지”를 함께 설계하는 문제로 본다.[2]
 
 Prime Agent의 관점에서 하네스는 단순 tool wrapper가 아니다.[2]
-정보 관리는 어떤 상태가 compaction·detach·restart 뒤에도 살아남는지를 결정하고, 계산 관리는 모델이 선택한 action을 코드·도구·recursive session에 연결한다.[10][12]
-daemon은 root와 child의 lifecycle을 소유하고, session artifact는 재접속·복구의 기반이 된다.[10][12]
+정보 관리는 어떤 상태가 compaction·detach·restart 뒤에도 살아남는지를 결정하고, 계산 관리는 모델이 선택한 action을 코드·도구·recursive session에 연결한다.[6][8]
+daemon은 root와 child의 lifecycle을 소유하고, session artifact는 재접속·복구의 기반이 된다.[6][8]
 
 ## 핵심 아이디어 / 구조 / 동작 방식
 
@@ -57,15 +57,15 @@ daemon은 root와 child의 lifecycle을 소유하고, session artifact는 재접
 
 각 층은 다른 방식으로 바뀐다.[2]
 fine-tuning은 L0를, compaction은 L1을, REPL value 및 subagent의 생성·보존·정리는 L2를 바꾼다.[2]
-L3의 Continual Harness는 trajectory에서 얻은 근거를 prompt note, memory, skill, subagent specification 같은 typed state의 versioned update로 남기며, base system prompt 자체는 바꾸지 않고 rollback 가능한 기록을 유지한다고 설명한다.[2][7]
+L3의 Continual Harness는 trajectory에서 얻은 근거를 prompt note, memory, skill, subagent specification 같은 typed state의 versioned update로 남기며, base system prompt 자체는 바꾸지 않고 rollback 가능한 기록을 유지한다고 설명한다.[2][5]
 
 ### RLM은 “도구 모음”보다 code-first 제어면에 가깝다
 
-Prime Agent의 기본 model-facing tool은 persistent IPython이다.[7][11]
-파일 읽기·편집, shell command, 변환, skill 호출, subagent 위임을 각기 다른 built-in UI tool로 나누기보다 Python code에서 조합한다.[11]
-`rlm(...)` 호출은 child의 최종 답을 즉시 반환하는 completion API가 아니라, 별도 context·kernel·session directory를 가진 child session의 admission handle을 돌려준다.[7][11]
+Prime Agent의 기본 model-facing tool은 persistent IPython이다.[5][7]
+파일 읽기·편집, shell command, 변환, skill 호출, subagent 위임을 각기 다른 built-in UI tool로 나누기보다 Python code에서 조합한다.[7]
+`rlm(...)` 호출은 child의 최종 답을 즉시 반환하는 completion API가 아니라, 별도 context·kernel·session directory를 가진 child session의 admission handle을 돌려준다.[5][7]
 
-이 설계는 parent의 L1을 필요한 decision 중심으로 유지하는 대신, 대용량 중간값·실험 code·여러 child의 독립 실행을 L2에 남긴다는 선택이다.[11] 공식 RLM 문서는 parent와 descendant의 session tree, parent-scoped child registry, direct message가 compaction·kernel restart·parent restore 뒤에도 이어지는 lifecycle을 목표로 한다고 설명한다.[11][12]
+이 설계는 parent의 L1을 필요한 decision 중심으로 유지하는 대신, 대용량 중간값·실험 code·여러 child의 독립 실행을 L2에 남긴다는 선택이다.[7] 공식 RLM 문서는 parent와 descendant의 session tree, parent-scoped child registry, direct message가 compaction·kernel restart·parent restore 뒤에도 이어지는 lifecycle을 목표로 한다고 설명한다.[7][8]
 
 | 운영 표면 | Prime Agent가 분리하는 역할 | 실무에서 확인할 질문 |
 |---|---|---|
@@ -77,9 +77,9 @@ Prime Agent의 기본 model-facing tool은 persistent IPython이다.[7][11]
 
 ### 장기 실행은 계속 돌리는 기능이 아니라 종료 계약이다
 
-Prime Agent는 persistent goal, heartbeat, schedule, autonomous mode를 같은 worker/session runtime에 연결한다.[12] autonomous mode는 turn·token·wall-clock budget과 user-defined quality gate 안에서 continuation을 허용하며, 문서도 limit 도달이나 gate 하나의 통과가 task 전체 성공을 자동 보장하지는 않는다고 구분한다.[12]
+Prime Agent는 persistent goal, heartbeat, schedule, autonomous mode를 같은 worker/session runtime에 연결한다.[8] autonomous mode는 turn·token·wall-clock budget과 user-defined quality gate 안에서 continuation을 허용하며, 문서도 limit 도달이나 gate 하나의 통과가 task 전체 성공을 자동 보장하지는 않는다고 구분한다.[8]
 
-compaction 역시 완료 판정이 아니다.[14] context가 threshold를 넘으면 오래된 대화를 structured summary로 바꾸고 최근 메시지를 남기지만, summary·kept boundary·token count·읽고 수정한 file 목록을 기록해 다음 session context를 재구성하는 복구 절차다.[14]
+compaction 역시 완료 판정이 아니다.[10] context가 threshold를 넘으면 오래된 대화를 structured summary로 바꾸고 최근 메시지를 남기지만, summary·kept boundary·token count·읽고 수정한 file 목록을 기록해 다음 session context를 재구성하는 복구 절차다.[10]
 
 ## 공개된 근거에서 확인되는 점
 
@@ -87,27 +87,27 @@ compaction 역시 완료 판정이 아니다.[14] context가 threshold를 넘으
 
 long-context 표에서도 모델별·task별 ordering은 바뀐다.[2] 논문은 여러 long-context·coding task에서 경쟁력을 보고하지만, Table 1의 굵은 표시가 statistical significance를 뜻하지 않는다고 명시한다.[2] 이 글에서 더 중요한 근거는 단일 benchmark의 승패보다, context·REPL·subagent·persistent state를 함께 평가 가능한 execution substrate로 제시했다는 점이다.[2]
 
-공개 범위는 연구용 코드만 있는 상태를 넘는다.[3][5]
-GitHub repository는 MIT License이며, 현재 stable `v0.8.1` release에는 설치용 archive, 분리된 core/TUI package archive, `SHA256SUMS`, stable marker가 포함돼 있다.[3][5][13]
-release note에는 새 session에서 기본 RLM recursion depth를 1에서 2로 변경한 점도 기록돼 있다.[5]
+공개 범위는 연구용 코드만 있는 상태를 넘는다.[3][4]
+GitHub repository는 MIT License이며, 글을 쓴 시점의 stable `v0.8.1` release에는 설치용 archive, 분리된 core/TUI package archive, `SHA256SUMS`, stable marker가 포함돼 있다.[3][4][9]
+release note에는 새 session에서 기본 RLM recursion depth를 1에서 2로 변경한 점도 기록돼 있다.[4]
 
-다만 오픈소스 agent runtime을 “안전한 sandbox”로 오해해서는 안 된다.[7][11]
-README와 RLM 문서는 model-generated Python 및 project command가 worker의 운영체제 권한으로 실행되며, worker/kernel 분리는 lifecycle·recovery를 위한 것이지 security sandbox가 아니라고 명시한다.[7][11]
-신뢰하지 않는 repository, instruction, skill은 별도 sandbox 또는 제한된 환경에서 다뤄야 한다.[7][11]
+다만 오픈소스 agent runtime을 “안전한 sandbox”로 오해해서는 안 된다.[5][7]
+README와 RLM 문서는 model-generated Python 및 project command가 worker의 운영체제 권한으로 실행되며, worker/kernel 분리는 lifecycle·recovery를 위한 것이지 security sandbox가 아니라고 명시한다.[5][7]
+신뢰하지 않는 repository, instruction, skill은 별도 sandbox 또는 제한된 환경에서 다뤄야 한다.[5][7]
 
 ## 실무 관점에서의 해석
 
-Prime Agent가 던지는 가장 유용한 질문은 “더 큰 context window가 필요한가”보다 **어떤 상태를 L1에 계속 들고 있어야 하고, 어떤 상태를 L2/L3에 남겨 필요할 때 꺼낼 것인가**다.[2][14]
-보고서·codebase·실험 log처럼 큰 증거가 누적되는 작업에서는, context를 요약만 하는 것보다 재검색 가능한 artifact, typed memory, reusable skill, retained subagent를 서로 다른 lifetime으로 관리하는 편이 더 검토 가능하다.[2][14]
+Prime Agent가 던지는 가장 유용한 질문은 “더 큰 context window가 필요한가”보다 **어떤 상태를 L1에 계속 들고 있어야 하고, 어떤 상태를 L2/L3에 남겨 필요할 때 꺼낼 것인가**다.[2][10]
+보고서·codebase·실험 log처럼 큰 증거가 누적되는 작업에서는, context를 요약만 하는 것보다 재검색 가능한 artifact, typed memory, reusable skill, retained subagent를 서로 다른 lifetime으로 관리하는 편이 더 검토 가능하다.[2][10]
 
-도입 순서는 기능을 전부 켜는 것보다 상태 계약을 좁히는 편이 낫다.[12]
-첫째, 완료 기준과 external verifier가 있는 단일 long-running task부터 고른다.[12]
-둘째, 이번 작업의 임시 code/value와 다음 작업에도 남길 memory·skill을 섞지 않는다.[2][12]
-셋째, local refinement·version history·rollback이 있어도 global prompt나 executable skill 변경은 diff review와 human gate를 거친다.[7][12]
+도입 순서는 기능을 전부 켜는 것보다 상태 계약을 좁히는 편이 낫다.[8]
+첫째, 완료 기준과 external verifier가 있는 단일 long-running task부터 고른다.[8]
+둘째, 이번 작업의 임시 code/value와 다음 작업에도 남길 memory·skill을 섞지 않는다.[2][8]
+셋째, local refinement·version history·rollback이 있어도 global prompt나 executable skill 변경은 diff review와 human gate를 거친다.[5][8]
 
-또한 agent tree의 비용을 합산해야 한다.[12]
-subagent를 많이 만들수록 병렬성은 얻지만, token·time·message queue·검증 책임도 root session에 함께 쌓인다.[10][12]
-persistent kernel과 daemon은 편리함을 주지만 sandbox가 아니므로, credential·destructive command·untrusted instruction에는 최소 권한·격리·독립 검증을 별도로 둬야 한다.[10][11][12]
+또한 agent tree의 비용을 합산해야 한다.[8]
+subagent를 많이 만들수록 병렬성은 얻지만, token·time·message queue·검증 책임도 root session에 함께 쌓인다.[6][8]
+persistent kernel과 daemon은 편리함을 주지만 sandbox가 아니므로, credential·destructive command·untrusted instruction에는 최소 권한·격리·독립 검증을 별도로 둬야 한다.[6][7][8]
 
 결국 이 논문은 agent의 실력을 model 하나의 property로만 보지 않는다.[1][2]
 **실행을 지속시키는 daemon, 문맥 밖에서 계산하는 REPL, 재귀적으로 분업하는 session, 근거를 남기는 harness state, 그리고 검증 가능한 종료 조건**을 함께 설계해야 long-horizon capability를 재현 가능하게 측정할 수 있다는 주장이다.[1][2]
@@ -118,10 +118,10 @@ Prime Agent의 수치들은 아직 저자 환경의 보고로 신중히 읽어�
 [1] https://arxiv.org/abs/2608.23552
 [2] https://arxiv.org/html/2608.23552v1
 [3] https://api.github.com/repos/PrimeIntellect-ai/prime-agent
-[5] https://api.github.com/repos/PrimeIntellect-ai/prime-agent/releases/latest
-[7] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/main/README.md
-[10] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/main/packages/coding-agent/docs/architecture.md
-[11] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/main/packages/coding-agent/docs/rlm.md
-[12] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/main/packages/coding-agent/docs/long-running-agents.md
-[13] https://api.github.com/repos/PrimeIntellect-ai/prime-agent/contents/LICENSE
-[14] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/main/packages/coding-agent/docs/compaction.md
+[4] https://api.github.com/repos/PrimeIntellect-ai/prime-agent/releases/tags/v0.8.1
+[5] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.8.1/README.md
+[6] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.8.1/packages/coding-agent/docs/architecture.md
+[7] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.8.1/packages/coding-agent/docs/rlm.md
+[8] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.8.1/packages/coding-agent/docs/long-running-agents.md
+[9] https://api.github.com/repos/PrimeIntellect-ai/prime-agent/contents/LICENSE
+[10] https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.8.1/packages/coding-agent/docs/compaction.md

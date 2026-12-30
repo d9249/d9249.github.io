@@ -146,10 +146,10 @@ OpenCodeReview는 “AI가 코드 리뷰를 완전히 대신한다”는 식으�
 
 ## 참고한 공개 자료
 
-- [alibaba/open-code-review Korean README](https://github.com/alibaba/open-code-review/blob/main/README.ko-KR.md)
+- [alibaba/open-code-review Korean README](https://github.com/alibaba/open-code-review/blob/ce11f374fd555fd4c0b60a62d0a4d8ebe6a3e952/README.ko-KR.md)
 - [alibaba/open-code-review GitHub repository](https://github.com/alibaba/open-code-review)
 - [Open Code Review official site](https://alibaba.github.io/open-code-review/)
 - [@alibaba-group/open-code-review on npm](https://www.npmjs.com/package/@alibaba-group/open-code-review)
 - [OpenCodeReview v1.5.0 GitHub Release](https://github.com/alibaba/open-code-review/releases/tag/v1.5.0)
-- [OpenCodeReview Security Policy](https://github.com/alibaba/open-code-review/blob/main/SECURITY.md)
+- [OpenCodeReview Security Policy](https://github.com/alibaba/open-code-review/blob/10a02c85080da454af5e6151e26c1ce035d01bb5/SECURITY.md)
 - [GitHub Actions integration example](https://github.com/alibaba/open-code-review/tree/main/examples/github_actions)

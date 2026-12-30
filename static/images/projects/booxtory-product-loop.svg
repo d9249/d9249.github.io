@@ -21,7 +21,7 @@
   </defs>
   <rect class="bg" width="1200" height="680"/>
   <text class="title" x="60" y="58">booxTory AI Reading Product Loop</text>
-  <text class="sub" x="60" y="86">책 페이지가 독서 질문, 음성, 퀴즈, 추천으로 이어지는 흐름</text>
+  <text class="sub" x="60" y="86">책 페이지가 독서 질문, 소리, 음성, 퀴즈로 이어지는 흐름</text>
 
   <g class="node" transform="translate(60 148)">
     <rect width="210" height="116"/>
@@ -83,7 +83,7 @@
       <tspan x="135" dy="0">Learning</tspan>
       <tspan x="135" dy="26">Outputs</tspan>
     </text>
-    <text class="sub" x="135" y="88" text-anchor="middle">TTS / quiz / summary</text>
+    <text class="sub" x="135" y="88" text-anchor="middle">TTS / quiz (팀과 함께)</text>
   </g>
 
   <path class="line" d="M270 206 H330"/>

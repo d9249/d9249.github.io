@@ -17,7 +17,7 @@ draft: false
 
 Claude Code, Codex, OpenCode 같은 코딩 에이전트 하네스는 세션을 관리하고, 도구를 호출하고, 코드를 수정하고, 개발자의 의도를 실행하는 데 강하다. 하지만 기업형 딥리서치로 들어가면 문제가 달라진다. 내부 문서, 정책, 데이터베이스, 웹 검색, 인증, 출처 추적, 장기 job 관리, 평가까지 한꺼번에 붙어야 한다. 이 복잡도를 매번 하네스 안에서 다시 구현하면, 범용 에이전트는 금방 “리서치 백엔드”까지 떠안게 된다.
 
-NVIDIA Technical Blog의 **“Add a Specialized Deep Research Skill to Agent Harnesses”**는 이 경계를 분리하는 방법으로 AI-Q agent skill을 제시한다. 핵심은 간단하다. 하네스는 사용자 의도와 작업 흐름을 잡고, 실제 딥리서치 파이프라인은 로컬 또는 사내망에 배포된 **NVIDIA AI-Q Blueprint 서버**가 처리한다. 하네스 입장에서는 `SKILL.md`와 `scripts/aiq.py`가 들어 있는 하나의 agent skill을 설치하면 되고, AI-Q 서버는 intent classification, clarification, shallow/deep research, MCP 데이터 소스, citation-backed report를 담당한다.
+NVIDIA Technical Blog의 <strong>“Add a Specialized Deep Research Skill to Agent Harnesses”</strong>는 이 경계를 분리하는 방법으로 AI-Q agent skill을 제시한다. 핵심은 간단하다. 하네스는 사용자 의도와 작업 흐름을 잡고, 실제 딥리서치 파이프라인은 로컬 또는 사내망에 배포된 **NVIDIA AI-Q Blueprint 서버**가 처리한다. 하네스 입장에서는 `SKILL.md`와 `scripts/aiq.py`가 들어 있는 하나의 agent skill을 설치하면 되고, AI-Q 서버는 intent classification, clarification, shallow/deep research, MCP 데이터 소스, citation-backed report를 담당한다.
 
 <figure style="margin: 1.8rem 0;">
   <img

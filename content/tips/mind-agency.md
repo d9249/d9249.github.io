@@ -113,4 +113,4 @@ Mind Agency는 지금 당장 “팀 전체가 도입할 완성형 에이전트 �
 - [Toufumind/mind-agency GitHub repository](https://github.com/Toufumind/mind-agency)
 - [Mind Agency official website](https://mindagency.cn)
 - [Mind Agency v0.4.0 GitHub Release](https://github.com/Toufumind/mind-agency/releases/tag/v0.4.0)
-- [Mind Agency ROADMAP.md](https://github.com/Toufumind/mind-agency/blob/master/ROADMAP.md)
+- [Mind Agency ROADMAP.md](https://github.com/Toufumind/mind-agency/blob/1e21f0c5da2f59b0a96c6ef3425b2fd47969d2a2/ROADMAP.md)

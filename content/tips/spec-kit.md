@@ -31,7 +31,7 @@ AI 코딩 에이전트가 강력해질수록 “코드를 잘 쓰느냐”보다
 
 조사 시점 기준 저장소 `github/spec-kit`은 Python 중심 프로젝트이고, CLI 패키지 이름은 `specify-cli`, 실행 명령은 `specify`다. GitHub API와 checked-in `LICENSE` 모두 MIT 라이선스로 확인되고, 최신 GitHub Release는 `v0.8.13`이다. README와 docs는 이 프로젝트를 “vibe coding을 줄이고 product scenario와 predictable outcome에 집중하게 하는 툴킷”으로 설명한다.
 
-![Spec Kit Specify CLI 데모](/images/tips/spec-kit-specify-cli.gif)
+<video data-demo controls muted loop playsinline preload="none" width="1080" height="714" poster="/images/tips/spec-kit-specify-cli-poster.webp" src="/images/tips/spec-kit-specify-cli.mp4" aria-label="Spec Kit Specify CLI 데모"></video>
 
 ## Spec Kit 개요
 
@@ -152,6 +152,6 @@ Spec Kit은 “AI 코딩을 더 많이 시키는 도구”라기보다 **AI 코�
 - [Spec Kit documentation](https://github.github.io/spec-kit/)
 - [GitHub Blog: Spec-driven development with AI](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
 - [Spec Kit installation guide](https://github.github.io/spec-kit/installation.html)
-- [Spec Kit CLI reference](https://github.github.io/spec-kit/reference/overview.html)
-- [Spec Kit integrations reference](https://github.github.io/spec-kit/reference/integrations.html)
+- [Spec Kit CLI reference](https://github.com/github/spec-kit/blob/697daec7333874788c3791812624c5043394888d/docs/reference/overview.md)
+- [Spec Kit integrations reference](https://github.com/github/spec-kit/blob/cba00ab9a5f3ee1eb1577987a2e0ab4770efd9d7/docs/reference/integrations.md)
 - [PyTorchKR 소개 글](https://discuss.pytorch.kr/t/github-spec-driven-development-spec-kit/7675)

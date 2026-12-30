@@ -1,10 +1,12 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import AwardSheet from "../components/AwardSheet";
 import InlineEvidenceViewer from "../components/InlineEvidenceViewer";
 import Layout from "../components/Layout";
 import { PageHeader } from "../components/ui";
 import { colorStyle, RESULT_COLOR } from "../utils/treeColors";
 import { awardItems } from "../data/profile";
+import { isSelection } from "../utils/career";
 import { Sentences } from "../utils/sentences";
 
 const getEvidenceKey = (item, link) => `${item.title}-${link.href}`;
@@ -43,7 +45,13 @@ const LedgerRow = ({ item, activeEvidence, onToggleEvidence }) => {
     <article className="ledger-row" style={colorStyle(RESULT_COLOR)}>
       <p className="ledger-date">
         <time>{item.period}</time>
-        <span>{item.category === "research" ? "연구" : "제품"}</span>
+        <span>
+          {isSelection(item)
+            ? "선정"
+            : item.category === "research"
+              ? "연구"
+              : "제품"}
+        </span>
       </p>
       <div className="ledger-main">
         <h2 className="ledger-title">{item.title}</h2>
@@ -88,6 +96,7 @@ const LedgerRow = ({ item, activeEvidence, onToggleEvidence }) => {
 };
 
 const ledgerItems = sortAwardsByDate(awardItems);
+const awardCount = ledgerItems.filter((item) => !isSelection(item)).length;
 
 const AwardsPage = () => {
   const [activeEvidence, setActiveEvidence] = React.useState(null);
@@ -137,12 +146,12 @@ const AwardsPage = () => {
           size="hero"
           slate={{
             label: "Awards",
-            colors: ledgerItems.map(() => "var(--c-mandarin)"),
-            count: ledgerItems.length,
+            colors: Array(awardCount).fill("var(--c-mandarin)"),
+            count: awardCount,
             unit: "awards",
           }}
-          title="수상 기록"
-          lead="정부, 산업계, 학회에서 받은 상입니다. 최근 것부터 적었고, 증빙은 각 줄에서 바로 열어 볼 수 있습니다."
+          title="수상 · 선정"
+          lead="정부, 산업계, 학회에서 받은 상과 선정된 논문입니다. 최근 것부터 적었고, 증빙은 각 줄에서 바로 열어 볼 수 있습니다."
           aside={<AwardSheet />}
         />
         <div className="ledger">
@@ -179,12 +188,10 @@ const AwardsPage = () => {
 
 export default AwardsPage;
 
-export const Head = () => (
-  <>
-    <title>Awards</title>
-    <meta
-      name="description"
-      content="이상민의 CES, 장관상, 학회 Best Paper, 논문경진대회 수상 기록입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Awards"
+    description="이상민의 CES, 장관상, 논문경진대회 수상과 학회 우수 논문 선정 기록입니다."
+  />
 );

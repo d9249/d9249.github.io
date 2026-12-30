@@ -33,7 +33,7 @@ SenseNova-U1은 이 문제를 “모듈 연결”이 아니라 “모델 내부 
 
 구조의 첫 번째 축은 **near-lossless visual interface**다. SenseNova-U1은 이미지를 pretrained vision encoder나 VAE latent로 보내지 않는다. 두 개의 convolution layer와 2D sinusoidal positional encoding으로 이미지를 visual token sequence로 만들고, 각 토큰은 32×32 이미지 패치에 대응한다. 생성 쪽에서도 deep VAE decoder 대신 MLP 계열 patch decoding layer가 픽셀 패치를 직접 예측한다. 즉 시각 입력과 출력이 모두 비교적 얕은 interface를 통과해 transformer 본체와 직접 연결된다.
 
-두 번째 축은 **Native Mixture-of-Transformers(MoT)**다. 논문은 understanding stream과 generation stream을 같은 monolithic framework 안에 두되, token type에 따라 projection, normalization, feed-forward block을 분리한다. 텍스트 토큰은 causal attention을 따르고, 같은 이미지 블록 안의 이미지 토큰은 bidirectional attention을 쓰며, noise token은 clean input에 접근할 수 있지만 clean token이 noise token을 보지는 못하게 attention pattern을 제어한다. 이 설계는 이해와 생성을 한 sequence 안에서 다루면서도, 서로 다른 학습 목표가 직접 충돌하지 않도록 완충 장치를 둔 형태로 읽힌다.
+두 번째 축은 <strong>Native Mixture-of-Transformers(MoT)</strong>다. 논문은 understanding stream과 generation stream을 같은 monolithic framework 안에 두되, token type에 따라 projection, normalization, feed-forward block을 분리한다. 텍스트 토큰은 causal attention을 따르고, 같은 이미지 블록 안의 이미지 토큰은 bidirectional attention을 쓰며, noise token은 clean input에 접근할 수 있지만 clean token이 noise token을 보지는 못하게 attention pattern을 제어한다. 이 설계는 이해와 생성을 한 sequence 안에서 다루면서도, 서로 다른 학습 목표가 직접 충돌하지 않도록 완충 장치를 둔 형태로 읽힌다.
 
 세 번째 축은 학습 목표다. 언어와 이해는 다음 토큰 예측으로 최적화하고, 이미지 생성은 pixel-space flow matching으로 최적화한다. 이후 training recipe는 understanding warmup, generation pre-training, unified mid-training, unified SFT, 그리고 text-to-image post-training으로 이어진다. post-training에서는 Flow-GRPO 계열 RL과 Distribution Matching Distillation을 사용해 텍스트 렌더링, 스타일 추종, aesthetic reward, few-step 생성 효율을 다룬다.
 

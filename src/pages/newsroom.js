@@ -1,4 +1,5 @@
 import * as React from "react";
+import PageHead from "../utils/PageHead";
 import { graphql } from "gatsby";
 import Layout from "../components/Layout";
 import NewsroomGraph from "../components/NewsroomGraph";
@@ -53,14 +54,12 @@ const NewsroomPage = ({ data }) => {
 
 export default NewsroomPage;
 
-export const Head = () => (
-  <>
-    <title>Newsroom</title>
-    <meta
-      name="description"
-      content="블로그와 팁 전체 글을 태그 관계로 이은 인터랙티브 지식 그래프입니다."
-    />
-  </>
+export const Head = ({ location }) => (
+  <PageHead
+    location={location}
+    title="Newsroom"
+    description="블로그와 팁 전체 글을 태그 관계로 이은 인터랙티브 지식 그래프입니다."
+  />
 );
 
 export const query = graphql`

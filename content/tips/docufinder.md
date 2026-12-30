@@ -30,7 +30,7 @@ draft: false
 
 한국어 업무 문서가 많은 환경이라면 특히 흥미롭다. README는 HWP5와 1996~2002년 HWP3 구버전, HWPX, DOCX, PPTX, XLSX/XLS, PDF, 이미지, TXT/Markdown을 대상으로 설명한다. “어느 폴더에 저장했는지 모르지만 문서 안에 들어 있던 문장이나 숫자는 기억난다”는 상황을 겨냥한 앱에 가깝다.
 
-![Anything promo demo](/images/tips/docufinder-promo.gif)
+<video data-demo controls muted loop playsinline preload="none" width="800" height="450" poster="/images/tips/docufinder-promo-poster.webp" src="/images/tips/docufinder-promo.mp4" aria-label="Anything promo demo"></video>
 
 ## 어떤 문제를 해결하나
 

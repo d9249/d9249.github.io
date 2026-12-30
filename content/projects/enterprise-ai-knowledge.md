@@ -4,9 +4,9 @@ projectName: "AIO"
 tagline: "Graph + Vector Hybrid RAG와 Agent Builder를 갖춘 엔터프라이즈 지식 플랫폼"
 period: "AsianaIDT / 2025.10 - 2026.02"
 periodOrder: 20260203
-description: "기업 문서를 Graph + Vector 이중 인덱스로 지식화하고, 5가지 검색 모드와 RRF 4벡터 융합으로 질의하며, LangGraph 기반 Agent Builder로 워크플로우를 조립하는 엔터프라이즈 AI 지식 플랫폼입니다."
+description: "기업 문서를 Graph + Vector 이중 인덱스로 지식화하고, 5가지 검색 모드와 RRF 4벡터 융합으로 질의하며, LangGraph 기반 Agent Builder로 워크플로우를 조립하는 엔터프라이즈 AI 지식 플랫폼입니다. 출시 전이며, 팀에서 백엔드와 설계를 맡았습니다."
 metrics:
-  - "5종 DB 오케스트레이션"
+  - "팀 · 백엔드 · 설계"
   - "RRF 4벡터 융합 (k=60)"
   - "검색 모드 5종"
 stack:
@@ -16,20 +16,18 @@ stack:
   - "Neo4j"
   - "PostgreSQL"
   - "Redis"
-  - "Elasticsearch"
-  - "Vue 3"
   - "Celery"
 details:
   - "LightRAG를 Milvus + Neo4j로 재구성해 local/global/hybrid/naive/mix 5개 검색 모드를 한 파이프라인에 통합 → 질의 성격에 따라 벡터·그래프 검색을 골라 쓰는 Hybrid RAG를 구축했습니다."
   - "content/title/domain/structure 4개 벡터 필드를 병렬 검색해 RRF(k=60)로 융합 → 단일 임베딩이 놓치는 제목·도메인·구조 신호까지 반영한 멀티벡터 검색을 구현했습니다."
-  - "다중 저장소 삭제 잔존과 동시 연결 초기화 경합을 세션 기반 삭제 파이프라인·asyncio.Lock double-check로 해결 → Graph/Vector 인덱스가 서로 어긋나지 않는 삭제 일관성을 확보했습니다."
+  - "다중 저장소 삭제 잔존과 동시 연결 초기화 경합을 세션 기반 삭제 파이프라인·asyncio.Lock double-check로 해결 → 삭제를 저장소마다 나눠 처리하고, 남은 저장소와 부분 실패가 드러나게 했습니다."
 order: 20
 draft: false
 ---
 
 <div class="aio-lead-panel">
-  <span class="aio-kicker">백엔드 핵심 · 2025.10 – 2026.02</span>
-  <p><strong>AIO는 기업 문서가 데이터셋이 되고, 데이터셋이 지식 그래프와 벡터 인덱스로 바뀌며, 그 지식을 Agent Workflow에서 재사용하는 전체 흐름을 제품화한 시스템입니다.</strong> 이 글은 그 중 세 가지 기술 문제를 다룹니다 — ① 그래프와 벡터를 왜, 어떻게 함께 쓰는가, ② 벡터 하나로 부족할 때의 멀티벡터 융합, ③ 저장소 5종에 걸친 데이터 정합성.</p>
+  <span class="aio-kicker">팀 · 백엔드 · 설계 · 2025.10 – 2026.02 · 출시 전</span>
+  <p><strong>AIO는 기업 문서가 데이터셋이 되고, 데이터셋이 지식 그래프와 벡터 인덱스로 바뀌며, 그 지식을 Agent Workflow에서 재사용하는 시스템입니다.</strong> 계정, 권한, 문서, 대화를 갖춘 플랫폼에 그래프 검색을 더하고 Agent Builder 백엔드를 확장했습니다. 화면은 팀이 만들었습니다. 이 글은 그 중 세 가지 기술 문제를 다룹니다 — ① 그래프와 벡터를 왜, 어떻게 함께 쓰는가, ② 벡터 하나로 부족할 때의 멀티벡터 융합, ③ 여러 저장소에 걸친 데이터 정합성.</p>
 </div>
 
 ## 문제: 벡터 검색만으로는 "관계"를 답할 수 없다
@@ -71,13 +69,13 @@ draft: false
   </div>
 </div>
 
-검색 모드를 사용자 선택으로 노출한 이유는 단순합니다 — 질의 유형별로 최적 경로가 다르고, 그 차이가 실제 답변 품질로 드러나기 때문입니다. Agent Builder에서 retrieval 노드의 파라미터로 모드를 지정할 수 있어, 워크플로우 설계자가 용도별 검색 전략을 조립합니다.
+검색 모드를 사용자 선택으로 노출한 이유는 단순합니다 — 질의 유형별로 알맞은 경로가 다르기 때문입니다. Agent Builder에서 retrieval 노드의 파라미터로 모드를 지정할 수 있어, 워크플로우 설계자가 용도별 검색 전략을 조립합니다.
 
 ## 딥다이브 ② RRF 멀티벡터 융합 — 한 chunk를 네 방향에서 본다
 
 법령·규정류 문서 코퍼스에서는 단일 content 임베딩의 한계가 뚜렷했습니다. 조문 본문은 비슷한데 소속 법령이 다르거나, 제목·조 구조가 검색 의도의 핵심인 경우가 많았기 때문입니다.
 
-그래서 chunk 하나에 **4개 벡터 필드**를 저장합니다 — 본문(content), 제목(title), 도메인(domain), 문서 구조(structure). 각 필드는 COSINE metric의 HNSW 인덱스를 따로 가집니다. 질의 시에는 4개 필드를 **병렬로 각각 검색**(필드당 top_k×2)한 뒤, **RRF(Reciprocal Rank Fusion, k=60)**로 순위를 융합해 최종 랭킹을 만듭니다.
+그래서 chunk 하나에 **4개 벡터 필드**를 저장합니다 — 본문(content), 제목(title), 도메인(domain), 문서 구조(structure). 각 필드는 COSINE metric의 HNSW 인덱스를 따로 가집니다. 질의 시에는 4개 필드를 **병렬로 각각 검색**(필드당 top_k×2)한 뒤, <strong>RRF(Reciprocal Rank Fusion, k=60)</strong>로 순위를 융합해 최종 랭킹을 만듭니다.
 
 RRF를 고른 이유는 점수 정규화가 필요 없어서입니다. 필드마다 유사도 분포가 달라 raw score를 섞으면 특정 필드가 랭킹을 지배하는데, RRF는 순위만 사용하므로(1/(k+rank) 합산, 동일 가중치) 분포 차이에 강건합니다. 컬렉션 로드를 검색 전 1회로 묶고 필드별 검색을 asyncio.gather로 병렬화해, 검색을 4배로 늘리면서도 지연 증가를 억제했습니다.
 
@@ -97,7 +95,7 @@ RRF를 고른 이유는 점수 정규화가 필요 없어서입니다. 필드마
 
 ## Agent Builder — 검색 전략을 조립 가능하게
 
-검색·생성 파이프라인은 코드가 아니라 화면에서 조립할 수 있어야 운영 조직이 씁니다. Vue Flow 기반 canvas에서 노드를 연결하면 workflow가 JSON spec으로 직렬화되고, 백엔드가 이를 LangGraph StateGraph로 빌드해 실행합니다.
+검색·생성 파이프라인은 코드가 아니라 화면에서 조립할 수 있어야 코드를 모르는 사람도 씁니다. 팀이 만든 Vue Flow 기반 canvas에서 노드를 연결하면 workflow가 JSON spec으로 직렬화되고, 내가 맡은 백엔드가 이를 LangGraph StateGraph로 빌드해 분기와 반복까지 실행합니다.
 
 <div class="aio-flow">
   <div><strong>1. Design</strong><span>Vue Flow canvas에서 node와 edge를 배치합니다.</span></div>
@@ -107,16 +105,16 @@ RRF를 고른 이유는 점수 정규화가 필요 없어서입니다. 필드마
   <div><strong>5. Stream</strong><span>답변과 conversation state를 화면으로 스트리밍합니다.</span></div>
 </div>
 
-노드 라이브러리는 검색(전처리·검색·후처리·rerank), 생성, 라우팅·분기·루프, 데이터 ingestion, 멀티모달(vision) 등 **20개 카테고리 65개 노드 모듈**로 구성했습니다. 위에서 설명한 멀티벡터 검색과 법령 준수 검증도 각각 노드로 등록되어 있어 워크플로우에 그대로 꽂을 수 있습니다.
+노드 라이브러리는 검색(전처리·검색·후처리·rerank), 생성, 라우팅·분기·루프, 데이터 ingestion, 멀티모달(vision) 등으로 나뉩니다. 위에서 설명한 멀티벡터 검색과 법령 준수 검증도 각각 노드로 등록되어 있어 워크플로우에 그대로 꽂을 수 있습니다.
 
 <div class="aio-diagram">
   <img src="/images/projects/aio-deepdive-agent-builder.svg" alt="Agent Builder execution path — canvas to JSON spec to LangGraph StateGraph to SSE streaming" />
 </div>
 
-## 시스템 규모와 구조
+## 시스템 구조
 
-런타임은 FastAPI 백엔드 + Vue 3 콘솔이며, PostgreSQL(메타데이터·권한)·Milvus(벡터)·Neo4j(그래프)·Redis(캐시·태스크 브로커)·Elasticsearch(텍스트 검색) **5종 저장소**와 Celery worker를 docker-compose로 오케스트레이션합니다. API 표면은 라우터 기준 **160여 개 엔드포인트**로, 문서 저장소·데이터셋 ingestion·지식 그래프 질의·Agent 실행·계정/역할/ACL이 분리된 라우터로 운영됩니다. 권한은 JWT + role/permission/ACL bitmask로 평가되며, 접근 불가 문서가 답변 근거에 섞이지 않도록 검색 경로와 연결됩니다.
+런타임은 FastAPI 백엔드와 팀이 만든 화면으로 이루어집니다. 백엔드는 PostgreSQL(메타데이터·권한)·Milvus(벡터)·Neo4j(그래프)·Redis(캐시·태스크 브로커)와 Celery worker를 docker-compose로 묶습니다. API는 문서 저장소·데이터셋 ingestion·지식 그래프 질의·Agent 실행·계정/역할/ACL을 라우터로 나눴습니다. 권한은 JWT + role/permission/ACL bitmask로 평가되며, 접근 불가 문서가 답변 근거에 섞이지 않도록 검색 경로와 연결됩니다.
 
 ## 정리
 
-AIO에서 개발한 핵심 구현은 **검색 품질을 구조로 푼 것**입니다. 그래프와 벡터의 이중 인덱스, 질의 유형별 5가지 검색 경로, 4벡터 RRF 융합은 각각 "벡터 하나로는 답변 품질이 너무 떨어진다." 구체적인 실패 케이스에서 출발한 설계입니다. 그리고 그 인덱스들이 5종 저장소에 흩어질 때 생기는 정합성 문제 — 삭제 잔존, 초기화 경합 — 를 세션 기반 삭제 파이프라인과 double-check 락으로 마무리했습니다. 이 엔진은 이후 Plan2do의 법령 검색 전략을 노드로 이식받으며 법령 워크플로우 기반으로 확장되었습니다.
+AIO에서 개발한 핵심 구현은 **질의마다 다른 검색 경로를 구조로 푼 것**입니다. 그래프와 벡터의 이중 인덱스, 질의 유형별 5가지 검색 경로, 4벡터 RRF 융합은 벡터 하나로는 관계나 제목, 문서 구조를 묻는 질문을 다루기 어렵다는 데서 출발한 설계입니다. 그리고 그 인덱스들이 여러 저장소에 흩어질 때 생기는 정합성 문제 — 삭제 잔존, 초기화 경합 — 를 세션 기반 삭제 파이프라인과 double-check 락으로 다뤘습니다. 이 엔진은 이후 Plan2do의 법령 검색 전략을 노드로 이식받으며 법령 워크플로우 기반으로 확장되었습니다.

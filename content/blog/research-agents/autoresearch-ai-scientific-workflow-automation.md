@@ -121,4 +121,6 @@ README의 awesome list도 논문 성격을 잘 보여 준다. Survey papers, wor
 
 그래서 이 논문은 실행 가능한 tool release라기보다, 앞으로 AutoResearch 시스템을 평가할 때 쓰는 기준표에 가깝다. AI scientist, deep research agent, coding agent, paper-writing agent, reviewer agent가 계속 등장하더라도 핵심 질문은 유지된다. **그 시스템은 과학적 품질의 다섯 축을 어떻게 보존하는가. 그리고 인간의 검증·책임·승인은 어디에 남아 있는가.** 이 질문을 분명히 해 준다는 점에서 AutoResearch AI는 단순 survey 이상의 실무적 가치가 있다.
 
-Sources: https://huggingface.co/papers/2605.23204, https://arxiv.org/abs/2605.23204, https://arxiv.org/pdf/2605.23204, https://mr-tieguigui.github.io/Autoresearch/, https://github.com/Mr-Tieguigui/Survey-of-AutoResearch, https://github.com/Mr-Tieguigui/Autoresearch, https://raw.githubusercontent.com/Mr-Tieguigui/Survey-of-AutoResearch/main/README.md
+AutoResearch AI 프로젝트 페이지 · Mr-Tieguigui/Survey-of-AutoResearch · Mr-Tieguigui/Autoresearch · Survey-of-AutoResearch README (원문이 삭제됨)
+
+Sources: https://huggingface.co/papers/2605.23204, https://arxiv.org/abs/2605.23204, https://arxiv.org/pdf/2605.23204

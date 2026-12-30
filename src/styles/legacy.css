@@ -1500,12 +1500,12 @@ html[data-theme="dark"] .blog-markdown-body .blog-readable-dark-frame {
   line-height: 1.55;
 }
 
-.project-markdown-body .aio-lead-panel ~ table {
+.project-markdown-body .aio-lead-panel ~ .article-table-wrap table {
   table-layout: fixed;
 }
 
-.project-markdown-body .aio-lead-panel ~ table th,
-.project-markdown-body .aio-lead-panel ~ table td {
+.project-markdown-body .aio-lead-panel ~ .article-table-wrap th,
+.project-markdown-body .aio-lead-panel ~ .article-table-wrap td {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1525,6 +1525,8 @@ html[data-theme="dark"] .blog-markdown-body .blog-readable-dark-frame {
 }
 
 .project-markdown-body .project-flow span {
+  display: grid;
+  place-content: center;
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--border);

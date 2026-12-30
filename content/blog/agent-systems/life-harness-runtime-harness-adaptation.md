@@ -15,7 +15,7 @@ image: "/images/blog/life-harness-runtime-overview.webp"
 draft: false
 ---
 
-LLM agent 성능을 이야기할 때 우리는 자주 모델을 먼저 본다. 더 큰 모델인가, instruction tuning을 했는가, tool-use 데이터로 추가 학습했는가, reasoning model인가. 하지만 **`Adapting the Interface, Not the Model: Runtime Harness Adaptation for Deterministic LLM Agents`**는 질문을 다른 곳으로 돌린다.
+LLM agent 성능을 이야기할 때 우리는 자주 모델을 먼저 본다. 더 큰 모델인가, instruction tuning을 했는가, tool-use 데이터로 추가 학습했는가, reasoning model인가. 하지만 <strong>`Adapting the Interface, Not the Model: Runtime Harness Adaptation for Deterministic LLM Agents`</strong>는 질문을 다른 곳으로 돌린다.
 
 에이전트는 모델만으로 움직이지 않는다. 관찰을 어떤 형태로 보여 주는지, tool schema가 얼마나 명확한지, 모델이 낸 action을 실행 전에 고칠 수 있는지, 반복 실패와 loop를 누가 감지하는지, 환경의 성공/실패 신호가 다음 turn에 어떻게 들어가는지가 모두 행동을 만든다. 그렇다면 반복 실패의 일부는 모델 가중치를 다시 학습하지 않아도, **모델과 환경 사이의 runtime interface**를 고쳐서 줄일 수 있다.
 
@@ -102,7 +102,7 @@ Life-Harness는 사람이 손으로 한 번에 완성한 rule set이 아니라, 
 - `τ²-bench`: Telecom
 - AgentBench: ALFWorld, WebShop, OS, DBBench
 
-headline은 강하다. Life-Harness는 전체 126개 model-environment setting 중 **116개를 개선**했고, paper abstract 기준 average relative improvement는 **88.5%**다. README와 overview figure도 같은 숫자를 전면에 둔다.
+headline은 강하다. Life-Harness는 전체 126개 model-environment setting 중 **116개를 개선**했고, paper abstract 기준 average relative improvement는 <strong>88.5%</strong>다. README와 overview figure도 같은 숫자를 전면에 둔다.
 
 <figure style="margin: 1.8rem 0;">
   <img

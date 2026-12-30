@@ -150,7 +150,7 @@ Webwright는 “브라우저를 보는 에이전트”보다 “브라우저 자
 
 - [microsoft/Webwright GitHub repository](https://github.com/microsoft/Webwright)
 - [Webwright README](https://github.com/microsoft/Webwright/blob/main/README.md)
-- [Webwright project page](https://microsoft.github.io/Webwright/)
+- [Webwright project page](https://microsoft.github.io/CUAWright/webwright.html)
 - [Microsoft Research: Webwright: A Terminal Is All You Need For Web Agents](https://www.microsoft.com/en-us/research/articles/webwright-a-terminal-is-all-you-need-for-web-agents/)
 - [Webwright pyproject.toml](https://github.com/microsoft/Webwright/blob/main/pyproject.toml)
 - [Webwright Claude/Codex plugin manifests](https://github.com/microsoft/Webwright/tree/main/.claude-plugin)

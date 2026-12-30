@@ -15,7 +15,7 @@ draft: false
 
 대부분의 에이전트 벤치마크는 사용자가 먼저 명시적인 요청을 던진다는 전제에서 출발한다. 모델은 지시를 받고, 도구를 고르고, 상태를 바꾸고, 마지막에 성공 여부를 평가받는다. 하지만 진짜 개인 비서형 에이전트가 어려운 지점은 그 반대편에 있다. 사용자가 아직 요청하지 않았지만, 지금 개입하면 도움이 되는 순간을 스스로 알아차릴 수 있는가. 그리고 그 개입이 너무 이르거나, 너무 잦거나, 잘못된 목표를 건드리지는 않는가.
 
-`Proactive Agent Research Environment: Simulating Active Users to Evaluate Proactive Assistants`는 이 문제를 정면으로 다룬다. 논문은 **Pare(Proactive Agent Research Environment)**라는 평가 환경과 **Pare-Bench**라는 143개 시나리오 벤치마크를 제안한다. 핵심은 간단하다. proactive assistant는 정적 로그나 평면적인 tool-call API만으로는 제대로 평가하기 어렵고, 실제 사용자처럼 앱 화면을 순서대로 탐색하는 **active user simulator**와 상호작용해야 한다는 것이다.
+`Proactive Agent Research Environment: Simulating Active Users to Evaluate Proactive Assistants`는 이 문제를 정면으로 다룬다. 논문은 <strong>Pare(Proactive Agent Research Environment)</strong>라는 평가 환경과 **Pare-Bench**라는 143개 시나리오 벤치마크를 제안한다. 핵심은 간단하다. proactive assistant는 정적 로그나 평면적인 tool-call API만으로는 제대로 평가하기 어렵고, 실제 사용자처럼 앱 화면을 순서대로 탐색하는 **active user simulator**와 상호작용해야 한다는 것이다.
 
 흥미로운 점은 Pare가 사용자와 비서를 일부러 비대칭으로 만든다는 데 있다. 사용자는 모바일 앱처럼 현재 화면에서 가능한 action만 수행할 수 있고, 앱 내부를 단계적으로 이동해야 한다. 반면 assistant는 여러 앱의 backend API를 직접 읽고 실행할 수 있다. 이 차이는 실제 스마트폰/개인비서 배치와 닮아 있다. 사용자는 화면을 보고 움직이지만, 비서는 권한이 주어지면 여러 앱을 가로질러 직접 작업할 수 있다.
 

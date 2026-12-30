@@ -15,7 +15,7 @@ draft: false
 
 LLM 환각 탐지는 실무에서 꽤 불편한 문제다. 답변이 나온 뒤 외부 검색이나 NLI 모델로 검증하면 더 안전해질 수 있지만, 비용과 지연이 커진다. 여러 번 샘플링해 semantic entropy나 consistency를 재면 신호는 강해지지만, API 비용과 throughput이 바로 부담이 된다. 반대로 perplexity나 length-normalized entropy처럼 한 번의 생성에서 얻는 값은 싸고 빠르지만, 전체 entropy trace를 하나의 평균값으로 눌러 버린다는 한계가 있다.
 
-*Entropy Distribution as a Fingerprint for Hallucinations in Generative Models*는 이 중간 지점을 겨냥한다. 논문의 핵심 가설은 단순하다. 모델이 환각할 때는 토큰별 엔트로피 평균만 올라가는 것이 아니라, **엔트로피 분포의 모양과 꼬리**가 faithful generation과 달라진다. 저자들은 이를 환각의 fingerprint로 보고, token-level entropy sequence를 기준 분포와 비교하는 **Calibrated Entropy Score(CES)**를 제안한다.
+*Entropy Distribution as a Fingerprint for Hallucinations in Generative Models*는 이 중간 지점을 겨냥한다. 논문의 핵심 가설은 단순하다. 모델이 환각할 때는 토큰별 엔트로피 평균만 올라가는 것이 아니라, **엔트로피 분포의 모양과 꼬리**가 faithful generation과 달라진다. 저자들은 이를 환각의 fingerprint로 보고, token-level entropy sequence를 기준 분포와 비교하는 <strong>Calibrated Entropy Score(CES)</strong>를 제안한다.
 
 이 작업의 포인트는 “LLM이 불확실하면 환각한다”는 익숙한 직관을 조금 더 통계적인 형태로 바꾼 데 있다. CES는 생성 1회에서 나온 token logit 또는 top-k logprob만 사용하고, 추가 LLM query나 hidden-state 접근을 요구하지 않는다. 그래서 제품 관점에서는 완전한 사실 검증기라기보다, 답변이 나온 직후 낮은 비용으로 위험도를 매기는 **runtime triage score**에 가깝다.
 

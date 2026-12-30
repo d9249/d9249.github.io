@@ -15,7 +15,7 @@ image: "/images/blog/from-agi-to-asi-pathways-hero.webp"
 draft: false
 ---
 
-Google DeepMind가 공개한 **`From AGI to ASI`**는 새로운 모델이나 제품 발표가 아니다. arXiv 2606.12683v1로 올라온 60쪽짜리 연구 리포트에 가깝고, DeepMind publication page에도 venue는 `GDM Website`로 표시된다. 하지만 읽을 만한 이유는 분명하다. 이 글은 AGI를 “도착점”이 아니라 **그 다음 전환을 분석해야 하는 시작점**으로 놓는다.
+Google DeepMind가 공개한 <strong>`From AGI to ASI`</strong>는 새로운 모델이나 제품 발표가 아니다. arXiv 2606.12683v1로 올라온 60쪽짜리 연구 리포트에 가깝고, DeepMind publication page에도 venue는 `GDM Website`로 표시된다. 하지만 읽을 만한 이유는 분명하다. 이 글은 AGI를 “도착점”이 아니라 **그 다음 전환을 분석해야 하는 시작점**으로 놓는다.
 
 논문의 질문은 단순하다. 인간 수준의 AGI가 가능하다고 가정하면, AI 발전은 거기서 멈출까. 아니면 compute, 알고리즘, 자기개선, 다중 에이전트 집단을 통해 large human expert collective을 넘어서는 ASI로 계속 이동할까. 저자들은 답을 하나로 고정하지 않는다. 대신 네 가지 경로와 여섯 가지 병목을 나눠서, 무엇을 측정해야 하는지에 가까운 연구 지도를 만든다.
 

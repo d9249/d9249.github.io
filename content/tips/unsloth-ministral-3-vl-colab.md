@@ -216,7 +216,7 @@ Q8_0, f16, q4_k_m, q5_k_m 같은 선택지가 예제로 들어 있고, Hub push�
 - 학습 후 Hugging Face Hub, vLLM, llama.cpp/GGUF 경로까지 한 번에 확인하고 싶은 사람
 - 큰 VLM보다 3B급 모델로 빠른 domain adaptation 실험을 하고 싶은 사람
 
-반대로 독립 benchmark, production serving template, long-running training recipe, Windows/macOS desktop app 같은 것을 기대한다면 범위가 다르다. 이 항목은 catalog 관점에서 **“VLM fine-tuning의 최소 실행 경로를 보여주는 Unsloth Colab 노트북”**으로 저장해둘 만하다.
+반대로 독립 benchmark, production serving template, long-running training recipe, Windows/macOS desktop app 같은 것을 기대한다면 범위가 다르다. 이 항목은 catalog 관점에서 <strong>“VLM fine-tuning의 최소 실행 경로를 보여주는 Unsloth Colab 노트북”</strong>으로 저장해둘 만하다.
 
 ## 참고한 공개 자료
 

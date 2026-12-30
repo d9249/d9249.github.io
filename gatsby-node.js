@@ -3,10 +3,11 @@ const fs = require("fs");
 const categories = require("./src/data/categories.json");
 const legacyRedirects = require("./src/data/legacy-redirects.json");
 const tipCategories = require("./src/data/tipCategories.json");
+const { createSearchIndex } = require("./src/utils/siteSearch");
 const {
+  getTagPosts,
   getTagSummaries,
   getTipTagPath,
-  slugifyTag,
 } = require("./src/utils/tags");
 
 const POSTS_PER_BLOG_PAGE = 12;
@@ -97,6 +98,56 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
   });
 };
 
+// The search dialog fetches this file when it opens, so no page carries the article bodies.
+const writeSearchIndex = async (graphql) => {
+  const { data, errors } = await graphql(`
+    {
+      allMarkdownRemark(
+        filter: {
+          fields: { contentType: { in: ["blog-post", "tip", "project"] } }
+          frontmatter: { draft: { ne: true } }
+        }
+        sort: { frontmatter: { date: DESC } }
+      ) {
+        nodes {
+          id
+          excerpt(pruneLength: 180)
+          rawMarkdownBody
+          fields {
+            slug
+            contentType
+            category
+          }
+          frontmatter {
+            title
+            projectName
+            date(formatString: "YYYY.MM.DD")
+            description
+            author
+            category
+            tags
+            platforms
+            repository
+            status
+            license
+            highlights
+          }
+        }
+      }
+    }
+  `);
+
+  if (errors) {
+    throw new Error(`Search index query failed: ${errors.join(", ")}`);
+  }
+
+  fs.mkdirSync("./public", { recursive: true });
+  fs.writeFileSync(
+    "./public/search-index.json",
+    JSON.stringify(createSearchIndex(data.allMarkdownRemark.nodes, [])),
+  );
+};
+
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions;
   const result = await graphql(`
@@ -161,6 +212,8 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     reporter.panicOnBuild("Failed to load Markdown pages", result.errors);
     return;
   }
+
+  await writeSearchIndex(graphql);
 
   const blogIndexTemplate = path.resolve("./src/templates/blog-index.js");
   const postTemplate = path.resolve("./src/templates/blog-post.js");
@@ -264,6 +317,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       component: tagTemplate,
       context: {
         tag: tag.label,
+        postIds: getTagPosts(posts, tag.slug).map((post) => post.id),
         tagSummaries,
       },
     });
@@ -334,9 +388,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
       getPagePath: (page) => getTipsTagIndexPath(tag.label, page),
       label: `#${tag.label}`,
       tagSummaries: tipTagSummaries,
-      tipsForIndex: tips.filter((tip) =>
-        tip.frontmatter.tags?.some((tipTag) => slugifyTag(tipTag) === tag.slug),
-      ),
+      tipsForIndex: getTagPosts(tips, tag.slug),
     });
   });
 

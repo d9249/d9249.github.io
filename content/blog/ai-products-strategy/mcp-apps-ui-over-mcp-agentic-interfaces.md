@@ -32,7 +32,7 @@ AI Engineer의 **`MCP UI: Extending the frontier`** 발표는 이 병목을 정�
   </iframe>
 </div>
 
-이 영상은 AI Engineer 채널에 2026-05-06 업로드된 약 22분 길이의 컨퍼런스 발표다. YouTube 제목은 **`MCP UI: Extending the frontier — Liad Yosef and Ido Salomon, MCP Apps`**이고, 설명란은 ChatGPT, Claude, VS Code, Cursor, Copilot 같은 host 안에서 tool이 branded, functional app experience를 보낼 수 있다는 점을 강조한다.
+이 영상은 AI Engineer 채널에 2026-05-06 업로드된 약 22분 길이의 컨퍼런스 발표다. YouTube 제목은 <strong>`MCP UI: Extending the frontier — Liad Yosef and Ido Salomon, MCP Apps`</strong>이고, 설명란은 ChatGPT, Claude, VS Code, Cursor, Copilot 같은 host 안에서 tool이 branded, functional app experience를 보낼 수 있다는 점을 강조한다.
 
 공식 chapter가 잘 정리되어 있어 흐름도 명확하다. 발표는 텍스트 기반 tool response의 한계에서 시작해, MCP-UI와 MCP Apps 표준화 배경, PostHog/Claude 데모, host/server architecture, interaction message spectrum, reusable views, generative UI와 “write once, run everywhere” 주장으로 이어진다.
 

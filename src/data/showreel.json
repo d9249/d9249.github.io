@@ -3,8 +3,8 @@
     "name": "석사 · 경기대학교",
     "year": "2024",
     "years": "2021–2024",
-    "out": "SCIE 3 · KCI 2 · 국제학회 6 · 논문상 2",
-    "line": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법"
+    "out": "SCIE 3 · KCI 2 · 국제학회 6 · 논문상 1 · 우수 논문 선정 1",
+    "line": "추천 시스템에서 그래프 콘볼루션 네트워크 최적화 방법"
   },
   "roots": [
     {
@@ -28,7 +28,7 @@
       "n": 2,
       "years": "2022–2023",
       "line": "딥러닝 모델 앙상블 · Xception 분류",
-      "out": "SCIE 1 · Best Paper",
+      "out": "SCIE 1 · 우수 논문 선정",
       "href": "/research/"
     },
     {
@@ -68,7 +68,7 @@
       "org": "ArtygenSpace",
       "color": "blue",
       "verb": "CREATE",
-      "line": "CATS · MERGE · CLEAR · NEXIS 4개 AI 솔루션 기술 리드",
+      "line": "booxTory의 AI 엔진 · 문서, 음성, 이미지, 검색 구성을 AI바우처에 제안",
       "kpi": "CES 2025 Honoree",
       "fruit": "CES 2025 혁신상",
       "href": "/projects/arti-core-ai-solutions/"
@@ -127,7 +127,7 @@
       "org": "AsianaIDT",
       "color": "amber",
       "verb": "APPROVE",
-      "line": "사람이 승인해야 공식 지식이 되는 사내 에이전트",
+      "line": "사람이 승인해야 공용 지식이 되는 사내 에이전트",
       "kpi": "Human-gated knowledge",
       "href": "/projects/harmony-multitenant-ai/"
     },
@@ -139,7 +139,7 @@
       "color": "ink",
       "verb": "WATCH",
       "line": "목표만 주면 분석 스킬 조합이 바뀌는 영상 관제",
-      "kpi": "대한상의 회장상 (전신)",
+      "kpi": "대한상의 회장상",
       "fruit": "대한상의 회장상",
       "href": "/projects/avlan-aviation-ground-safety/"
     }
@@ -155,7 +155,7 @@
     {
       "id": "R1",
       "short": "석사학위논문",
-      "title": "추천 시스템에서 그래프 컨볼루션 네트워크 최적화 방법",
+      "title": "추천 시스템에서 그래프 콘볼루션 네트워크 최적화 방법",
       "venue": "석사학위논문 · 경기대학교",
       "year": "2024",
       "note": "임베딩 값 손실과 깊은 층의 한계를 Egress 초기화와 Weighted Forwarding으로 완화 · 4개 벤치마크 검증",
@@ -188,7 +188,7 @@
       "title": "Deep Learning Model Ensemble for Degenerative Arthritis",
       "venue": "SCIE Q2 · CMC 75(1)",
       "year": "2023",
-      "note": "Acc 77.05% · F1 0.78 · 같은 주제로 APIC-IST 2022 Best Paper(Xception 분류)",
+      "note": "Acc 77.05% · F1 0.78(논문 표 4 보고값) · 같은 주제로 APIC-IST 2022 우수 논문 선정(Xception 분류)",
       "href": "https://doi.org/10.32604/cmc.2023.035245",
       "color": "#A3473F"
     },
@@ -313,28 +313,28 @@
     {
       "name": "booxTory",
       "period": "2024.07–2025.07",
-      "role": "페이지 인식부터 응답까지 전 과정 설계 · 구현",
+      "role": "5명 팀에서 AI 구현 · 배포 · 웅진씽크빅 공동 개발",
       "problem": "책을 AI가 읽을 수 있는 구조로 바꿔, 읽다가 묻고 듣고 이해를 확인하는 독서",
       "grew": [
         {
           "skills": "OCR · Document Layout",
           "pkg": "nlp-dataops",
-          "how": "페이지 텍스트와 위치를 뽑는 OCR + 레이아웃 분석"
+          "how": "본문 자리를 찾아 글자를 읽고 읽는 순서를 복원"
         },
         {
           "skills": "Vector RAG · Hybrid Search",
           "pkg": "retrieval-agent",
-          "how": "사용자·책 단위로 나눈 개인화 RAG, 벡터 + BM25"
+          "how": "사용자별로 나눈 독서 챗봇 RAG, 벡터 + BM25"
         },
         {
           "skills": "LLM · Serving",
           "pkg": "foundation-models",
-          "how": "연구 코드를 서비스 런타임으로, TTS·퀴즈·요약·번역 연동"
+          "how": "퀴즈 음성 요청 처리, 퀴즈·교정·번역·낭독은 팀과 함께"
         },
         {
           "skills": "Embeddings",
           "pkg": "foundation-models",
-          "how": "장면 임베딩으로 배경 사운드 추천"
+          "how": "장면 임베딩으로 배경음과 효과음 추천"
         }
       ],
       "result": "CES 2025 Best of Innovation (AI)"
@@ -371,7 +371,7 @@
     {
       "name": "AIO",
       "period": "2025.10–2026.02",
-      "role": "백엔드 핵심",
+      "role": "팀 · 백엔드 · 설계",
       "problem": "벡터 검색으로는 안 되는 '규정 A와 절차 B는 어떻게 이어지나' 같은 관계 질문",
       "grew": [
         {
@@ -387,20 +387,20 @@
         {
           "skills": "Agent Orchestration",
           "pkg": "retrieval-agent",
-          "how": "Vue Flow 캔버스를 LangGraph StateGraph로 컴파일"
+          "how": "캔버스(팀)의 흐름을 LangGraph로 분기와 반복까지 실행"
         },
         {
-          "skills": "MLOps · Observability",
+          "skills": "Observability",
           "pkg": "nlp-dataops",
-          "how": "DB 5종 정합성, 분산 저장소 삭제 파이프라인"
+          "how": "Langfuse를 직접 띄워 질문마다 검색과 답변을 추적"
         }
       ],
-      "result": "엔드포인트 160여 개 · 노드 모듈 65개 · DB 5종 오케스트레이션"
+      "result": "그래프 검색 추가 · Agent Builder 백엔드 확장 (출시 전)"
     },
     {
       "name": "ONDOKS",
       "period": "2026.01–",
-      "role": "엔진 · 문서 복원 · 검수 · 업무 연동 · 보호 납품 단독 개발",
+      "role": "엔진 · 문서 복원 · 검수 · 업무 연동 · 납품 단독 개발",
       "problem": "문서의 표와 읽기 순서를 복원하고, 큰 문서의 검수 결과까지 업무에 전달하는 일",
       "grew": [
         {
@@ -421,15 +421,15 @@
         {
           "skills": "MLOps",
           "pkg": "nlp-dataops",
-          "how": "API·MCP 연동 · 역할별 서빙 · 암호화·서명 보호 납품"
+          "how": "API·MCP 연동 · 역할별 서빙 · 납품 환경에 맞춘 모델과 핵심 코드 보호"
         }
       ],
-      "result": "문서 복원 · API/MCP · 납품 · 특허 출원"
+      "result": "A사 납품 · K사 PoC · 특허 출원 2건"
     },
     {
       "name": "A-VLAN",
       "period": "2026.06–2026.07",
-      "role": "전면 재설계 리드 아키텍트 · 개발",
+      "role": "팀 · 에이전트 핵심 개발 · 객체 14종 탐지 모델 학습",
       "problem": "탐지 · 행동 · 거리 규칙 · 규정 조회 · 보고서까지, 한 번의 추론으로 끝나지 않는 영상 관제",
       "grew": [
         {
@@ -440,12 +440,12 @@
         {
           "skills": "Object Detection",
           "pkg": "vision-ai",
-          "how": "탐지 · VLM 분석을 조합 가능한 스킬로 구성"
+          "how": "지상조업 객체 14종 탐지 모델을 직접 학습"
         },
         {
-          "skills": "Hybrid Search · Vector RAG",
+          "skills": "Single Agent",
           "pkg": "retrieval-agent",
-          "how": "항공 규정 이중 RAG(정확 일치 + 벡터)"
+          "how": "모인 근거를 세어 끝낼지 판단 · 자동 분석 연결"
         },
         {
           "skills": "Pre-processing",
@@ -453,7 +453,7 @@
           "how": "50배 압축 영상의 실제 시각 ↔ 프레임 앵커링"
         }
       ],
-      "result": "대한상공회의소 회장상('25, 전신)"
+      "result": "대한상공회의소 회장상('25) · 특허 출원 2건"
     }
   ]
 }

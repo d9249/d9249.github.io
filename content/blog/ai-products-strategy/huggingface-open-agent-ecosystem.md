@@ -18,7 +18,7 @@ draft: false
 
 AI 에이전트 논의는 자주 “어떤 모델이 가장 똑똑한가”에서 시작한다. 하지만 실제로 에이전트를 매일 쓰게 되면 더 중요한 질문은 조금 다르다. 모델을 어디서 찾고, 어떤 벤치마크로 고르고, 어디서 실행하고, 실패한 실행 로그를 어디에 남기며, 필요하면 어떻게 다시 학습시킬 것인가.
 
-Merve Noyan의 AI Engineer 발표 **`Your Agent Can Now Train Models`**는 Hugging Face가 이 질문에 답하려는 방향을 보여준다. 여기서 Hub는 단순한 모델/데이터셋 저장소가 아니다. 오픈 모델, Inference Providers, benchmark datasets, agent traces, HF CLI skills, MCP, Jobs, Buckets가 한 묶음으로 연결되면서, 에이전트가 직접 모델을 고르고 실험을 시작할 수 있는 운영 표면이 된다.
+Merve Noyan의 AI Engineer 발표 <strong>`Your Agent Can Now Train Models`</strong>는 Hugging Face가 이 질문에 답하려는 방향을 보여준다. 여기서 Hub는 단순한 모델/데이터셋 저장소가 아니다. 오픈 모델, Inference Providers, benchmark datasets, agent traces, HF CLI skills, MCP, Jobs, Buckets가 한 묶음으로 연결되면서, 에이전트가 직접 모델을 고르고 실험을 시작할 수 있는 운영 표면이 된다.
 
 핵심은 “에이전트에게 Hugging Face를 붙인다”가 아니다. 더 정확히는 **모델 선택, 실행, 학습, 로그 축적, 데이터 처리까지 에이전트가 호출 가능한 Hub primitive로 바꾸는 것**이다.
 

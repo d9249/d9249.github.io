@@ -122,4 +122,4 @@ Gajae-Code는 “또 하나의 코딩 에이전트”라기보다 **agent 작업
 - [Codebase overview](https://github.com/Yeachan-Heo/gajae-code/blob/main/docs/codebase-overview.md)
 - [Session storage docs](https://github.com/Yeachan-Heo/gajae-code/blob/main/docs/session.md)
 - [Secret obfuscation docs](https://github.com/Yeachan-Heo/gajae-code/blob/main/docs/secrets.md)
-- [Bridge protocol docs](https://github.com/Yeachan-Heo/gajae-code/blob/main/docs/bridge.md)
+- [Bridge protocol docs](https://github.com/Yeachan-Heo/gajae-code/blob/651e1ab9076c05014a46dcac6c2f65c0a5c2c77b/docs/bridge.md)

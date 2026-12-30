@@ -56,7 +56,7 @@ draft: false
 공식 README 기준 최신 Release에는 Chrome·Firefox용 ZIP이 각각 있다. 아직 두 웹 스토어의 `0.3.0` 심사가 끝나지 않았으므로, 현 시점의 공식 설치 경로는 sideload에 가깝다.
 
 - **Chrome 116 이상**: `ocr-it-chrome-0.3.0.zip`을 내려받아 압축을 푼 뒤 `chrome://extensions`에서 Developer mode를 켜고 **Load unpacked**로 폴더를 불러온다.
-- **Firefox 140 이상**: `ocr-it-firefox-0.3.0.zip`을 받은 뒤 `about:debugging#/runtime/this-firefox`에서 **Load Temporary Add-on…**으로 로드한다. 서명되지 않은 확장이므로 Firefox를 종료하면 제거된다.
+- **Firefox 140 이상**: `ocr-it-firefox-0.3.0.zip`을 받은 뒤 `about:debugging#/runtime/this-firefox`에서 <strong>Load Temporary Add-on…</strong>으로 로드한다. 서명되지 않은 확장이므로 Firefox를 종료하면 제거된다.
 
 소스에서 직접 빌드할 수도 있다.
 
