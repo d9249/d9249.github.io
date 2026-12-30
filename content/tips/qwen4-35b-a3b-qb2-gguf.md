@@ -173,17 +173,17 @@ MTP를 켰을 때 초당 처리량은 늘었지만 답변도 길어져 생성 �
 
 [3] [Qwen 공식 모델 카드와 파라미터 구성](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
-[4] [QB2 고정 리비전의 파일 목록](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/tree/dc23a93503309317b84fbcd476a6d572bd456dad)
+[4] [QB2 고정 리비전의 파일 목록](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/tree/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd)
 
 [5] [Hugging Face CLI 설치와 선택 다운로드](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
 
 [6] [llama-server 실행 옵션과 상태 확인](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 
-[7] [배포자가 공개한 실험 조건과 측정 방식](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/dc23a93503309317b84fbcd476a6d572bd456dad/bench/README.md)
+[7] [배포자가 공개한 실험 조건과 측정 방식](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd/bench/README.md)
 
-[8] [PolyStrata 속도 측정 원본 JSONL](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/dc23a93503309317b84fbcd476a6d572bd456dad/bench/polystrata/benchmark-greedy-5060-90answers.jsonl)
+[8] [PolyStrata 속도 측정 원본 JSONL](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd/bench/polystrata/benchmark-greedy-5060-90answers.jsonl)
 
-[9] [RTX 3090의 llama.cpp 측정 원본](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/dc23a93503309317b84fbcd476a6d572bd456dad/bench/llamacpp/chat-ko-qb2-nvfp4-3090-mtp-off-on.json)
+[9] RTX 3090의 llama.cpp 측정 원본 (원문이 삭제됨)
 
 [10] [운영체제별 llama.cpp 설치 안내](https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md)
 
@@ -191,8 +191,8 @@ MTP를 켰을 때 초당 처리량은 늘었지만 답변도 길어져 생성 �
 
 [12] [Hugging Face의 Qwen4 로컬 실행 안내](https://huggingface.co/blog/qwen4)
 
-[13] [파일별 바이트 수와 분할 파일 목록](https://huggingface.co/api/models/BaireDon/Qwen4-35B-A3B-QB2-GGUF/tree/dc23a93503309317b84fbcd476a6d572bd456dad?recursive=true)
+[13] [파일별 바이트 수와 분할 파일 목록](https://huggingface.co/api/models/BaireDon/Qwen4-35B-A3B-QB2-GGUF/tree/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd?recursive=true)
 
-[14] [한국어 한 문항의 샘플링 기록](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/dc23a93503309317b84fbcd476a6d572bd456dad/bench/polystrata/chat-ko-3models-limit-sampled.json)
+[14] [한국어 한 문항의 샘플링 기록](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd/bench/polystrata/chat-results.csv)
 
-[15] [BF16 대비 토큰 분포 평가 원본](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/tree/dc23a93503309317b84fbcd476a6d572bd456dad/bench/quality/real-use)
+[15] [BF16 대비 토큰 분포 평가 원본](https://huggingface.co/BaireDon/Qwen4-35B-A3B-QB2-GGUF/blob/7e6a5a9feea26f58742f6401e1e561bc3c8a72dd/bench/real-use.csv)

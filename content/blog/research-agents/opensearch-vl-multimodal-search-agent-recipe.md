@@ -33,7 +33,7 @@ OpenSearch-VL은 이 병목을 세 부분으로 나눈다.
 
 <figure style="margin: 1.8rem 0;">
   <img
-    src="https://raw.githubusercontent.com/shawn0728/OpenSearch-VL/main/images/data_pipeline.png"
+    src="https://raw.githubusercontent.com/CSfufu/OpenSearch-VL/ce4a221cf43691bb24141d17a9af5724ea94bb33/images/data_pipeline.png"
     alt="OpenSearch-VL data curation pipeline"
     style="width: 100%; max-width: 100%; height: auto; display: block;"
   />
@@ -61,7 +61,7 @@ OpenSearch-VL의 구조는 “데이터 → 도구 환경 → 학습 알고리�
 
 <figure style="margin: 1.8rem 0;">
   <img
-    src="https://raw.githubusercontent.com/shawn0728/OpenSearch-VL/main/images/rl_pipeline.png"
+    src="https://raw.githubusercontent.com/CSfufu/OpenSearch-VL/ce4a221cf43691bb24141d17a9af5724ea94bb33/images/rl_pipeline.png"
     alt="OpenSearch-VL RL pipeline with fatal-aware GRPO"
     style="width: 100%; max-width: 100%; height: auto; display: block;"
   />
@@ -94,7 +94,7 @@ RL 쪽 ablation은 더 직접적이다. Qwen3-VL-8B 기준 SFT는 base model을 
 
 <figure style="margin: 1.8rem 0;">
   <img
-    src="https://raw.githubusercontent.com/shawn0728/OpenSearch-VL/main/images/turn_acc_combined.png"
+    src="https://raw.githubusercontent.com/CSfufu/OpenSearch-VL/ce4a221cf43691bb24141d17a9af5724ea94bb33/images/turn_acc_combined.png"
     alt="OpenSearch-VL training dynamics over RL phase"
     style="width: 100%; max-width: 100%; height: auto; display: block;"
   />
@@ -109,7 +109,7 @@ RL 쪽 ablation은 더 직접적이다. Qwen3-VL-8B 기준 SFT는 base model을 
 
 <figure style="margin: 1.8rem 0;">
   <img
-    src="https://raw.githubusercontent.com/shawn0728/OpenSearch-VL/main/images/case_study.png"
+    src="https://raw.githubusercontent.com/CSfufu/OpenSearch-VL/ce4a221cf43691bb24141d17a9af5724ea94bb33/images/case_study.png"
     alt="OpenSearch-VL case study with visual inspection, crop, image search and text search"
     style="width: 100%; max-width: 100%; height: auto; display: block;"
   />
@@ -130,4 +130,4 @@ OpenSearch-VL의 핵심 가치는 “또 하나의 VLM checkpoint”라기보다
 
 앞으로 이 계열의 연구를 볼 때는 benchmark 숫자만큼이나 공개 레시피의 모양을 함께 봐야 한다. 데이터 생성기가 실제로 공개됐는지, tool schema가 학습과 inference에서 일관되는지, 실패 rollout을 어떻게 다루는지, release가 checkpoint 수준인지 end-to-end reproduction 수준인지가 중요해진다. OpenSearch-VL은 아직 초기 공개 단계이지만, 멀티모달 딥서치 에이전트 연구가 어떤 구성요소를 공개해야 “재현 가능한 frontier recipe”에 가까워지는지 꽤 선명한 기준선을 제시한다.
 
-Sources: https://huggingface.co/papers/2605.05185, https://arxiv.org/abs/2605.05185, https://arxiv.org/html/2605.05185, https://github.com/shawn0728/OpenSearch-VL, https://huggingface.co/OpenSearch-VL
+Sources: https://huggingface.co/papers/2605.05185, https://arxiv.org/abs/2605.05185, https://arxiv.org/html/2605.05185, https://github.com/CSfufu/OpenSearch-VL, https://huggingface.co/OpenSearch-VL

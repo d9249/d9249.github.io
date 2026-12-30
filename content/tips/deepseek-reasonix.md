@@ -113,8 +113,8 @@ DeepSeek를 주력으로 쓰고 “에이전트를 오래 켜둔 채 작은 수�
 ## 참고한 공개 자료
 
 - [esengine/DeepSeek-Reasonix GitHub repository](https://github.com/esengine/DeepSeek-Reasonix)
-- [Reasonix official website](https://esengine.github.io/DeepSeek-Reasonix/)
-- [Reasonix configuration guide](https://esengine.github.io/DeepSeek-Reasonix/configuration.html)
+- [Reasonix official website](https://web.archive.org/web/20260605171806/https://esengine.github.io/DeepSeek-Reasonix/)
+- [Reasonix configuration guide](https://web.archive.org/web/20260524130637/https://esengine.github.io/DeepSeek-Reasonix/configuration.html)
 - [Reasonix architecture document](https://github.com/esengine/DeepSeek-Reasonix/blob/main/docs/ARCHITECTURE.md)
 - [Reasonix CLI reference](https://github.com/esengine/DeepSeek-Reasonix/blob/main/docs/CLI-REFERENCE.md)
 - [Reasonix security policy](https://github.com/esengine/DeepSeek-Reasonix/blob/main/SECURITY.md)

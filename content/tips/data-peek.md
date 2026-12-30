@@ -127,5 +127,5 @@ Data Peek은 “가볍게 DB를 들여다보는 앱”으로 시작했지만, �
 - [Data Peek 공식 홈페이지](https://www.datapeek.dev/)
 - [Data Peek Releases](https://github.com/Rohithgilla12/data-peek/releases)
 - [README.md](https://github.com/Rohithgilla12/data-peek/blob/main/README.md)
-- [LICENSE.md](https://github.com/Rohithgilla12/data-peek/blob/main/LICENSE.md)
+- [LICENSE.md](https://github.com/Rohithgilla12/data-peek/blob/c1f5149600e6a82752be0fffd9872b26053b646e/LICENSE.md)
 - [apps/desktop/electron-builder.yml](https://github.com/Rohithgilla12/data-peek/blob/main/apps/desktop/electron-builder.yml)

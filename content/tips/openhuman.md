@@ -139,6 +139,6 @@ OpenHuman은 “AI agent를 쓰는 법”을 개발자 CLI에서 데스크톱 �
 - [OpenHuman GitBook documentation](https://tinyhumans.gitbook.io/openhuman/)
 - [OpenHuman Getting Started](https://tinyhumans.gitbook.io/openhuman/overview/getting-started)
 - [OpenHuman Privacy & Security](https://tinyhumans.gitbook.io/openhuman/features/privacy-and-security)
-- [OpenHuman Memory Trees](https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki/memory-tree)
+- [OpenHuman Memory Trees](https://web.archive.org/web/20260909163939/https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki/memory-tree)
 - [OpenHuman Third-party Integrations](https://tinyhumans.gitbook.io/openhuman/features/integrations)
 - [OpenHuman v0.54.0 Release](https://github.com/tinyhumansai/openhuman/releases/tag/v0.54.0)

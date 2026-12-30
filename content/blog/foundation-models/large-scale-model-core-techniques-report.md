@@ -74,4 +74,4 @@ attention 파트의 핵심은 "정확한 attention을 유지하면서 메모리 
 
 그럼에도 이 글은 "모델이 왜 이렇게 생겼는가"를 설명하는 요약본으로서는 충분히 가치가 있다. 특히 요즘처럼 모델 아키텍처, 멀티모달 확장, long-context inference 최적화가 한 번에 얽히는 시점에는, 이런 형태의 구조화된 기술 리포트가 생각보다 훨씬 실용적이다. 제품 팀이든 연구 팀이든, 새로운 모델을 해석하고 비교하는 기준선을 세울 때 좋은 출발점이 될 만하다.
 
-Sources: https://ldj7672.github.io/ai-reports/008_large_scale_model_techniques_1/, https://arxiv.org/abs/1706.03762, https://arxiv.org/abs/1910.07467, https://arxiv.org/abs/2002.05202, https://arxiv.org/abs/2104.09864, https://arxiv.org/abs/2205.14135, https://arxiv.org/abs/2305.13245
+Sources: https://github.com/ldj7672/ldj7672.github.io/blob/288fad25f002a22480b0386a0273028f7224d943/_ai_reports/008_large_scale_model_techniques_1.md, https://arxiv.org/abs/1706.03762, https://arxiv.org/abs/1910.07467, https://arxiv.org/abs/2002.05202, https://arxiv.org/abs/2104.09864, https://arxiv.org/abs/2205.14135, https://arxiv.org/abs/2305.13245

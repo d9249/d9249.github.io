@@ -198,7 +198,7 @@ Rapid-MLX는 “Mac에서 로컬 AI를 한 번 체험해보는 장난감”보�
 - [raullenchai/Rapid-MLX GitHub repository](https://github.com/raullenchai/Rapid-MLX)
 - [Rapid-MLX README](https://github.com/raullenchai/Rapid-MLX/blob/main/README.md)
 - [Rapid-MLX PyPI package](https://pypi.org/project/rapid-mlx/)
-- [Homebrew formula: raullenchai/homebrew-rapid-mlx](https://github.com/raullenchai/homebrew-rapid-mlx/blob/main/Formula/rapid-mlx.rb)
+- [Homebrew formula: raullenchai/homebrew-rapid-mlx](https://github.com/raullenchai/homebrew-rapid-mlx/blob/4f6066b19d81aaf47b96235b6d73f90a47f3d367/Formula/rapid-mlx.rb)
 - [OpenAI-compatible server docs](https://github.com/raullenchai/Rapid-MLX/blob/main/docs/guides/server.md)
 - [Tool Calling docs](https://github.com/raullenchai/Rapid-MLX/blob/main/docs/guides/tool-calling.md)
 - [Continuous Batching docs](https://github.com/raullenchai/Rapid-MLX/blob/main/docs/guides/continuous-batching.md)
